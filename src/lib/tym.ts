@@ -37,11 +37,13 @@ export interface ClenTymu {
   email?: string
   telefon?: string
   linkedin?: string
-  /** Cesta od `public/`, čtvercová fotka 400 × 400 px ve WebP, ořez na obličej, např. `/images/tym/lukas-kubik.webp`. */
+  /** Cesta od `public/`, fotka 960 × 1200 px (4 : 5) ve WebP: hlava nahoře, pod ní logo W na tričku, např. `/images/tym/lukas-kubik-v2.webp`. */
   foto?: string
   /**
-   * Ořez fotky ve čtvercovém výřezu (CSS `object-position`), aby byl vidět
-   * celý obličej od čela po bradu. Bez něj `50% 50%`.
+   * Kotva fotky ve výřezu (CSS `object-position`). Fotky jsou už oříznuté
+   * na 4 : 5 (hlava nahoře, pod ní logo W na tričku), takže se ve výřezu
+   * 4 : 5 neořezávají; `50% 0%` drží hlavu, kdyby výřez někde vyšel jinak.
+   * Bez něj `50% 50%`.
    */
   fotoPozice?: string
 }
@@ -59,8 +61,8 @@ export const TYM: ClenTymu[] = [
     ikona: 'stan',
     email: 'krystof.jezdik@weeks.cz',
     linkedin: 'https://www.linkedin.com/in/kry%C5%A1tof-je%C5%BEd%C3%ADk-5bba57238/',
-    foto: '/images/tym/krystof-jezdik.webp',
-    fotoPozice: '50% 12%',
+    foto: '/images/tym/krystof-jezdik-v2.webp',
+    fotoPozice: '50% 0%',
     popis:
       'Jako lektor a vedoucí workshopů v HWLabu učí děti techniku dlouho před Weeks. Za sebou má i Indie Expo na herní konferenci GDS, které měl na starosti, a práci v pražském herním akcelerátoru. Když zrovna neřeší tábor, řeší auta.',
   },
@@ -73,8 +75,8 @@ export const TYM: ClenTymu[] = [
     ikona: 'code',
     email: 'lukas.kubik@weeks.cz',
     linkedin: 'https://www.linkedin.com/in/luk%C3%A1%C5%A1-kub%C3%ADk-251605245/',
-    foto: '/images/tym/lukas-kubik.webp',
-    fotoPozice: '50% 12%',
+    foto: '/images/tym/lukas-kubik-v2.webp',
+    fotoPozice: '50% 0%',
     popis:
       'Vyvíjí weby a aplikace a pracuje jako e-commerce specialista v marketingové agentuře. Ve Weeks staví všechno, co běží na obrazovce – tenhle web, online učebnu i interní aplikaci, ve které tým tábory řídí.',
   },
@@ -87,8 +89,8 @@ export const TYM: ClenTymu[] = [
     ikona: 'box',
     email: 'stepan.jurenka@weeks.cz',
     linkedin: 'https://www.linkedin.com/in/%C5%A1t%C4%9Bp%C3%A1n-jurenka-461598294/',
-    foto: '/images/tym/stepan-jurenka.webp',
-    fotoPozice: '50% 12%',
+    foto: '/images/tym/stepan-jurenka-v2.webp',
+    fotoPozice: '50% 0%',
     popis:
       'Lektor a vedoucí workshopů v HWLabu. Jeho doménou je 3D modelování a tisk – v Blenderu modeluje mnohem déle, než Weeks existuje – a elektronika s Arduinem.',
   },

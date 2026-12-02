@@ -4395,10 +4395,11 @@ html {
   }
 }
 
-/* Zakladatelé: čtvercový portrét nahoře, pod ním jméno, role a text. Jméno
-   neleží přes fotku — přes ni překrývalo obličej. Ořez každé fotky nastavuje
-   `fotoPozice` v tym.ts. Na tabletu fotka vlevo vedle textu, od 1100 px tři
-   karty vedle sebe. (v2 4 : 5 byla moc velká, v3 6 : 5 ořezávala obličeje.) */
+/* Zakladatelé: portrét 4 : 5 nahoře (hlava v horní části, pod ní logo W na
+   tričku — do čtverce se logo nevejde), pod ním jméno, role a text. Jméno
+   neleží přes fotku — přes ni překrývalo obličej. Fotky jsou oříznuté přímo
+   na 4 : 5 se stejnou velikostí hlavy, takže je výřez nepřiřezává. Na tabletu
+   fotka vlevo vedle textu, od 1100 px tři karty vedle sebe. */
 .w2 .lide-zakladatele {
   gap: 16px;
 }
@@ -4410,7 +4411,7 @@ html {
 }
 .w2 .clen-portret {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4444,7 +4445,7 @@ html {
   color: var(--cyan);
 }
 .w2 .clen-jmenovka {
-  padding: 16px 16px 0;
+  padding: 14px 16px 0;
 }
 .w2 .clen-jmenovka h3 {
   font-size: 24px;
@@ -4458,9 +4459,18 @@ html {
   flex-direction: column;
   padding: 0 16px 8px;
 }
+/* Portrét 4 : 5 je vyšší než dřívější čtverec, tak je text pod ním
+   o něco hutnější, aby karta nenarostla. */
+.w2 .clen-telo .clen-starost {
+  margin-top: 10px;
+}
+.w2 .clen-telo .clen-popis {
+  margin-top: 10px;
+  line-height: 1.5;
+}
 .w2 .clen-telo .clen-odkazy {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 2px;
 }
 .w2 .lide-nadpis {
   margin: 40px 0 14px;
@@ -4479,8 +4489,7 @@ html {
   }
   .w2 .clen-velky .clen-portret {
     grid-row: 1 / span 2;
-    aspect-ratio: auto;
-    min-height: 280px;
+    align-self: start;
   }
   .w2 .clen-jmenovka {
     padding: 20px 24px 0;
@@ -4498,14 +4507,13 @@ html {
     display: flex;
   }
   .w2 .clen-velky .clen-portret {
-    aspect-ratio: 1 / 1;
-    min-height: 0;
+    align-self: auto;
   }
   .w2 .clen-jmenovka {
-    padding: 18px 22px 0;
+    padding: 16px 22px 0;
   }
   .w2 .clen-telo {
-    padding: 0 22px 12px;
+    padding: 0 22px 6px;
   }
   .w2 .lide-lektori {
     grid-template-columns: repeat(3, minmax(0, 1fr));
