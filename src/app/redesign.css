@@ -4395,6 +4395,124 @@ html {
   }
 }
 
+/* Zakladatelé: čtvercový portrét nahoře, pod ním jméno, role a text. Jméno
+   neleží přes fotku — přes ni překrývalo obličej. Ořez každé fotky nastavuje
+   `fotoPozice` v tym.ts. Na tabletu fotka vlevo vedle textu, od 1100 px tři
+   karty vedle sebe. (v2 4 : 5 byla moc velká, v3 6 : 5 ořezávala obličeje.) */
+.w2 .lide-zakladatele {
+  gap: 16px;
+}
+.w2 .clen-velky {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.w2 .clen-portret {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--plocha-2);
+}
+.w2 .clen-portret img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.w2 .clen-bez-foto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.16), rgba(34, 211, 238, 0) 62%), var(--plocha-2);
+}
+.w2 .clen-inicialy {
+  font: 700 clamp(72px, 26vw, 112px)/1 var(--f-head);
+  letter-spacing: -0.02em;
+  color: var(--on-dark);
+}
+.w2 .clen-bez-foto svg {
+  width: 36px;
+  height: 36px;
+  color: var(--cyan);
+}
+.w2 .clen-jmenovka {
+  padding: 16px 16px 0;
+}
+.w2 .clen-jmenovka h3 {
+  font-size: 24px;
+}
+.w2 .clen-jmenovka .clen-role {
+  margin-top: 2px;
+}
+.w2 .clen-telo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 16px 8px;
+}
+.w2 .clen-telo .clen-odkazy {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.w2 .lide-nadpis {
+  margin: 40px 0 14px;
+  font-size: var(--h3);
+}
+@media (min-width: 760px) {
+  .w2 .lide-zakladatele {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .w2 .clen-velky {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    padding: 0;
+  }
+  .w2 .clen-velky .clen-portret {
+    grid-row: 1 / span 2;
+    aspect-ratio: auto;
+    min-height: 280px;
+  }
+  .w2 .clen-jmenovka {
+    padding: 20px 24px 0;
+  }
+  .w2 .clen-telo {
+    padding: 0 24px 14px;
+  }
+}
+@media (min-width: 1100px) {
+  .w2 .lide-zakladatele {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .w2 .clen-velky {
+    display: flex;
+  }
+  .w2 .clen-velky .clen-portret {
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+  }
+  .w2 .clen-jmenovka {
+    padding: 18px 22px 0;
+  }
+  .w2 .clen-telo {
+    padding: 0 22px 12px;
+  }
+  .w2 .lide-lektori {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
 /* ── Časová osa (průběh oslavy) ──────────────────────────────────────── */
 .w2 .prubehy {
   display: grid;

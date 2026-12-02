@@ -11,7 +11,7 @@ import { getCity, getVenue, type VenueId } from '@/lib/cities'
 import { GOOGLE_PROFIL, maRecenze } from '@/lib/recenze'
 import { SITE } from '@/lib/site'
 import { getTurnusy } from '@/lib/turnusy'
-import { TYM, roleClena, type IkonaOboru } from '@/lib/tym'
+import { TYM, roleClena, type ClenTymu, type IkonaOboru } from '@/lib/tym'
 
 /**
  * O nás (nový vzhled, vlna 2).
@@ -59,6 +59,50 @@ const IKONY_OBORU: Record<IkonaOboru, IkonaId> = {
   code: 'kod',
   box: 'krabice',
   hra: 'hra',
+}
+
+const ZAKLADATELE = TYM.filter((clen) => clen.zakladatel)
+const LEKTORI = TYM.filter((clen) => !clen.zakladatel)
+
+/** „Kryštof Ježdík“ → „KJ“. */
+function inicialy(jmeno: string): string {
+  return jmeno
+    .split(' ')
+    .map((cast) => cast.charAt(0))
+    .join('')
+}
+
+function roleText(clen: ClenTymu): string {
+  return sazba(`${roleClena(clen)} · ${clen.obor}`).replace(/3D /g, '3D' + NBSP)
+}
+
+/** E-mail, telefon a LinkedIn člena — jen to, co chce mít veřejně. */
+function ClenOdkazy({ clen }: { clen: ClenTymu }) {
+  if (!clen.email && !clen.telefon && !clen.linkedin) return null
+  return (
+    <div className="clen-odkazy">
+      {clen.email && (
+        <a href={`mailto:${clen.email}`}>
+          <Ikona id="mail" /> {clen.email}
+        </a>
+      )}
+      {clen.telefon && (
+        <a href={`tel:${clen.telefon.replace(/\s/g, '')}`}>
+          <Ikona id="tel" /> {telefonSazba(clen.telefon)}
+        </a>
+      )}
+      {clen.linkedin && (
+        <a
+          href={clen.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${clen.jmeno} na LinkedInu (otevře se v nové záložce)`}
+        >
+          <Ikona id="linkedin" /> LinkedIn
+        </a>
+      )}
+    </div>
+  )
 }
 
 export default function AboutPage() {
@@ -183,54 +227,81 @@ export default function AboutPage() {
                 {sazba('Na všem děláme společně, ale každý za něco odpovídá. Napište rovnou tomu, kdo to má na starosti.')}
               </p>
             </div>
-            <ul className="lide">
-              {TYM.map((clen) => (
-                <li className="clen" key={clen.id}>
-                  {/* Fotka, a dokud není, ikona oboru. */}
-                  <span className="clen-foto">
+            {/* Zakladatelé: fotka je hlavní věc karty — rodič chce vidět, komu
+                dítě svěří. Jméno a text jsou pod ní. */}
+            <ul className="lide lide-zakladatele">
+              {ZAKLADATELE.map((clen) => (
+                <li className="clen clen-velky" key={clen.id}>
+                  <div className="clen-portret">
                     {clen.foto ? (
-                      <Image src={clen.foto} alt="" width={112} height={112} loading="lazy" />
+                      <Image
+                        src={clen.foto}
+                        alt={clen.jmeno}
+                        width={960}
+                        height={1200}
+                        sizes="(min-width: 1100px) 360px, (min-width: 760px) 280px, calc(100vw - 32px)"
+                        loading="lazy"
+                        style={clen.fotoPozice ? { objectPosition: clen.fotoPozice } : undefined}
+                      />
                     ) : (
-                      <Ikona id={IKONY_OBORU[clen.ikona]} />
+                      // Dokud fotka není: iniciály a ikona oboru ve stejně
+                      // velkém čtverci, aby řada s fotkami nepůsobila děravě.
+                      <span className="clen-bez-foto" aria-hidden="true">
+                        <span className="clen-inicialy">{inicialy(clen.jmeno)}</span>
+                        <Ikona id={IKONY_OBORU[clen.ikona]} />
+                      </span>
                     )}
-                  </span>
-                  <h3>{clen.jmeno}</h3>
-                  <p className="clen-role">{sazba(`${roleClena(clen)} · ${clen.obor}`).replace(/3D /g, '3D' + NBSP)}</p>
-                  {/* Komu co napsat — kvůli tomu hlavně rodič nebo firma na
-                      tuhle kartu přijde, proto stojí hned pod jménem. */}
-                  {clen.naStarosti && (
-                    <p className="clen-starost">
-                      Má na starosti <b>{clen.naStarosti}</b>
-                    </p>
-                  )}
-                  <p className="clen-popis">{sazba(clen.popis)}</p>
-                  {(clen.email || clen.telefon || clen.linkedin) && (
-                    <div className="clen-odkazy">
-                      {clen.email && (
-                        <a href={`mailto:${clen.email}`}>
-                          <Ikona id="mail" /> {clen.email}
-                        </a>
-                      )}
-                      {clen.telefon && (
-                        <a href={`tel:${clen.telefon.replace(/\s/g, '')}`}>
-                          <Ikona id="tel" /> {telefonSazba(clen.telefon)}
-                        </a>
-                      )}
-                      {clen.linkedin && (
-                        <a
-                          href={clen.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${clen.jmeno} na LinkedInu (otevře se v nové záložce)`}
-                        >
-                          <Ikona id="linkedin" /> LinkedIn
-                        </a>
-                      )}
-                    </div>
-                  )}
+                  </div>
+                  {/* Jméno pod fotkou, ne přes ni — přes fotku překrývalo obličej. */}
+                  <div className="clen-jmenovka">
+                    <h3>{clen.jmeno}</h3>
+                    <p className="clen-role">{roleText(clen)}</p>
+                  </div>
+                  <div className="clen-telo">
+                    {/* Komu co napsat — kvůli tomu hlavně rodič nebo firma na
+                        tuhle kartu přijde, proto stojí hned pod fotkou. */}
+                    {clen.naStarosti && (
+                      <p className="clen-starost">
+                        Má na starosti <b>{clen.naStarosti}</b>
+                      </p>
+                    )}
+                    <p className="clen-popis">{sazba(clen.popis)}</p>
+                    <ClenOdkazy clen={clen} />
+                  </div>
                 </li>
               ))}
             </ul>
+
+            {/* Lektoři: zatím bez fotek, proto menší karty ve vlastní řadě —
+                vedle velkých portrétů by ikona v plné velikosti působila prázdně. */}
+            {LEKTORI.length > 0 && (
+              <>
+                <h3 className="lide-nadpis">Lektoři táborů</h3>
+                <ul className="lide lide-lektori">
+                  {LEKTORI.map((clen) => (
+                    <li className="clen" key={clen.id}>
+                      {/* Fotka, a dokud není, ikona oboru. */}
+                      <span className="clen-foto">
+                        {clen.foto ? (
+                          <Image src={clen.foto} alt={clen.jmeno} width={112} height={112} sizes="56px" loading="lazy" />
+                        ) : (
+                          <Ikona id={IKONY_OBORU[clen.ikona]} />
+                        )}
+                      </span>
+                      <h3>{clen.jmeno}</h3>
+                      <p className="clen-role">{roleText(clen)}</p>
+                      {clen.naStarosti && (
+                        <p className="clen-starost">
+                          Má na starosti <b>{clen.naStarosti}</b>
+                        </p>
+                      )}
+                      <p className="clen-popis">{sazba(clen.popis)}</p>
+                      <ClenOdkazy clen={clen} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </section>
 
