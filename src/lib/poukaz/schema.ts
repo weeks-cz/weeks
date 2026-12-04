@@ -9,7 +9,6 @@ import { DESIGNY, MAX_JMENO, MAX_VENOVANI, VYCHOZI_DESIGN } from './typy'
  * k vepsání rukou). Řídicí znaky ven — text jde do PDF a do e-mailu.
  */
 
-// eslint-disable-next-line no-control-regex
 const RIDICI = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g
 
 function volnyText(max: number, zprava: string) {
