@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { korunyToHalere, mapComgateStatus, buildCreateParams, buildRefundParams, parseCreateResponse, verifyCallbackIdentity, type ComgateConfig } from './comgate'
+import { korunyToHalere, mapComgateStatus, buildCreateParams, buildRefundParams, parseCreateResponse, verifyCallbackIdentity, jeCiziTestovaciPlatba, type ComgateConfig } from './comgate'
 
 describe('korunyToHalere', () => {
   it('converts koruny to integer haléře', () => {
@@ -94,5 +94,30 @@ describe('verifyCallbackIdentity', () => {
   it('rejects when secret is missing', () => {
     const params = new URLSearchParams({ merchant: 'M123' })
     expect(verifyCallbackIdentity(params, cfg)).toBe(false)
+  })
+})
+
+describe('jeCiziTestovaciPlatba', () => {
+  const ostry: ComgateConfig = { ...cfg, test: false }
+  const testovaci: ComgateConfig = { ...cfg, test: true }
+
+  // Náhled i produkce sdílí jeden obchod v Comgate a callback z obchodu míří na
+  // weeks.cz. Testovací platba z náhledu (zaplacená zdarma v testovací bráně)
+  // nesmí v produkci přepnout přihlášku na zaplacenou, vystavit fakturu ani
+  // poslat Purchase do Mety.
+  it('produkce ignoruje testovací transakci', () => {
+    expect(jeCiziTestovaciPlatba(new URLSearchParams({ test: 'true' }), ostry)).toBe(true)
+  })
+  it('produkce zpracuje ostrou transakci', () => {
+    expect(jeCiziTestovaciPlatba(new URLSearchParams({ test: 'false' }), ostry)).toBe(false)
+  })
+  it('bez příznaku test se transakce bere jako ostrá (výchozí hodnota Comgate)', () => {
+    expect(jeCiziTestovaciPlatba(new URLSearchParams({}), ostry)).toBe(false)
+  })
+  it('náhled v testovacím režimu testovací transakci zpracuje', () => {
+    expect(jeCiziTestovaciPlatba(new URLSearchParams({ test: 'true' }), testovaci)).toBe(false)
+  })
+  it('příznak bere bez ohledu na velikost písmen', () => {
+    expect(jeCiziTestovaciPlatba(new URLSearchParams({ test: 'TRUE' }), ostry)).toBe(true)
   })
 })

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createServerClient } from '@/lib/supabase'
-import { getComgateConfig, getStatus, verifyCallbackIdentity } from '@/lib/comgate'
+import { getComgateConfig, getStatus, jeCiziTestovaciPlatba, verifyCallbackIdentity } from '@/lib/comgate'
 import { reportError, reportMessage } from '@/lib/observability'
 import { issuePaidInvoice, isFakturoidConfigured } from '@/lib/fakturoid'
 import { buildConfirmationEmail, buildConfirmationZalohaEmail, buildDoplatekPrijatEmail, sendEmail, isEmailConfigured } from '@/lib/email'
@@ -418,6 +418,20 @@ export async function POST(request: NextRequest) {
     const registrationId = params.get('refId')
     if (!transId || !registrationId) {
       return new NextResponse('code=1&message=missing params', { status: 400 })
+    }
+
+    // Testovací platba z náhledu v ostrém provozu: potvrdit (ať ji Comgate
+    // nedoručuje znovu), ale nic nezapisovat, nefakturovat, neposílat.
+    if (jeCiziTestovaciPlatba(params, cfg)) {
+      reportMessage('Comgate callback: testovací transakce v ostrém provozu ignorována', {
+        route: 'comgate/callback',
+        transId,
+        registrationId,
+      })
+      return new NextResponse('code=0&message=OK', {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain' },
+      })
     }
 
     const status = await getStatus(transId, cfg)
