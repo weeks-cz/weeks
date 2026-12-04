@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { Ikona } from '@/components/w2/Ikona'
 import { sazba } from '@/components/w2/text'
-import { trackTerminCta } from '@/lib/analytics'
+import { trackTerminCta, trackDarekCta } from '@/lib/analytics'
 import { formatDatumCs, pragueIsoDate } from '@/lib/dates'
 import { zalohaDostupna, zruseniZdarmaDo } from '@/lib/zaloha'
 import type { Turnus } from '@/lib/turnusy'
@@ -131,6 +131,18 @@ export function NakupniBox({
         <a id="hlavni-cta" className="btn btn-primary btn-lg btn-block" href="#zajem">
           {vyprodano ? 'Chci vědět o volném místě' : 'Dát vědět, až otevřeme'} <Ikona id="sipka" />
         </a>
+      )}
+
+      {/* Vánoční dárek: stejná přihláška, jen s poukazem. Stejné hlídání
+          obsazenosti jako hlavní tlačítko — vyprodaný termín dárek nenabízí. */}
+      {ctaHref && !vyprodano && (
+        <Link
+          className="btn btn-outline btn-block btn-darek"
+          href={`${ctaHref}${ctaHref.includes('?') ? '&' : '?'}darek=1`}
+          onClick={() => trackDarekCta({ zdroj: 'termin', termId: turnus.id })}
+        >
+          🎁 Koupit jako dárek
+        </Link>
       )}
 
       {cena && ctaHref && (

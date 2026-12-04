@@ -144,6 +144,8 @@ export function trackRegistrationSubmit(params: {
   // Id registrace — podle něj se tahle událost spáruje se serverovou
   // InitiateCheckout (/api/register), aby se nezapočítala dvakrát.
   registrationId?: string
+  /** Kupuje se jako dárek (vánoční poukaz). Jen GA4 rozměr, Meta beze změny. */
+  darek?: boolean
 }) {
   sendGAEvent('event', 'registration_submit', {
     location_id: params.locationId,
@@ -151,6 +153,7 @@ export function trackRegistrationSubmit(params: {
     term_id: params.termId,
     value: params.value,
     currency: 'CZK',
+    darek: params.darek ? 'ano' : 'ne',
   })
   fbqEvent(
     'InitiateCheckout',
@@ -233,4 +236,34 @@ export function trackShopInquirySubmit(productCount: number, estimatedValue: num
     value: estimatedValue,
     currency: 'CZK',
   })
+}
+
+// ── Dárkový poukaz (Vánoce 2026) — jen GA4, žádné nové Meta události ──────────
+
+/** Přepnutí „Kupuji jako dárek“ v přihlášce. `zdroj`: odkud přišel (?darek=1 / ručně). */
+export function trackDarekPrepnut(params: { zapnuto: boolean; termId: string; zdroj: 'odkaz' | 'formular' }) {
+  sendGAEvent('event', 'darek_prepnut', { zapnuto: params.zapnuto ? 'ano' : 'ne', term_id: params.termId, zdroj: params.zdroj })
+}
+
+/** Výběr grafiky poukazu (ve formuláři nebo na stránce poukazu). */
+export function trackDarekDesign(params: { design: string; misto: 'formular' | 'poukaz' }) {
+  sendGAEvent('event', 'darek_design', params)
+}
+
+/** Stažení PDF poukazu. */
+export function trackPoukazStazen(params: { zdroj: 'poukaz' | 'potvrzeni' }) {
+  sendGAEvent('event', 'poukaz_stazen', params)
+}
+
+export function trackPoukazUpraven() {
+  sendGAEvent('event', 'poukaz_upraven', {})
+}
+
+export function trackPoukazZnovu() {
+  sendGAEvent('event', 'poukaz_znovu_odeslan', {})
+}
+
+/** Klik na „Koupit jako dárek“ (stránka termínu, /vanoce). */
+export function trackDarekCta(params: { zdroj: 'termin' | 'vanoce'; termId: string }) {
+  sendGAEvent('event', 'darek_cta', { zdroj: params.zdroj, term_id: params.termId })
 }

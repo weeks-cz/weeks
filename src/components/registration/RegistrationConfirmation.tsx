@@ -6,7 +6,7 @@ import { Ikona } from '@/components/w2/Ikona'
 import { Mrizka } from '@/components/w2/Mrizka'
 import { sazba } from '@/components/w2/text'
 import { formatTermLabel } from '@/lib/dates'
-import { trackPaymentCompleted } from '@/lib/analytics'
+import { trackPaymentCompleted, trackPoukazStazen } from '@/lib/analytics'
 import { sklikConversionHit } from '@/lib/sklik'
 import { maOdeslatPurchase, type PaymentPlan } from '@/lib/zaloha'
 
@@ -24,6 +24,8 @@ interface RegistrationData {
   parent_email: string
   child_name: string
   payment_amount: number
+  /** Dárek: číslo objednávky poukazu, jinak `null`. */
+  darek?: { cislo: string } | null
 }
 
 interface RegistrationConfirmationProps {
@@ -192,6 +194,36 @@ export function RegistrationConfirmation({ registrationId, token }: Registration
                 <p>{registration.parent_email}</p>
               </div>
             </div>
+
+            {registration.darek && (
+              <div className="darek-prepinac zapnuto oddelit" role="note">
+                <span aria-hidden="true">🎁</span>
+                <span className="darek-prepinac-text">
+                  <b>Dárkový poukaz</b>
+                  {isPaid || isPartial ? (
+                    <>
+                      <span>
+                        {sazba('Poukaz v PDF jsme poslali e-mailem spolu s potvrzením. Můžete si ho stáhnout i tady. V e-mailu je odkaz, kde jde změnit grafika, jméno a věnování.')}
+                      </span>
+                      <span>
+                        Číslo objednávky: <b>{registration.darek.cislo}</b>
+                      </span>
+                      <a
+                        className="btn btn-primary"
+                        href={`/api/poukaz/registrace/${registration.id}/pdf?t=${encodeURIComponent(token ?? '')}`}
+                        onClick={() => trackPoukazStazen({ zdroj: 'potvrzeni' })}
+                      >
+                        Stáhnout poukaz (PDF)
+                      </a>
+                    </>
+                  ) : (
+                    <span>
+                      {sazba(`Poukaz pošleme e-mailem hned po zaplacení. Číslo objednávky: ${registration.darek.cislo}.`)}
+                    </span>
+                  )}
+                </span>
+              </div>
+            )}
 
             <div className="akce-svisle">
               {!isPaid && (

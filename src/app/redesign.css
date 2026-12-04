@@ -5896,3 +5896,280 @@ main.w2 > .dark:last-child {
 .w2 .mrizka :is(h1, h2, p) :is(.btn, .stitek, .cip) {
   text-shadow: none;
 }
+
+/* ── Dárkový poukaz (Vánoce 2026): přepínač, výběr grafiky, /poukaz, /vanoce ── */
+.w2 .darek-prepinac {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  align-items: start;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 2px dashed var(--indigo);
+  border-radius: var(--r-card);
+  background: var(--tint-indigo);
+  cursor: pointer;
+}
+.w2 .darek-prepinac input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--indigo);
+  cursor: pointer;
+}
+.w2 .darek-prepinac.zapnuto {
+  border-style: solid;
+  box-shadow: 3px 3px 0 var(--indigo);
+}
+.w2 .darek-prepinac-text {
+  display: grid;
+  gap: 2px;
+}
+.w2 .darek-prepinac-text span {
+  font-size: var(--small);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.w2 .darek-pozn {
+  margin: -4px 0 16px;
+}
+.w2 .darek-blok .darek-prepinac {
+  margin-bottom: 16px;
+}
+.w2 .darek-nastaveni {
+  display: grid;
+  gap: 18px;
+}
+.w2 .darek-grafiky {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .w2 .darek-grafiky {
+    grid-template-columns: 1fr;
+  }
+}
+.w2 .darek-grafika {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.w2 .darek-grafika input {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.w2 .darek-grafika-obr {
+  display: grid;
+  place-items: center;
+  height: 170px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.w2 .darek-grafika-obr img {
+  width: auto;
+  height: 160px;
+  max-width: 100%;
+  object-fit: contain;
+  box-shadow: 0 2px 10px rgba(12, 14, 26, 0.14);
+}
+.w2 .darek-grafika-obr.na-sirku img {
+  width: 100%;
+  height: auto;
+}
+.w2 .darek-grafika b {
+  font-weight: 600;
+}
+.w2 .darek-grafika > span:last-child {
+  font-size: var(--small);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.w2 .darek-grafika.vybrana {
+  border-color: var(--ink);
+  background: var(--tint-amber);
+  box-shadow: 3px 3px 0 var(--amber);
+}
+@media (hover: hover) {
+  .w2 .darek-grafika:hover {
+    border-color: var(--ink);
+  }
+}
+@media (max-width: 560px) {
+  .w2 .darek-grafika {
+    grid-template-columns: 112px 1fr;
+    column-gap: 12px;
+  }
+  .w2 .darek-grafika-obr {
+    grid-row: 1 / span 2;
+    height: 120px;
+    margin: 0;
+  }
+  .w2 .darek-grafika-obr img {
+    height: 112px;
+  }
+}
+
+/* Stránka poukazu */
+.w2 .poukaz-stranka {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .w2 .poukaz-stranka {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+.w2 .poukaz-udaje {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--white);
+}
+.w2 .poukaz-udaje dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.w2 .poukaz-udaje dd {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.w2 .poukaz-akce {
+  display: grid;
+  gap: 10px;
+}
+.w2 .tlacitka-rada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* /vanoce */
+.w2 .vanoce-hero {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .w2 .vanoce-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+.w2 .vanoce-hero-obr {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 var(--amber);
+}
+.w2 .vanoce-hero-obr img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.w2 .vanoce-kroky {
+  display: grid;
+  gap: 14px;
+  counter-reset: krok;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .w2 .vanoce-kroky {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.w2 .vanoce-kroky li {
+  position: relative;
+  padding: 20px 20px 20px 64px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--white);
+}
+.w2 .vanoce-kroky li::before {
+  counter-increment: krok;
+  content: counter(krok);
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--white);
+  font-weight: 700;
+}
+.w2 .vanoce-kroky b {
+  display: block;
+  margin-bottom: 4px;
+}
+.w2 .vanoce-kroky span {
+  font-size: var(--small);
+  color: var(--muted);
+  line-height: 1.45;
+}
+.w2 .vanoce-grafiky {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 760px) {
+  .w2 .vanoce-grafiky {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.w2 .vanoce-grafiky figure {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--white);
+}
+.w2 .vanoce-grafiky .obr {
+  display: grid;
+  place-items: center;
+  height: 260px;
+  border-radius: 8px;
+  background: var(--paper-2);
+}
+.w2 .vanoce-grafiky img {
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  box-shadow: 0 2px 12px rgba(12, 14, 26, 0.16);
+}
+.w2 .vanoce-grafiky figcaption {
+  margin-top: 10px;
+  font-size: var(--small);
+  color: var(--muted);
+}
+.w2 .vanoce-grafiky figcaption b {
+  display: block;
+  color: var(--ink);
+}
+.w2 .btn-darek {
+  margin-top: 10px;
+}

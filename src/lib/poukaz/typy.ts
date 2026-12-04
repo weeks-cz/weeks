@@ -27,20 +27,20 @@ export const DESIGN_POPIS: Record<PoukazDesign, DesignPopis> = {
   klasik: {
     id: 'klasik',
     nazev: 'Klasický',
-    popis: 'A4 na výšku, jednostranný. Vytisknete a hotovo.',
-    nahled: '/images/poukaz/klasik.png',
+    popis: 'A4, jednostranný, vánoční stromek. Vytisknete a hotovo.',
+    nahled: '/images/poukaz/klasik.webp',
   },
   skladaci: {
     id: 'skladaci',
     nazev: 'Přáníčko A5',
     popis: 'Oboustranný tisk, po přeložení přáníčko A5. Uvnitř text a věnování.',
-    nahled: '/images/poukaz/skladaci.png',
+    nahled: '/images/poukaz/skladaci.webp',
   },
   hravy: {
     id: 'hravy',
     nazev: 'Hravý',
-    popis: 'Tmavý, s neonem a pixely. Pro děti, které baví hry a technika.',
-    nahled: '/images/poukaz/hravy.png',
+    popis: 'Veselý robot s 3D tiskárnou. Pro děti, které baví hry a technika.',
+    nahled: '/images/poukaz/hravy.webp',
   },
 }
 
