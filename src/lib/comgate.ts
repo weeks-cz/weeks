@@ -114,6 +114,18 @@ export function verifyCallbackIdentity(params: URLSearchParams, cfg: ComgateConf
   )
 }
 
+/**
+ * Testovací transakce, která dorazila do ostrého provozu. Náhled a produkce
+ * sdílí jeden obchod v Comgate a callback se nastavuje na obchodu (míří na
+ * weeks.cz), ne u platby. Testovací platbu z náhledu tak dostane produkce:
+ * kdyby ji zpracovala, přihláška zaplacená v testovací bráně zdarma by ve
+ * sdílené databázi byla zaplacená, Fakturoid by vystavil ostrou fakturu
+ * a Meta by dostala Purchase. Comgate posílá v callbacku `test=true|false`.
+ */
+export function jeCiziTestovaciPlatba(params: URLSearchParams, cfg: ComgateConfig): boolean {
+  return !cfg.test && (params.get('test') ?? '').toLowerCase() === 'true'
+}
+
 export async function createPayment(input: CreatePaymentInput, cfg = getComgateConfig()): Promise<CreateResult> {
   const res = await fetch(CREATE_URL, {
     method: 'POST',
