@@ -93,7 +93,7 @@ function layout(title: string, bodyHtml: string): string {
       ${bodyHtml}
     </div>
     <p style="text-align:center;color:#94a3b8;font-size:12px;margin-top:16px;">
-      Weeks · IT tábory pro děti · <a href="https://weeks.cz" style="color:#94a3b8;">weeks.cz</a> · info@weeks.cz · +420 703 046 440
+      Weeks · IT tábory pro děti · <a href="https://weeks.cz" style="color:#94a3b8;">weeks.cz</a> · info@weeks.cz · <span style="white-space:nowrap;">+420 703 046 440</span>
     </p>
   </div>
 </body></html>`
