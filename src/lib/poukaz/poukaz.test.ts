@@ -152,14 +152,14 @@ describe('data na poukazu', () => {
     expect(d.coCeka.length).toBeLessThanOrEqual(3)
     expect(JSON.stringify(d)).not.toMatch(/Kč/)
     // jednopísmenná předložka „v“ se nezlomí na konec řádku
-    expect(d.dedication).toContain('v00a0létě')
+    expect(d.dedication).toContain(['v', 'létě'].join(String.fromCharCode(160)))
     // spojovač slov (U+2060) v písmu není — do PDF nesmí
     expect(JSON.stringify(d)).not.toContain('⁠')
   })
 
   it('sazbaPdf nechá nezlomitelné mezery, ale vyhodí spojovač slov', () => {
     expect(sazbaPdf('12.–16. července 2027')).not.toContain('⁠')
-    expect(sazbaPdf('5 990 Kč')).toBe('500a099000a0Kč')
+    expect(sazbaPdf('5 990 Kč')).toBe(['5', '990', 'Kč'].join(String.fromCharCode(160)))
   })
 
   it('neznámý turnus je chyba, ne prázdný poukaz', () => {
