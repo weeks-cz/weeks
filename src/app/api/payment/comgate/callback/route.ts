@@ -12,6 +12,7 @@ import { getTrustedProgramName } from '@/lib/payment-pricing'
 import { getTurnusById } from '@/lib/turnusy'
 import { stavZPlateb, castkaDoplatku, maOdeslatPurchase, type PaymentKind } from '@/lib/zaloha'
 import { zaplaceno } from '@/lib/registration-payments'
+import { poukazDoEmailu, posliSPoukazem } from '@/lib/poukaz/sluzba'
 
 export const dynamic = 'force-dynamic'
 
@@ -122,10 +123,19 @@ async function ensureConfirmationEmail(
       termLabel: formatTermLabel(reg.term_start as string, reg.term_end as string),
       locationName: location.name,
     }
-    const { subject, html } = zaloha
-      ? buildConfirmationZalohaEmail({ ...common, ...zaloha })
-      : buildConfirmationEmail({ ...common, priceKc: reg.payment_amount as number })
-    await sendEmail({ to: reg.parent_email as string, subject, html })
+    const build = (darek?: Parameters<typeof buildConfirmationEmail>[0]['darek']) =>
+      zaloha
+        ? buildConfirmationZalohaEmail({ ...common, ...zaloha, darek })
+        : buildConfirmationEmail({ ...common, priceKc: reg.payment_amount as number, darek })
+    // Dárek: poukaz v PDF jako příloha a odkaz na jeho stránku. Jeden e-mail,
+    // ne dva — proto se grafika vybírá už ve formuláři před platbou.
+    const poukaz = await poukazDoEmailu(supabase, registrationId, reg.term_id as string)
+    if (poukaz) {
+      await posliSPoukazem({ to: reg.parent_email as string, build: (darek) => build(darek) }, poukaz)
+    } else {
+      const { subject, html } = build()
+      await sendEmail({ to: reg.parent_email as string, subject, html })
+    }
   } catch (e) {
     await supabase
       .from('registrations')
