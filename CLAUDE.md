@@ -475,6 +475,19 @@ registration** for one specific turnus — no amount vouchers, no discount codes
   the fonts); a `\n` inside `<Text>` falls back to Helvetica — use `Radky`.
   `npx tsx scripts/poukaz-nahledy.tsx <dir>` renders every variant.
 - Analytics: GA only (`darek_*`, `poukaz_*`), no new Meta events.
+- **`/vanoce` must not look like the camp listing** (Lukáš 2026-12-04). Order:
+  hero → camps by city (`components/vanoce/DarkoveTabory`, compact gift
+  cards, not `TaboryPodleMest`) → how it works in 3 steps → the three voucher
+  designs → FAQ. Own fonts (Outfit + DM Sans via `next/font`, like the PDF),
+  night hero with snow and the printed voucher tied with a ribbon; CSS block
+  "/vanoce" at the end of `redesign.css`, classes prefixed `v-`. "Stačí i
+  záloha" is computed from the turnusy (`revalidate` daily).
+- **Voucher wording**: the playful design uses the same words as the others
+  (Pro, Věnování, Co dítě na táboře čeká, Odnese si) — "Hráč", "Odemčeno na
+  léto", "Mise" were rejected; `pdf.test.ts` guards it. Never `objectFit:
+  'cover'` in react-pdf: it scales without clipping and the image spills over
+  the page (that was the foldable voucher's overflow) — crop the file to the
+  box's aspect instead. A 60-char name shrinks (`velikostJmena`).
 
 ### `/oslavy`
 

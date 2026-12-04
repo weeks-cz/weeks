@@ -7,21 +7,31 @@ import { BreadcrumbSchema } from '@/components/seo/StructuredData'
 import { Faq } from '@/components/w2/Faq'
 import { Ikona } from '@/components/w2/Ikona'
 import { KontaktKarta } from '@/components/w2/KontaktKarta'
-import { Mrizka } from '@/components/w2/Mrizka'
-import { TaboryPodleMest } from '@/components/w2/TaboryPodleMest'
+import { Outfit, DM_Sans } from 'next/font/google'
+import { DarkoveTabory } from '@/components/vanoce/DarkoveTabory'
 import { sazba } from '@/components/w2/text'
 import { SITE } from '@/lib/site'
 import { getTurnusy, isBookable } from '@/lib/turnusy'
-import { DESIGNY, DESIGN_POPIS } from '@/lib/poukaz/typy'
+import { zalohaDostupna } from '@/lib/zaloha'
+import { DESIGNY, DESIGN_POPIS, VYCHOZI_DESIGN } from '@/lib/poukaz/typy'
 
 /**
- * Vánoční landing: tábor jako dárek pod stromeček.
+ * Vánoční landing: tábor jako dárek pod stromeček. Cílová stránka vánočního reelu.
  *
  * Poukaz = zaplacená přihláška na konkrétní termín (žádné poukazy na částku).
- * Výpis je `TaboryPodleMest` v dárkovém režimu — stejné karty a stejné
- * hlídání obsazenosti jako `/tabory`, jen řádek termínu vede do přihlášky
- * s `darek=1`. Cílová stránka vánočního reelu.
+ *
+ * Pořadí sekcí určil Lukáš 2026-12-04: hero → výběr termínu → jak to funguje
+ * → grafiky poukazu → dotazy. Stránka nemá vypadat jako výpis táborů: má
+ * vlastní písma poukazu (Outfit + DM Sans), noční hero se sněhem a výtiskem
+ * poukazu převázaným stuhou a kompaktní dárkové karty (`DarkoveTabory`).
+ * Styly jsou v bloku „/vanoce“ na konci `redesign.css`, třídy začínají `v-`.
  */
+
+const outfit = Outfit({ subsets: ['latin', 'latin-ext'], weight: ['600', '700', '800'], variable: '--font-outfit', display: 'swap' })
+const dmSans = DM_Sans({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '700'], variable: '--font-dmsans', display: 'swap' })
+
+/** Denně znovu: věta „stačí i záloha“ platí jen do termínu doplatku. */
+export const revalidate = 86400
 
 const pageTitle = 'Tábor jako dárek pod stromeček'
 const pageDescription =
@@ -84,6 +94,10 @@ export default function VanocePage() {
   const prodejne = getTurnusy().filter(isBookable)
   const ceny = [...new Set(prodejne.map((t) => t.priceKc).filter((c): c is number => c !== null))]
   const cena = ceny.length > 0 ? `${ceny.length > 1 ? 'od ' : ''}${Math.min(...ceny).toLocaleString('cs-CZ')} Kč` : null
+  // „Stačí i záloha“ jen tehdy, když ji mají všechny prodejné termíny a dá se ještě zaplatit.
+  const dnes = new Date().toISOString().slice(0, 10)
+  const zalohy = [...new Set(prodejne.map((t) => (t.zaloha && zalohaDostupna(t, dnes) ? t.zaloha.castkaKc : null)))]
+  const zaloha = zalohy.length === 1 && zalohy[0] !== null ? `${zalohy[0].toLocaleString('cs-CZ')} Kč` : null
 
   return (
     <>
@@ -94,100 +108,153 @@ export default function VanocePage() {
         ]}
       />
       <Header vToku />
-      <main id="obsah" className="w2">
-        {/* ── Záhlaví ──────────────────────────────────────────────────── */}
-        <section className="zahlavi dark mrizka">
-          <Mrizka />
-          <div className="wrap vanoce-hero">
-            <div>
+      <main id="obsah" className={`w2 vanoce ${outfit.variable} ${dmSans.variable}`}>
+        {/* ── Hero: noc, sníh, poukaz převázaný stuhou ─────────────────── */}
+        <section className="v-hero">
+          <div className="v-snih" aria-hidden="true" />
+          <div className="wrap v-hero-in">
+            <div className="v-hero-text">
               <nav className="drob" aria-label="Drobečková navigace">
                 <Link href="/">Domů</Link> <span aria-hidden="true">/</span> <span>Tábor jako dárek</span>
               </nav>
-              <h1>{sazba('Dárek, na který se čeká celou zimu')}</h1>
-              <p className="zahlavi-perex">
+              <h1>{sazba('Tábor jako dárek pod stromeček')}</h1>
+              <p className="v-perex">
                 {sazba(
-                  'Darujte dítěti týden letního IT tábora. Vyberete termín, vyplníte přihlášku jako dárek a po zaplacení vám pošleme poukaz v PDF. Stačí ho vytisknout, zabalit a dát pod stromeček.'
+                  'Darujte dítěti od 9 do 15 let týden letního IT tábora v Praze nebo Karlových Varech. Vyberete termín, zaplatíte a poukaz v PDF vám hned přijde e-mailem. Vytisknete ho a dáte pod stromeček.'
                 )}
               </p>
-              <ul className="vyhody">
-                <li>
-                  <Ikona id="lide" />
-                  <b>{sazba('9–15 let')}</b>
-                  <span>i úplní začátečníci</span>
-                </li>
-                <li>
-                  <Ikona id="kalendar" />
-                  <b>Poukaz ihned</b>
-                  <span>PDF hned po zaplacení</span>
-                </li>
-                {cena && (
-                  <li>
-                    <Ikona id="pribor" />
-                    <b>{sazba(cena)}</b>
-                    <span>týden včetně oběda</span>
-                  </li>
-                )}
-              </ul>
-              <div className="zahlavi-akce">
-                <a className="btn btn-primary btn-lg" href="#tabory">
-                  Vybrat tábor jako dárek <Ikona id="dolu" />
+              <div className="v-akce">
+                <a className="btn btn-primary btn-lg" href="#terminy">
+                  Vybrat termín <Ikona id="dolu" />
+                </a>
+                <a className="v-odkaz" href="#jak">
+                  Jak to funguje
                 </a>
               </div>
+              <ul className="v-fakta">
+                <li>
+                  <Ikona id="lide" /> {sazba('I pro úplné začátečníky')}
+                </li>
+                <li>
+                  <Ikona id="mail" />{' '}
+                  {sazba(zaloha ? `Poukaz hned po zaplacení, stačí i záloha ${zaloha}` : 'Poukaz hned po zaplacení')}
+                </li>
+                <li>
+                  <Ikona id="ok" /> Na poukazu není cena
+                </li>
+              </ul>
             </div>
-            <figure className="vanoce-hero-obr">
-              <Image
-                src="/images/vanoce/robot.webp"
-                alt="Ilustrace: robot v čepici Santy s dárkem, 3D tiskárna tiskne vánoční stromek"
-                width={1400}
-                height={933}
-                sizes="(min-width: 900px) 540px, 100vw"
-                priority
-              />
+            <figure className="v-hero-obr">
+              <div className="v-hero-scena">
+                <Image
+                  src="/images/vanoce/robot.webp"
+                  alt="Ilustrace: robot v čepici Santy drží dárek, vedle 3D tiskárna tiskne vánoční stromek"
+                  width={1400}
+                  height={933}
+                  sizes="(min-width: 900px) 520px, 92vw"
+                  priority
+                />
+              </div>
+              <div className="v-hero-poukaz">
+                <Image
+                  src={DESIGN_POPIS[VYCHOZI_DESIGN].nahled}
+                  alt="Ukázka vytištěného dárkového poukazu"
+                  width={509}
+                  height={720}
+                  sizes="(min-width: 900px) 200px, 34vw"
+                  priority
+                />
+              </div>
             </figure>
+          </div>
+          <svg className="v-zavej" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 48 C 120 20 240 20 360 40 S 600 74 760 52 S 1040 12 1200 34 S 1380 62 1440 44 V80 H0 Z" />
+          </svg>
+        </section>
+
+        {/* ── Výběr termínu (hned pod herem) ───────────────────────────── */}
+        <section className="v-sec v-led v-vzor" id="terminy">
+          <div className="wrap">
+            <div className="v-sec-head">
+              <h2>Vyberte tábor a termín</h2>
+              <p>
+                {sazba(
+                  `Kliknutím na „Koupit jako dárek“ přejdete do přihlášky, dárek v ní už bude zaškrtnutý.${cena ? ` Týden stojí ${cena} včetně obědů.` : ''}${zaloha ? ` Poukaz pošleme už po zaplacení zálohy ${zaloha}.` : ''}`
+                )}
+              </p>
+            </div>
+            <DarkoveTabory />
           </div>
         </section>
 
         {/* ── Jak to funguje ───────────────────────────────────────────── */}
-        <section className="sec sec-papir">
+        <section className="v-sec v-bila" id="jak">
           <div className="wrap">
-            <div className="sec-head">
+            <div className="v-sec-head">
               <h2>Jak to funguje</h2>
             </div>
-            <ol className="vanoce-kroky">
+            <ol className="v-kroky">
               <li>
-                <b>Vyberte tábor a termín</b>
-                <span>{sazba('Praha nebo Karlovy Vary, 3D tisk, hry, AI nebo weby. Každý tábor je týden od pondělí do pátku.')}</span>
+                <div className="v-krok-obr">
+                  <Image src="/images/vanoce/darek.webp" alt="" width={692} height={800} sizes="160px" />
+                </div>
+                <h3>Vyberete tábor a termín</h3>
+                <p>{sazba('Praha nebo Karlovy Vary, vždy od pondělí do pátku. U termínu kliknete na „Koupit jako dárek“.')}</p>
               </li>
               <li>
-                <b>Vyplňte přihlášku jako dárek</b>
-                <span>{sazba('Zaškrtnete „Kupuji jako dárek“, vyberete grafiku poukazu a připíšete jméno a věnování.')}</span>
+                <div className="v-krok-obr v-krok-listy" aria-hidden="true">
+                  {(['hravy', 'skladaci', 'klasik'] as const).map((d) => (
+                    <Image
+                      key={d}
+                      src={DESIGN_POPIS[d].nahled}
+                      alt=""
+                      width={d === 'skladaci' ? 720 : 509}
+                      height={d === 'skladaci' ? 509 : 720}
+                      sizes="120px"
+                    />
+                  ))}
+                </div>
+                <h3>Zvolíte grafiku poukazu</h3>
+                <p>{sazba('V přihlášce vyberete jednu ze tří grafik a připíšete jméno a věnování. Změnit je můžete i po zaplacení.')}</p>
               </li>
               <li>
-                <b>Poukaz přijde e-mailem</b>
-                <span>{sazba('Hned po zaplacení dostanete poukaz v PDF. Vytisknete, zabalíte, hotovo.')}</span>
+                <div className="v-krok-obr">
+                  <Image src="/images/vanoce/stromek.webp" alt="" width={784} height={900} sizes="160px" />
+                </div>
+                <h3>Vytisknete a dáte pod stromeček</h3>
+                <p>{sazba('Po zaplacení vám poukaz přijde e-mailem v PDF. Vytisknete ho doma na běžný papír A4.')}</p>
               </li>
             </ol>
           </div>
         </section>
 
-        {/* ── Ukázky poukazů ───────────────────────────────────────────── */}
-        <section className="sec sec-tint">
+        {/* ── Grafiky poukazu ──────────────────────────────────────────── */}
+        <section className="v-sec v-led" id="grafiky">
           <div className="wrap">
-            <div className="sec-head">
+            <div className="v-sec-head">
               <h2>Tři grafiky poukazu</h2>
-              <p>{sazba('Vyberete si v přihlášce. Změnit ji můžete i po zaplacení.')}</p>
+              <p>{sazba('Na každé je tábor, termín, místo, jméno obdarovaného a vaše věnování. Cena na poukazu není.')}</p>
             </div>
-            <div className="vanoce-grafiky">
+            <div className="v-grafiky">
               {DESIGNY.map((d) => {
                 const p = DESIGN_POPIS[d]
                 return (
-                  <figure key={d}>
-                    <div className="obr">
-                      <Image src={p.nahled} alt={`Ukázka poukazu: ${p.nazev}`} width={d === 'skladaci' ? 720 : 509} height={d === 'skladaci' ? 509 : 720} sizes="(min-width: 760px) 340px, 90vw" />
+                  <figure key={d} className={`v-grafika v-grafika-${d}`}>
+                    <div className="v-list">
+                      <Image
+                        src={p.nahled}
+                        alt={`Ukázka poukazu: ${p.nazev}`}
+                        width={d === 'skladaci' ? 720 : 509}
+                        height={d === 'skladaci' ? 509 : 720}
+                        sizes="(min-width: 900px) 340px, 80vw"
+                      />
                     </div>
                     <figcaption>
                       <b>{p.nazev}</b>
-                      {sazba(p.popis)}
+                      <span>{sazba(p.popis)}</span>
+                      <a className="v-odkaz" href={`/api/poukaz/nahled/${d}`} target="_blank" rel="noopener">
+                        Ukázka v PDF
+                      </a>
                     </figcaption>
                   </figure>
                 )
@@ -196,19 +263,8 @@ export default function VanocePage() {
           </div>
         </section>
 
-        {/* ── Tábory podle měst ────────────────────────────────────────── */}
-        <section className="sec bez-linky" id="tabory">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2>Vyberte tábor</h2>
-              <p>{sazba('U termínu klikněte na „Koupit jako dárek“. Obsazené termíny dárek nenabízí.')}</p>
-            </div>
-            <TaboryPodleMest darek />
-          </div>
-        </section>
-
         {/* ── Dotazy ───────────────────────────────────────────────────── */}
-        <section className="sec sec-faq" id="faq">
+        <section className="sec sec-faq v-faq" id="faq">
           <div className="wrap bok">
             <div className="sec-head">
               <h2>Dotazy k dárku</h2>
