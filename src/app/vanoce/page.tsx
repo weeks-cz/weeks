@@ -57,7 +57,7 @@ const DOTAZY = [
   {
     question: 'Co přesně daruji?',
     answer:
-      'Zaplacené místo na konkrétním turnusu tábora (termín a místo si vyberete). Nejde o poukaz na částku, poukaz je potvrzení, že místo je rezervované a zaplacené.',
+      'Zaplacené místo na konkrétním turnusu tábora (termín a místo si vyberete). Nejde o poukaz na částku, poukaz je potvrzení, že místo je rezervované a zaplacené. Pravidla dárkového poukazu shrnují obchodní podmínky v čl. 19.4.',
   },
   {
     question: 'Kdy a jak poukaz dostanu?',
@@ -81,7 +81,7 @@ const DOTAZY = [
   {
     question: 'Co když termín dítěti nebude vyhovovat?',
     answer:
-      'Ozvěte se nám, pokusíme se najít jiný termín, pokud je volné místo. Zrušení zdarma je možné do 30 dnů před začátkem tábora, potom podle obchodních podmínek.',
+      'Ozvěte se nám, pokusíme se najít jiný termín, pokud je volné místo. Zrušení zdarma je možné do 30 dnů před začátkem tábora, potom podle storno podmínek v čl. 22 obchodních podmínek.',
   },
   {
     question: 'Ztratil jsem e-mail s poukazem.',

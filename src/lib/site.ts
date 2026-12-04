@@ -102,11 +102,12 @@ export const PROVOZNI_DOBA = {
  * `ucinnost` je den, od kterého platí aktuální znění. Po každé VĚCNÉ změně
  * textu (jiné povinnosti, ceny, lhůty, zpracování údajů) ho posuňte na den
  * nasazení; překlep nebo přeformulování bez změny smyslu mění jen
- * `aktualizace`. Podmínky: poslední věcná změna 10. 11. 2026 (co je v ceně
- * podle tábora), předtím 2. 11. (záloha) a 10. 10. (výčet ceny, faktura).
+ * `aktualizace`. Podmínky: poslední věcná změna 4. 12. 2026 (čl. 19.4 dárkový
+ * poukaz), předtím 10. 11. (co je v ceně podle tábora), 2. 11. (záloha)
+ * a 10. 10. (výčet ceny, faktura).
  */
 export const PRAVNI_ZNENI = {
-  podminky: { ucinnost: '10. listopadu 2026', aktualizace: '12. listopadu 2026' },
+  podminky: { ucinnost: '4. prosince 2026', aktualizace: '4. prosince 2026' },
   gdpr: { ucinnost: '16. září 2026', aktualizace: '11. října 2026' },
 } as const
 

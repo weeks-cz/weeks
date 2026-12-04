@@ -3795,7 +3795,8 @@ html {
     transform: translate(-1px, -1px);
     box-shadow: 4px 4px 0 var(--ink);
   }
-  .w2 .dark .btn-primary:hover {
+  .w2 .dark .btn-primary:hover,
+  .w2 .v-hero .btn-primary:hover {
     box-shadow: 4px 4px 0 var(--white);
   }
   .w2 .dark .box .btn-primary:hover,
@@ -6103,11 +6104,14 @@ main.w2 > .dark:last-child {
     radial-gradient(50% 60% at 10% 100%, rgba(79, 70, 229, 0.45), transparent 70%),
     linear-gradient(160deg, var(--v-noc) 0%, var(--v-noc-2) 100%);
 }
+/* Hero není `.dark`, takže by drobečky zdědily tmavé `--muted` – tady
+   je barva nastavená na celý řádek (odkaz, lomítko i aktuální stránka). */
 .w2 .v-hero .drob {
   margin-bottom: 18px;
+  color: var(--on-dark-muted);
 }
 .w2 .v-hero .drob a {
-  color: var(--on-dark-muted);
+  color: var(--on-dark);
 }
 /* Sníh: dvě vrstvy teček, každá jinou rychlostí. Při omezeném pohybu stojí. */
 .w2 .v-snih,
@@ -6173,8 +6177,9 @@ main.w2 > .dark:last-child {
   gap: 12px 22px;
   margin-top: 24px;
 }
-.w2 .v-akce .btn-primary {
-  box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.7);
+/* Na tmavém pozadí bez stínu, stejně jako `.dark .btn-primary`. */
+.w2 .v-hero .btn-primary {
+  box-shadow: none;
 }
 .w2 .v-odkaz {
   font-weight: 600;
@@ -6518,9 +6523,12 @@ main.w2 > .dark:last-child {
     text-align: center;
   }
 }
+/* Řádek mřížky má pevnou výšku, aby `max-height: 100%` u obrázku platilo –
+   s automatickým řádkem ilustrace přetékala dolů až k nadpisu kroku. */
 .w2 .v-krok-obr {
   grid-row: span 2;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   height: 92px;
 }
@@ -6528,7 +6536,7 @@ main.w2 > .dark:last-child {
   .w2 .v-krok-obr {
     grid-row: auto;
     height: 170px;
-    margin-bottom: 10px;
+    margin-bottom: 28px;
   }
 }
 .w2 .v-krok-obr img {
@@ -6648,4 +6656,57 @@ main.w2 > .dark:last-child {
 }
 .w2 .v-faq {
   border-top: 0;
+}
+
+/* „Koupit jako dárek“ na stránce termínu (NakupniBox). Box stojí v `.dark`
+   detailu, takže obecné `.dark .btn-outline` mu dávalo světlý obrys na bílém
+   boxu – tlačítko skoro nebylo vidět. Tady má tmavý obrys a světlou výplň:
+   viditelné, ale pořád druhé za amber „Přihlásit dítě“. Podél horní hrany
+   visí světýlka (SVG dlaždice, `round` = vždy celé žárovky); třpyt jen
+   při povoleném pohybu. Sezónní dekorace – po Vánocích `::before`/`::after`
+   smazat. */
+.w2 .btn-outline.btn-darek {
+  position: relative;
+  border-color: var(--ink);
+  background: #f3f5ff;
+  color: var(--ink);
+}
+.w2 .btn-outline.btn-darek:hover {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.w2 .btn-darek::before,
+.w2 .btn-darek::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 12px;
+  right: 12px;
+  height: 16px;
+  pointer-events: none;
+}
+/* Drát s objímkami: jeden oblouk na 30 px, `round` ho natáhne na celé
+   oblouky (odchylka pár procent, `preserveAspectRatio='none'`). */
+.w2 .btn-darek::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16' viewBox='0 0 30 16' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q15 12 30 2' fill='none' stroke='%231e1b4b' stroke-opacity='.6'/%3E%3Crect x='13.7' y='6' width='2.6' height='2.6' rx='.6' fill='%234a4f6a'/%3E%3C/svg%3E")
+    0 0 / 30px 16px round no-repeat;
+}
+/* Žárovky: barevné pruhy po 30 px vykrojené maskou žárovky – barvy se
+   střídají a každá žárovka visí na svém oblouku. */
+.w2 .btn-darek::after {
+  background: repeating-linear-gradient(90deg, #f59e0b 0 30px, #e11d48 30px 60px, #22d3ee 60px 90px, #10b981 90px 120px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16' viewBox='0 0 30 16' preserveAspectRatio='none'%3E%3Cellipse cx='15' cy='11.8' rx='2.6' ry='3.4'/%3E%3C/svg%3E")
+    0 0 / 30px 16px round no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16' viewBox='0 0 30 16' preserveAspectRatio='none'%3E%3Cellipse cx='15' cy='11.8' rx='2.6' ry='3.4'/%3E%3C/svg%3E")
+    0 0 / 30px 16px round no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .w2 .btn-darek::after {
+    animation: svetylka 2.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes svetylka {
+  to {
+    filter: brightness(1.35) saturate(1.1);
+  }
 }
