@@ -73,6 +73,18 @@ let logo_: Buffer | null = null
  * Zdroje v plném rozlišení jsou mimo repo v `weeks-poukazy/obrazky/`.
  * Když soubor chybí, šablona nakreslí vektorovou náhradu. Žádné fotky dětí.
  */
+/**
+ * Velikost písma jména obdarovaného. Jméno smí mít 60 znaků
+ * (`MAX_JMENO`) a v plné velikosti by zabralo tři řádky a odsunulo obsah
+ * do patičky. Běžné jméno se nemění, delší se zmenší.
+ */
+export function velikostJmena(jmeno: string, zaklad: number): number {
+  const n = jmeno.length
+  if (n <= 28) return zaklad
+  if (n <= 42) return Math.round(zaklad * 0.78)
+  return Math.round(zaklad * 0.62)
+}
+
 export type Ilustrace = 'stromek' | 'darek' | 'robot' | 'vzor'
 
 const cacheObrazku = new Map<string, Buffer | null>()

@@ -1,6 +1,6 @@
 import { Page, View, Text, Image } from '@react-pdf/renderer'
 import type { PoukazData } from '../data'
-import { B, logo, obrazek, Rastr, Prechod, KresbaDilna, Fajfka, Linky, Stitek, Radky } from './styl'
+import { B, logo, obrazek, Rastr, Prechod, KresbaDilna, Fajfka, Linky, Stitek, Radky, velikostJmena } from './styl'
 
 /**
  * Klasický poukaz: A4 na výšku, jednostranný. Bílý papír (šetří toner),
@@ -77,7 +77,7 @@ export function Klasik({ d }: { d: PoukazData }) {
           <Text style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 13, color: B.primary, marginBottom: 5, width: 34 }}>Pro</Text>
           <View style={{ flex: 1 }}>
             {d.recipientName ? (
-              <Text style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 26, color: B.primary900, letterSpacing: -0.3 }}>
+              <Text style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: velikostJmena(d.recipientName, 26), color: B.primary900, letterSpacing: -0.3 }}>
                 {d.recipientName}
               </Text>
             ) : (

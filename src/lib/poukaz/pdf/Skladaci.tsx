@@ -1,6 +1,6 @@
 import { Page, View, Text, Image, Svg, Line } from '@react-pdf/renderer'
 import { sazbaPdf, type PoukazData } from '../data'
-import { B, logo, obrazek, Rastr, Prechod, KresbaDilna, Fajfka, Linky, Stitek, Radky } from './styl'
+import { B, logo, obrazek, Rastr, Prechod, KresbaDilna, Fajfka, Linky, Stitek, Radky, velikostJmena } from './styl'
 
 /**
  * Přáníčko A5: dvě strany A4 na šířku, tisk oboustranně s otočením podél
@@ -113,8 +113,10 @@ export function Skladaci({ d }: { d: PoukazData }) {
             </View>
           )}
           {stromek && (
-            <View style={{ marginTop: 'auto', alignItems: 'center' }}>
-              <Image src={stromek} style={{ width: 130, height: 152, objectFit: 'contain' }} />
+            // Stromek má bílý podklad: na tónované ploše stojí ve vlastní bílé
+            // kartičce, ne jako bílý obdélník.
+            <View style={{ marginTop: 'auto', alignSelf: 'center', backgroundColor: '#ffffff', borderRadius: 14, padding: 8 }}>
+              <Image src={stromek} style={{ width: 116, height: 136, objectFit: 'contain' }} />
             </View>
           )}
           <Text style={{ fontSize: 7.5, color: B.muted, marginTop: stromek ? 12 : 'auto', lineHeight: 1.4 }}>
@@ -125,14 +127,17 @@ export function Skladaci({ d }: { d: PoukazData }) {
         {/* Pravá vnitřní strana: pro koho, věnování, od koho */}
         <View style={{ width: POL, height: H, position: 'relative' }}>
           {vzor ? (
-            <Image src={vzor} style={{ position: 'absolute', top: 0, left: 0, width: POL, height: H, objectFit: 'cover', opacity: 0.55 }} />
+            // vzor.jpg je oříznutý přesně na poměr poloviny listu: react-pdf
+            // u objectFit „cover“ obrázek neořízne a ten pak přetekl přes
+            // přehyb do levé strany i za pravý okraj.
+            <Image src={vzor} style={{ position: 'absolute', top: 0, left: 0, width: POL, height: H, opacity: 0.9 }} />
           ) : (
             <Rastr sirka={POL} vyska={H} pruhlednost={0.05} />
           )}
-          <View style={{ position: 'absolute', top: 26, left: 26, width: POL - 52, height: H - 52, backgroundColor: '#ffffff', borderRadius: 16, padding: 24 }}>
+          <View style={{ position: 'absolute', top: 26, left: 26, width: POL - 52, height: H - 52, backgroundColor: '#ffffff', borderRadius: 16, borderWidth: 1, borderColor: '#dfe2f0', padding: 24 }}>
             <Stitek barva={B.primary}>Pro</Stitek>
             {d.recipientName ? (
-              <Text style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 26, lineHeight: 1.1, color: B.primary900, marginTop: 2 }}>
+              <Text style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: velikostJmena(d.recipientName, 26), lineHeight: 1.1, color: B.primary900, marginTop: 2 }}>
                 {d.recipientName}
               </Text>
             ) : (

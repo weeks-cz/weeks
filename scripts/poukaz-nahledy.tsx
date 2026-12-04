@@ -31,6 +31,14 @@ const VZORY = [
     dedication:
       'Ať tě v létě baví každý den. Přejeme hodně radosti, nových kamarádů a chytrých nápadů, ať si postavíš vlastního asistenta a naučíš ho vtipkovat.\nS láskou\nmáma a táta',
   },
+  {
+    // Na hraně validace (`darekSchema`): jméno 60 znaků, věnování 280 znaků ve 4 řádcích.
+    nazev: 'maximalni',
+    termId: 'kv-2027-cervenec',
+    recipientName: 'Maximiliána Šárka Wittgensteinová-Dvořáková-Šťastná Mmmmmmmm',
+    dedication:
+      'Milá Maximiliáno, přejeme ti léto plné nápadů, vlastních modelů a nových kamarádů.\nAť tě baví každý den a ať si domů odneseš spoustu výtisků, které ti doma vystavíme.\nS láskou a velkým objetím od babičky Wilhelminy a dědy Maxmiliána.\nVeselé Vánoce a šťastný nový rok, Wilmo!',
+  },
 ] as const
 
 async function main() {
