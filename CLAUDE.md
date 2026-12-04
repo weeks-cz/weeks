@@ -449,6 +449,33 @@ prototype — they were built here from the same stylesheet.
     `tabory.test.ts`, because cards standing side by side must keep the same
     number of lines.
 
+### Dárkové poukazy (`/vanoce`, `/poukaz`)
+
+Built 2026-12-04 on `feat-vanocni-darkove-poukazy`, plan in
+`docs/plans/2026-12-04-darkove-poukazy.md`. A voucher **is a paid
+registration** for one specific turnus — no amount vouchers, no discount codes.
+
+- **Data**: table `gift_vouchers` (migration `022`, 1:1 with `registrations`,
+  `ON DELETE CASCADE`). `registrations` and `create_registration` are untouched
+  — the hub shares them. Migration must run **before** the web deploy: without
+  it a gift registration is cancelled with a 500, a normal one still works.
+- **Two identifiers**: `token` (32 random bytes, base64url, 43 chars) is the
+  secret in `/poukaz/<token>`; `cislo` (`W-XXXXXX`, no 0/O/1/I/L) is the human
+  order number. The number alone never shows or sends anything.
+- **Valid** when `payment_status` is `completed` or `partial` and the
+  registration is not cancelled (`src/lib/poukaz/platnost.ts`) — a záloha is
+  enough to get the voucher.
+- **"Ztratil jsem e-mail"** (`/poukaz`, `/api/poukaz/znovu`): always the same
+  answer, sends only to the order's own e-mail, IP limit 5/10 min and a 10 min
+  cooldown per voucher (`resent_at`).
+- **PDF**: `@react-pdf/renderer` (`serverExternalPackages`), fonts and images
+  in `src/lib/poukaz/{fonty,obrazky}` traced via `outputFileTracingIncludes`.
+  Three designs (`klasik` default, `skladaci` A5 fold, `hravy`). **No price on
+  the voucher.** Text from data goes through `sazbaPdf()` (U+2060 is not in
+  the fonts); a `\n` inside `<Text>` falls back to Helvetica — use `Radky`.
+  `npx tsx scripts/poukaz-nahledy.tsx <dir>` renders every variant.
+- Analytics: GA only (`darek_*`, `poukaz_*`), no new Meta events.
+
 ### `/oslavy`
 
 Kids' parties and events, live since 2026-09-22. Spec:
