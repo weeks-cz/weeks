@@ -29,7 +29,14 @@ function accessToken(): string | undefined {
   return process.env.META_CAPI_ACCESS_TOKEN?.trim()
 }
 
+/**
+ * Preview deployments share the production database, so people test real
+ * registrations there. Those must not reach Meta as conversions: on a preview
+ * CAPI only runs with `META_TEST_EVENT_CODE`, which routes the event to Test
+ * Events instead of the ad signal (2026-12-04, gift voucher walkthrough).
+ */
 export function isMetaCapiConfigured(): boolean {
+  if (process.env.VERCEL_ENV === 'preview' && !process.env.META_TEST_EVENT_CODE?.trim()) return false
   return Boolean(pixelId() && accessToken())
 }
 
