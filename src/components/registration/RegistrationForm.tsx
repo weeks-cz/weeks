@@ -9,7 +9,10 @@ import { getFocusModules } from '@/lib/focus'
 import { zalohaDostupna, zruseniZdarmaDo, type PaymentPlan } from '@/lib/zaloha'
 import { formatDatumCs, pragueIsoDate } from '@/lib/dates'
 import { turnusLabels } from '@/components/turnusy/TurnusCard'
-import { trackRegistrationSubmit, trackRegistrationStep } from '@/lib/analytics'
+import { trackRegistrationSubmit, trackRegistrationStep, trackDarekPrepnut, trackDarekDesign } from '@/lib/analytics'
+import { darekSchema } from '@/lib/poukaz/schema'
+import { VYCHOZI_DESIGN } from '@/lib/poukaz/typy'
+import { DarekPrepinac, DarekNastaveni, type DarekHodnoty } from './DarekVolby'
 import Link from 'next/link'
 import { Ikona } from '@/components/w2/Ikona'
 import { Mrizka } from '@/components/w2/Mrizka'
@@ -77,6 +80,26 @@ export function RegistrationForm() {
   // Výchozí volba je záloha, pokud je dostupná. Server ji stejně ověří.
   const [paymentPlan, setPaymentPlan] = useState<PaymentPlan>('zaloha')
 
+  // Dárek: `?darek=1` z /vanoce nebo ze stránky termínu přepínač předvyplní.
+  // Grafika a texty se volí v kroku Shrnutí — před platbou, aby po zaplacení
+  // stačil jediný e-mail s poukazem.
+  const [darek, setDarek] = useState(searchParams.get('darek') === '1')
+  const [darekHodnoty, setDarekHodnoty] = useState<DarekHodnoty>({
+    design: VYCHOZI_DESIGN,
+    recipient_name: '',
+    dedication: '',
+  })
+
+  function prepniDarek(v: boolean) {
+    setDarek(v)
+    trackDarekPrepnut({ zapnuto: v, termId, zdroj: 'formular' })
+  }
+
+  function zmenDarek(h: DarekHodnoty) {
+    if (h.design !== darekHodnoty.design) trackDarekDesign({ design: h.design, misto: 'formular' })
+    setDarekHodnoty(h)
+  }
+
   const vopUrl = '/podminky'
   const gdprUrl = '/gdpr'
 
@@ -87,6 +110,7 @@ export function RegistrationForm() {
   useEffect(() => {
     if (!turnus || !isBookable(turnus)) return
     trackRegistrationStep({ step: 1, locationId: turnus.city, program: turnus.taborIds[0] ?? '', termId })
+    if (searchParams.get('darek') === '1') trackDarekPrepnut({ zapnuto: true, termId, zdroj: 'odkaz' })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -172,8 +196,18 @@ export function RegistrationForm() {
   }
 
   async function handleSubmit() {
-    setIsSubmitting(true)
     setError(null)
+    // Dárek se validuje stejným schématem jako na serveru (délky, řádky).
+    let darekPayload: ReturnType<typeof darekSchema.parse> | null = null
+    if (darek) {
+      const r = darekSchema.safeParse(darekHodnoty)
+      if (!r.success) {
+        setFieldErrors(r.error.flatten().fieldErrors as Record<string, string[]>)
+        return
+      }
+      darekPayload = r.data
+    }
+    setIsSubmitting(true)
 
     try {
       const response = await fetch('/api/register', {
@@ -194,6 +228,7 @@ export function RegistrationForm() {
           term_end: turnus?.end ?? '',
           payment_amount: turnus?.priceKc ?? 0,
           payment_plan: zaloha ? paymentPlan : 'plna',
+          darek: darekPayload,
         }),
       })
 
@@ -209,6 +244,7 @@ export function RegistrationForm() {
         termId,
         value: turnus?.priceKc ?? 0,
         registrationId: data.registrationId,
+        darek: !!darekPayload,
       })
 
       router.push(data.paymentUrl)
@@ -334,7 +370,13 @@ export function RegistrationForm() {
             {/* Step 1: Parent */}
             {step === 1 && (
               <div key="step1">
-                <h2>Zákonný zástupce</h2>
+                <DarekPrepinac zapnuto={darek} onZmena={prepniDarek} id="darek_krok1" />
+                <h2>{darek ? 'Objednatel (zákonný zástupce)' : 'Zákonný zástupce'}</h2>
+                {darek && (
+                  <p className="pole-pozn darek-pozn">
+                    {sazba('Vyplňte sebe jako objednatele. Na váš e-mail pošleme poukaz, fakturu i nástupní list.')}
+                  </p>
+                )}
                 <div className="formular-krok">
                   <div className={pole('parent_name')}>
                     <label htmlFor="parent_name">Jméno a příjmení *</label>
@@ -364,6 +406,11 @@ export function RegistrationForm() {
             {step === 2 && (
               <div key="step2">
                 <h2>Údaje o dítěti</h2>
+                {darek && (
+                  <p className="pole-pozn darek-pozn">
+                    {sazba('Údaje potřebujeme kvůli rezervaci místa a věku dítěte. Pokud něco nevíte jistě (pojišťovnu, zdravotní omezení, vyzvedávání), vyplňte, co znáte, a před táborem nám změny napište na info@weeks.cz.')}
+                  </p>
+                )}
                 <div className="formular-krok">
                   <div className={pole('child_name')}>
                     <label htmlFor="child_name">Jméno a příjmení *</label>
@@ -598,6 +645,19 @@ export function RegistrationForm() {
                     </div>
                   </div>
 
+                  <div className="darek-blok oddelit">
+                    <DarekPrepinac zapnuto={darek} onZmena={prepniDarek} id="darek_krok5" />
+                    {darek && (
+                      <DarekNastaveni
+                        hodnoty={darekHodnoty}
+                        onZmena={zmenDarek}
+                        jmenoPlaceholder={child.child_name.split(' ')[0] || 'např. Tomáš'}
+                        nahledTermin={turnus.id}
+                        chyby={fieldErrors}
+                      />
+                    )}
+                  </div>
+
                   <div className="pole oddelit">
                     <label htmlFor="customer_note">Poznámka k objednávce <i>(nepovinné)</i></label>
                     <textarea
@@ -662,7 +722,7 @@ export function RegistrationForm() {
 
           {/* ── Souhrn tábora (jen počítač; na mobilu je totéž v záhlaví) ── */}
           <aside className="souhrn" aria-label="Vybraný tábor">
-            <span className="souhrn-stitek">Vybraný tábor</span>
+            <span className="souhrn-stitek">{darek ? '🎁 Tábor jako dárek' : 'Vybraný tábor'}</span>
             <h2>{tabor ? tabor.name : focusNames}</h2>
             <ul className="souhrn-radky">
               <li>

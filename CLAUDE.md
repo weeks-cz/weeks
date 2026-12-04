@@ -449,6 +449,46 @@ prototype — they were built here from the same stylesheet.
     `tabory.test.ts`, because cards standing side by side must keep the same
     number of lines.
 
+### Dárkové poukazy (`/vanoce`, `/poukaz`)
+
+Built 2026-12-04 on `feat-vanocni-darkove-poukazy`, plan in
+`docs/plans/2026-12-04-darkove-poukazy.md`. A voucher **is a paid
+registration** for one specific turnus — no amount vouchers, no discount codes.
+
+- **Data**: table `gift_vouchers` (migration `022`, 1:1 with `registrations`,
+  `ON DELETE CASCADE`). `registrations` and `create_registration` are untouched
+  — the hub shares them. Migration must run **before** the web deploy: without
+  it a gift registration is cancelled with a 500, a normal one still works.
+- **Two identifiers**: `token` (32 random bytes, base64url, 43 chars) is the
+  secret in `/poukaz/<token>`; `cislo` (`W-XXXXXX`, no 0/O/1/I/L) is the human
+  order number. The number alone never shows or sends anything.
+- **Valid** when `payment_status` is `completed` or `partial` and the
+  registration is not cancelled (`src/lib/poukaz/platnost.ts`) — a záloha is
+  enough to get the voucher.
+- **"Ztratil jsem e-mail"** (`/poukaz`, `/api/poukaz/znovu`): always the same
+  answer, sends only to the order's own e-mail, IP limit 5/10 min and a 10 min
+  cooldown per voucher (`resent_at`).
+- **PDF**: `@react-pdf/renderer` (`serverExternalPackages`), fonts and images
+  in `src/lib/poukaz/{fonty,obrazky}` traced via `outputFileTracingIncludes`.
+  Three designs (`klasik` default, `skladaci` A5 fold, `hravy`). **No price on
+  the voucher.** Text from data goes through `sazbaPdf()` (U+2060 is not in
+  the fonts); a `\n` inside `<Text>` falls back to Helvetica — use `Radky`.
+  `npx tsx scripts/poukaz-nahledy.tsx <dir>` renders every variant.
+- Analytics: GA only (`darek_*`, `poukaz_*`), no new Meta events.
+- **`/vanoce` must not look like the camp listing** (Lukáš 2026-12-04). Order:
+  hero → camps by city (`components/vanoce/DarkoveTabory`, compact gift
+  cards, not `TaboryPodleMest`) → how it works in 3 steps → the three voucher
+  designs → FAQ. Own fonts (Outfit + DM Sans via `next/font`, like the PDF),
+  night hero with snow and the printed voucher tied with a ribbon; CSS block
+  "/vanoce" at the end of `redesign.css`, classes prefixed `v-`. "Stačí i
+  záloha" is computed from the turnusy (`revalidate` daily).
+- **Voucher wording**: the playful design uses the same words as the others
+  (Pro, Věnování, Co dítě na táboře čeká, Odnese si) — "Hráč", "Odemčeno na
+  léto", "Mise" were rejected; `pdf.test.ts` guards it. Never `objectFit:
+  'cover'` in react-pdf: it scales without clipping and the image spills over
+  the page (that was the foldable voucher's overflow) — crop the file to the
+  box's aspect instead. A 60-char name shrinks (`velikostJmena`).
+
 ### `/oslavy`
 
 Kids' parties and events, live since 2026-09-22. Spec:

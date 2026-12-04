@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { darekSchema } from './poukaz/schema'
 
 export const parentSchema = z.object({
   parent_name: z.string().min(3, 'Jméno musí mít alespoň 3 znaky'),
@@ -72,6 +73,10 @@ export const registrationSchema = parentSchema
     // Volba rodiče na posledním kroku: záloha (výchozí), nebo celá cena. Server
     // ji přepne na plnou platbu, když záloha není dostupná (viz getTrustedPlan).
     payment_plan: z.enum(['plna', 'zaloha']).optional().default('zaloha'),
+    // Dárek (vánoční poukaz): grafika, jméno obdarovaného a věnování. Bez pole
+    // je to běžná přihláška. Do `registrations` se neukládá — jde do
+    // `gift_vouchers` (migrace 022), viz /api/register.
+    darek: darekSchema.optional().nullable(),
   })
   // Pojistka na serveru: klient souhlas vynucuje v kroku 4, ale API se dá
   // zavolat i bez formuláře — zdravotní údaje bez souhlasu se neuloží.

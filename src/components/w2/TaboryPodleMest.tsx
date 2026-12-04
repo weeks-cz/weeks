@@ -21,8 +21,9 @@ import { getCitiesWithTurnusy, getTurnusyByCity, isBookable, type Turnus } from 
  * města, proto schema bere turnusy všech.
  */
 
-function kartyMesta(mesto: CityId) {
-  const turnusyMesta = getTurnusyByCity(mesto)
+function kartyMesta(mesto: CityId, darek: boolean) {
+  // Dárek jde koupit jen na prodejný termín — chystaný tábor v dárkovém výpisu není.
+  const turnusyMesta = getTurnusyByCity(mesto).filter((t) => !darek || isBookable(t) || t.status === 'plno')
   return (
     getAktivniTabory()
       .filter((tabor) => turnusyMesta.some((t) => t.taborIds.includes(tabor.id)))
@@ -39,9 +40,9 @@ function kartyMesta(mesto: CityId) {
   )
 }
 
-export function TaboryPodleMest({ schema = false }: { schema?: boolean }) {
+export function TaboryPodleMest({ schema = false, darek = false }: { schema?: boolean; darek?: boolean }) {
   const bloky = getCitiesWithTurnusy().map((id) => {
-    const karty = kartyMesta(id)
+    const karty = kartyMesta(id, darek)
     return {
       id,
       name: getCity(id).name,
@@ -49,12 +50,12 @@ export function TaboryPodleMest({ schema = false }: { schema?: boolean }) {
       obsah: (
         <div className={`tabory${karty.length === 1 ? ' jedna' : ''}`}>
           {karty.map((k) => (
-            <TaborKarta key={k.tabor.id} tabor={k.tabor} mesto={id} stitekMesta={false} turnusy={k.turnusy} />
+            <TaborKarta key={k.tabor.id} tabor={k.tabor} mesto={id} stitekMesta={false} turnusy={k.turnusy} darek={darek} />
           ))}
         </div>
       ),
     }
-  })
+  }).filter((b) => !darek || b.karty.length > 0)
   const turnusy: Turnus[] = bloky.flatMap((b) => b.karty.flatMap((k) => k.turnusy))
 
   if (bloky.length === 0) return null

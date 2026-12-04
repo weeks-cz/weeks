@@ -11,6 +11,7 @@ import { formatTermLabel, pragueIsoDate } from '@/lib/dates'
 import { getTurnusById } from '@/lib/turnusy'
 import { zalohaDostupna } from '@/lib/zaloha'
 import { sendMetaEvent, isMetaCapiConfigured } from '@/lib/meta-capi'
+import { vlozPoukaz } from '@/lib/poukaz/db'
 
 const SITE_URL = 'https://weeks.cz'
 
@@ -72,9 +73,12 @@ export async function POST(request: NextRequest) {
 
     // Atomic, race-safe insert: the DB function takes a per-term advisory lock,
     // re-counts active registrations, and inserts only if there is room.
+    // `darek` do create_registration nepatří (funkce je sdílená s hubem a sloupec
+    // nemá) — poukaz se vkládá zvlášť hned po ní.
+    const { darek, ...registrace } = parsed.data
     const { data: newId, error } = await supabase.rpc('create_registration', {
       payload: {
-        ...parsed.data,
+        ...registrace,
         location_id: trustedLocationId,
         payment_amount: trustedPrice,
         payment_plan: trustedPlan,
@@ -92,6 +96,20 @@ export async function POST(request: NextRequest) {
       }
       reportError(error, { route: 'register', reason: 'rpc-insert' })
       return NextResponse.json({ error: API_ERRORS.registrationFailed }, { status: 500 })
+    }
+
+    // Dárek: poukaz se zakládá PŘED e-mailem a CAPI níže. Když se nepovede,
+    // registraci stornujeme a rodič dostane chybu — nesmí zaplatit dárek, ke
+    // kterému by nepřišel poukaz (ani mu nesmí přijít „zaplaťte“ e-mail).
+    let darekCislo: string | null = null
+    if (darek) {
+      try {
+        darekCislo = (await vlozPoukaz(supabase, newId as string, darek)).cislo
+      } catch (e) {
+        reportError(e, { route: 'register', reason: 'gift-voucher-insert' })
+        await supabase.from('registrations').update({ status: 'cancelled' }).eq('id', newId as string)
+        return NextResponse.json({ error: API_ERRORS.registrationFailed }, { status: 500 })
+      }
     }
 
     // Instant "registration received — please pay" email. Sent AFTER the response
@@ -115,6 +133,7 @@ export async function POST(request: NextRequest) {
             priceKc: trustedPrice,
             zalohaKc,
             paymentUrl: `${SITE_URL}/platba/${newId}?location=${trustedLocationId}`,
+            darekCislo,
           })
           await sendEmail({ to: d.parent_email, subject, html })
         } catch (e) {
@@ -168,6 +187,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       registrationId: newId,
       paymentUrl: `/platba/${newId}`,
+      ...(darekCislo ? { darekCislo } : {}),
     })
   } catch (e) {
     reportError(e, { route: 'register', reason: 'unhandled' })

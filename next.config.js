@@ -1,5 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Dárkový poukaz: react-pdf běží jen na serveru (Node), nebalit ho.
+  serverExternalPackages: ['@react-pdf/renderer'],
+  // Písma a ilustrace poukazu čte react-pdf z disku — do funkcí, které PDF
+  // renderují, se musí přibalit (jinak na Vercelu chybí).
+  outputFileTracingIncludes: {
+    '/api/poukaz/**/*': [
+      './src/lib/poukaz/fonty/**/*',
+      './src/lib/poukaz/obrazky/**/*',
+      './public/images/weeks-logo.png',
+    ],
+    '/api/payment/comgate/callback': [
+      './src/lib/poukaz/fonty/**/*',
+      './src/lib/poukaz/obrazky/**/*',
+      './public/images/weeks-logo.png',
+    ],
+  },
   images: {
     // Next 16 defaults to [75] and rejects other q values — 90 is opt-in for
     // the above-the-fold hero photo.

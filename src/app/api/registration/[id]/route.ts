@@ -4,6 +4,7 @@ import { API_ERRORS } from '@/lib/api-messages'
 import { reportError, reportMessage } from '@/lib/observability'
 import { verifyRegistrationToken } from '@/lib/registration-token'
 import { getTrustedProgramName } from '@/lib/payment-pricing'
+import { poukazRegistrace } from '@/lib/poukaz/db'
 
 export const dynamic = 'force-dynamic'
 
@@ -65,7 +66,22 @@ export async function GET(
       })
     }
 
-    return NextResponse.json({ registration: { ...rest, program: programName, termId: term_id } })
+    // Dárek: jen číslo objednávky (pro „ztratil jsem e-mail“) a příznak, že
+    // poukaz existuje. Token poukazu sem nepatří — stažení jde přes
+    // /api/poukaz/registrace/[id]/pdf se stejným HMAC tokenem jako tahle stránka.
+    let darek: { cislo: string } | null = null
+    try {
+      const poukaz = await poukazRegistrace(supabase, id)
+      if (poukaz) darek = { cislo: poukaz.cislo }
+    } catch (e) {
+      // Bez migrace 022 tabulka neexistuje — stránka potvrzení musí fungovat dál.
+      reportMessage('Registration confirmation: gift voucher lookup failed', {
+        registrationId: id,
+        error: e instanceof Error ? e.message : String(e),
+      })
+    }
+
+    return NextResponse.json({ registration: { ...rest, program: programName, termId: term_id, darek } })
   } catch (e) {
     reportError(e, { route: 'registration/[id]', reason: 'fetch' })
     return NextResponse.json({ error: API_ERRORS.notFound }, { status: 404 })

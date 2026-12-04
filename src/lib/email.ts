@@ -39,11 +39,18 @@ export function isEmailConfigured(): boolean {
   return getConfig() !== null
 }
 
+export interface EmailAttachment {
+  filename: string
+  content: Buffer
+}
+
 export async function sendEmail(params: {
   to: string
   subject: string
   html: string
   replyTo?: string
+  /** Přílohy (Resend je bere jako base64). Používá je dárkový poukaz (PDF). */
+  attachments?: EmailAttachment[]
 }): Promise<void> {
   const cfg = getConfig()
   if (!cfg) throw new Error('Resend not configured (RESEND_API_KEY missing)')
@@ -59,6 +66,14 @@ export async function sendEmail(params: {
       subject: params.subject,
       html: params.html,
       reply_to: params.replyTo || 'info@weeks.cz',
+      ...(params.attachments?.length
+        ? {
+            attachments: params.attachments.map((a) => ({
+              filename: a.filename,
+              content: a.content.toString('base64'),
+            })),
+          }
+        : {}),
     }),
   })
   if (!res.ok) {
@@ -78,10 +93,35 @@ function layout(title: string, bodyHtml: string): string {
       ${bodyHtml}
     </div>
     <p style="text-align:center;color:#94a3b8;font-size:12px;margin-top:16px;">
-      Weeks · IT tábory pro děti · <a href="https://weeks.cz" style="color:#94a3b8;">weeks.cz</a> · info@weeks.cz · +420 703 046 440
+      Weeks · IT tábory pro děti · <a href="https://weeks.cz" style="color:#94a3b8;">weeks.cz</a> · info@weeks.cz · <span style="white-space:nowrap;">+420 703 046 440</span>
     </p>
   </div>
 </body></html>`
+}
+
+/** Dárková část potvrzovacího e-mailu (viz `src/lib/poukaz`). */
+export interface DarekEmail {
+  /** Číslo objednávky „W-7K3M9Q“. */
+  cislo: string
+  /** Odkaz na stránku poukazu (/poukaz/<token>). */
+  odkaz: string
+  /** `false`, když se PDF nepodařilo vyrenderovat — e-mail pak odkazuje jen na stažení. */
+  prilohaPdf: boolean
+}
+
+export function darekBlok(d: DarekEmail): string {
+  const priloha = d.prilohaPdf
+    ? 'Dárkový poukaz najdete <strong>v příloze</strong> tohoto e-mailu (PDF). Stačí ho vytisknout, zabalit a dát pod stromeček.'
+    : 'Dárkový poukaz si stáhněte tlačítkem níže (PDF). Stačí ho vytisknout, zabalit a dát pod stromeček.'
+  return `
+    <div style="margin:20px 0;padding:18px 20px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;">
+      <p style="margin:0 0 8px;font-weight:700;color:#312e81;">🎁 Dárkový poukaz</p>
+      <p style="margin:0 0 12px;font-size:14px;">${priloha}</p>
+      <p style="margin:0 0 14px;font-size:14px;">Grafiku, jméno obdarovaného nebo věnování můžete změnit a poukaz stáhnout znovu:</p>
+      <p style="margin:0 0 12px;"><a href="${esc(d.odkaz)}" style="display:inline-block;background:#4f46e5;color:#fff;text-decoration:none;font-weight:600;padding:10px 22px;border-radius:10px;">Upravit a stáhnout poukaz</a></p>
+      <p style="margin:0;font-size:13px;color:#475569;">Číslo objednávky: <strong>${esc(d.cislo)}</strong>. Odkaz nikomu nepřeposílejte, kdo ho má, může poukaz upravit. Když e-mail ztratíte, poukaz vám pošleme znovu na <a href="https://weeks.cz/poukaz" style="color:#4f46e5;">weeks.cz/poukaz</a>.</p>
+    </div>
+    <p style="font-size:13px;color:#64748b;">Na poukazu není cena. Přihláška zůstává na vás jako na objednateli: nástupní list a další informace pošleme před táborem na tento e-mail.</p>`
 }
 
 export interface ConfirmationParams {
@@ -90,6 +130,7 @@ export interface ConfirmationParams {
   termLabel: string
   locationName: string
   priceKc: number
+  darek?: DarekEmail
 }
 
 export function buildConfirmationEmail(p: ConfirmationParams): { subject: string; html: string } {
@@ -104,9 +145,10 @@ export function buildConfirmationEmail(p: ConfirmationParams): { subject: string
     </table>
     <p><strong>Fakturu</strong> vám zašleme v samostatném e-mailu do 14 dnů od platby.</p>
     <p>Přibližně <strong>týden před táborem</strong> vám pošleme <strong>nástupní list</strong> s podrobnostmi (čas a místo nástupu, co s sebou).</p>
+    ${p.darek ? darekBlok(p.darek) : ''}
     <p>S pozdravem,<br>tým Weeks</p>`
   return {
-    subject: `Potvrzení registrace – ${p.programName}`,
+    subject: p.darek ? `Dárkový poukaz a potvrzení – ${p.programName}` : `Potvrzení registrace – ${p.programName}`,
     html: layout('Registrace potvrzena 🎉', body),
   }
 }
@@ -120,6 +162,8 @@ export interface RegistrationReceivedParams {
   /** Záloha, pokud je ještě dostupná; jinak `null` a e-mail ji nezmiňuje. */
   zalohaKc?: number | null
   paymentUrl: string
+  /** Číslo objednávky dárku — když je vyplněné, e-mail slíbí poukaz po zaplacení. */
+  darekCislo?: string | null
 }
 
 /** Cena s řádkem „nebo záloha …“ — jen když je záloha opravdu dostupná. */
@@ -146,6 +190,7 @@ export function buildRegistrationReceivedEmail(p: RegistrationReceivedParams): {
       <tr><td style="padding:6px 0;color:#64748b;">Termín</td><td style="padding:6px 0;text-align:right;font-weight:600;">${esc(p.termLabel)}</td></tr>
       <tr><td style="padding:6px 0;color:#64748b;">Cena</td><td style="padding:6px 0;text-align:right;font-weight:600;">${cenaSZalohou(p.priceKc, p.zalohaKc)}</td></tr>
     </table>
+    ${p.darekCislo ? `<p style="font-size:14px;color:#312e81;background:#eef2ff;border-radius:10px;padding:12px 14px;">🎁 Kupujete jako dárek. Hned po zaplacení vám přijde <strong>dárkový poukaz v PDF</strong> k vytištění. Číslo objednávky: <strong>${esc(p.darekCislo)}</strong>.</p>` : ''}
     <p style="font-size:14px;color:#475569;">Po zaplacení vám obratem přijde <strong>potvrzení</strong>, fakturu zašleme do 14 dnů. Přibližně týden před táborem pošleme <strong>nástupní list</strong> s podrobnostmi.</p>
     <p style="font-size:13px;color:#94a3b8;">Pokud jste se neregistrovali vy nebo si to rozmyslíte, nemusíte nic řešit, bez platby registrace po čase propadne.</p>
     <p>S pozdravem,<br>tým Weeks</p>`
@@ -221,6 +266,8 @@ export interface PaymentReminderParams {
   /** Záloha, pokud je ještě dostupná (`zalohaDostupna`); jinak `null`. */
   zalohaKc?: number | null
   paymentUrl: string
+  /** Číslo objednávky dárku — když je vyplněné, e-mail slíbí poukaz po zaplacení. */
+  darekCislo?: string | null
 }
 
 /**
@@ -267,6 +314,7 @@ export interface ZalohaConfirmationParams {
   /** ISO datum splatnosti doplatku. */
   doplatekDo: string
   doplatekUrl: string
+  darek?: DarekEmail
 }
 
 /**
@@ -289,9 +337,10 @@ export function buildConfirmationZalohaEmail(p: ZalohaConfirmationParams): { sub
     </p>
     <p><strong>Fakturu</strong> za zálohu vám zašleme do 14 dnů od platby. Fakturu za doplatek pošleme zvlášť, až ho přijmeme.</p>
     <p>Doplatek vám připomeneme e-mailem předem. Přibližně týden před táborem pošleme <strong>nástupní list</strong>, ale až po úplné úhradě.</p>
+    ${p.darek ? darekBlok(p.darek) : ''}
     <p>S pozdravem,<br>tým Weeks</p>`
   return {
-    subject: `Záloha přijata – ${p.programName}`,
+    subject: p.darek ? `Dárkový poukaz a potvrzení zálohy – ${p.programName}` : `Záloha přijata – ${p.programName}`,
     html: layout('Záloha přijata 🎉', body),
   }
 }
@@ -381,5 +430,34 @@ export function buildDoplatekOverdueAlert(rows: DoplatekOverdueRow[]): { subject
   return {
     subject: `Nedoplaceno po termínu doplatku: ${rows.length}`,
     html: layout('Nedoplatky po termínu', body),
+  }
+}
+
+export interface PoukazZnovuParams {
+  programName: string
+  termLabel: string
+  cislo: string
+  odkaz: string
+  prilohaPdf: boolean
+}
+
+/**
+ * Poukaz poslaný znovu („Ztratil jsem e-mail“ na /poukaz). Jde vždy jen na
+ * e-mail z objednávky, nikdy na adresu, kterou někdo zadá do formuláře.
+ */
+export function buildPoukazZnovuEmail(p: PoukazZnovuParams): { subject: string; html: string } {
+  const body = `
+    <p>Dobrý den,</p>
+    <p>posíláme znovu dárkový poukaz k objednávce <strong>${esc(p.cislo)}</strong>.</p>
+    <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
+      <tr><td style="padding:6px 0;color:#64748b;">Tábor</td><td style="padding:6px 0;text-align:right;font-weight:600;">${esc(p.programName)}</td></tr>
+      <tr><td style="padding:6px 0;color:#64748b;">Termín</td><td style="padding:6px 0;text-align:right;font-weight:600;">${esc(p.termLabel)}</td></tr>
+    </table>
+    ${darekBlok({ cislo: p.cislo, odkaz: p.odkaz, prilohaPdf: p.prilohaPdf })}
+    <p style="font-size:13px;color:#94a3b8;">O nové poslání poukazu někdo požádal na weeks.cz/poukaz. Pokud jste to nebyli vy, nemusíte nic dělat, poukaz chodí jen na tento e-mail.</p>
+    <p>S pozdravem,<br>tým Weeks</p>`
+  return {
+    subject: `Dárkový poukaz ${p.cislo} – ${p.programName}`,
+    html: layout('Váš dárkový poukaz 🎁', body),
   }
 }

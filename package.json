@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@next/third-parties": "^16.1.1",
+    "@react-pdf/renderer": "^4.9.2",
     "@sanity/client": "^7.13.2",
     "@sanity/image-url": "^2.0.2",
     "@sanity/vision": "^4.21.1",
