@@ -511,6 +511,41 @@ export default function PodminkyPage() {
                       Přibližně 7 dní před zahájením tábora bude zaslán nástupní list s praktickými informacemi.
                     </p>
                   </div>
+                  {/*
+                    Dárkový poukaz (/vanoce, /poukaz) je odstavec čl. 19, ne nový článek:
+                    vložený článek by posunul čísla 23–30, na která odkazuje web (/gdpr
+                    čl. 27, e-maily §24 a §27, stránka termínu čl. 22) i znění, které
+                    rodiče už odsouhlasili.
+                  */}
+                  <div className="ramec">
+                    <h3>19.4 Dárkový poukaz</h3>
+                    <p className="muted">
+                      Přihlášku lze při odeslání označit jako dárek. Pořadatel pak po úhradě zálohy nebo
+                      celé ceny tábora vydá dárkový poukaz v elektronické podobě (PDF). Dárkový poukaz je
+                      potvrzením zaplacené přihlášky na konkrétní tábor a turnus, které jsou na něm uvedené.
+                      Nejde o poukaz na peněžní částku a dárkový poukaz nelze směnit za peníze; tím nejsou
+                      dotčena pravidla vrácení uhrazené ceny podle čl. 22. Cena tábora se na dárkovém
+                      poukazu neuvádí.
+                    </p>
+                    <p className="muted">
+                      Smluvní stranou zůstává osoba, která přihlášku vyplnila, odeslala a uhradila (dále jen
+                      „objednatel“). Ustanovení těchto VOP o zákonném zástupci se na objednatele použijí
+                      přiměřeně. Pořadatel komunikuje s objednatelem, přijímá od něj platby, vystavuje mu
+                      fakturu a storno přihlášky přijímá od něj. Obdarovaný ani jiný držitel dárkového poukazu
+                      se smluvní stranou nestává.
+                    </p>
+                    <p className="muted">
+                      Storno přihlášky označené jako dárek a vrácení uhrazené částky se řídí stejnými
+                      pravidly jako u běžné přihlášky (čl. 22). Pro doplatek ceny platí čl. 21.4: pokud
+                      doplatek není uhrazen ani do 7 dnů od upozornění, může pořadatel místo uvolnit
+                      a uhrazenou částku vrátit podle čl. 22. Uvolněním místa dárkový poukaz pozbývá platnosti.
+                    </p>
+                    <p className="muted">
+                      Údaje o dítěti uvedené v přihlášce lze po dohodě s pořadatelem změnit e-mailem
+                      na adrese {SITE.email}. Po dohodě s pořadatelem lze místo obdarovaného dítěte přihlásit
+                      jiné dítě (náhradníka), pokud splňuje věkové podmínky uvedené u turnusu.
+                    </p>
+                  </div>
                 </div>
               </section>
 
