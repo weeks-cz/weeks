@@ -157,6 +157,17 @@ describe('data na poukazu', () => {
     expect(JSON.stringify(d)).not.toContain('⁠')
   })
 
+  it('víceslovný název města se na poukazu nezlomí („Karlovy Vary“)', () => {
+    const d = sestavPoukazData({
+      termId: 'kv-2027-cervenec',
+      cislo: 'W-7K3M9Q',
+      design: 'hravy',
+      recipientName: null,
+      dedication: null,
+    })
+    expect(d.misto).toContain(['Karlovy', 'Vary'].join(String.fromCharCode(160)))
+  })
+
   it('sazbaPdf nechá nezlomitelné mezery, ale vyhodí spojovač slov', () => {
     expect(sazbaPdf('12.–16. července 2027')).not.toContain('⁠')
     expect(sazbaPdf('5 990 Kč')).toBe(['5', '990', 'Kč'].join(String.fromCharCode(160)))
