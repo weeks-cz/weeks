@@ -67,7 +67,8 @@ export function sestavPoukazData(p: {
   if (!turnus) throw new Error(`Neznámý turnus: ${p.termId}`)
   const tabor = getTaboryTurnusu(turnus)[0]
   const labels = turnusLabels(turnus)
-  const mesto = getCity(turnus.city).name
+  // Název města drží pohromadě (jinak se na úzkém poli zlomí „Karlovy / Vary“).
+  const mesto = getCity(turnus.city).name.replace(/ /g, ' ')
   const venue = turnus.venueId ? getVenue(turnus.venueId) : null
   const vek = turnus.ageRange.replace('-', '–')
 

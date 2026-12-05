@@ -422,12 +422,14 @@ export async function POST(request: NextRequest) {
 
     // Testovací platba z náhledu v ostrém provozu: potvrdit (ať ji Comgate
     // nedoručuje znovu), ale nic nezapisovat, nefakturovat, neposílat.
+    // Do Sentry jako warning: při testu na náhledu je to očekávané, ale může
+    // jít i o zneužití veřejného náhledu, tak ať je to vidět.
     if (jeCiziTestovaciPlatba(params, cfg)) {
-      reportMessage('Comgate callback: testovací transakce v ostrém provozu ignorována', {
-        route: 'comgate/callback',
-        transId,
-        registrationId,
-      })
+      reportMessage(
+        'Comgate callback: testovací transakce v ostrém provozu ignorována',
+        { route: 'comgate/callback', transId, registrationId },
+        'warning'
+      )
       return new NextResponse('code=0&message=OK', {
         status: 200,
         headers: { 'Content-Type': 'text/plain' },

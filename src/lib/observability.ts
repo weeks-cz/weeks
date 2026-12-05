@@ -21,12 +21,14 @@ export function reportError(error: unknown, context?: Record<string, unknown>) {
  */
 export function reportMessage(
   message: string,
-  context?: Record<string, unknown>
+  context?: Record<string, unknown>,
+  level: 'error' | 'warning' = 'error'
 ) {
-  console.error('[alert]', message, context ?? {})
+  if (level === 'warning') console.warn('[warning]', message, context ?? {})
+  else console.error('[alert]', message, context ?? {})
   try {
     Sentry.captureMessage(message, {
-      level: 'error',
+      level,
       extra: context,
     })
   } catch {
