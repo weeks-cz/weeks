@@ -160,3 +160,13 @@ export function NavodStranka({
     </>
   )
 }
+
+/** Obrázek v textu s popiskem. */
+export function Obrazek({ src, alt, sirka, vyska, popisek }: { src: string; alt: string; sirka: number; vyska: number; popisek: string }) {
+  return (
+    <figure className="navod-obr">
+      <Image src={src} alt={alt} width={sirka} height={vyska} sizes="(min-width: 1000px) 680px, 100vw" />
+      <figcaption>{sazbaNavodu(popisek)}</figcaption>
+    </figure>
+  )
+}

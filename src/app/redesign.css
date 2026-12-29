@@ -6668,7 +6668,7 @@ main.w2 > .dark:last-child {
 
 /* ── Návody (/navody) ─────────────────────────────────────────────────
    Text stojí na vzhledu právních stránek (`.pravni`), tady je jen to, co
-   návod potřebuje navíc: číslované kroky a karta ve výpisu. */
+   návod potřebuje navíc: kód, obrázky, číslované kroky a karta ve výpisu. */
 .w2 .navod-udaje {
   margin-top: 16px;
   font-size: var(--small);
@@ -6677,10 +6677,19 @@ main.w2 > .dark:last-child {
 .w2 .navod-hero {
   align-self: center;
 }
-.w2 .navod-hero img {
+.w2 .navod-hero img,
+.w2 .navod-obr img {
   width: 100%;
   border: 1.5px solid var(--ink);
   border-radius: 16px;
+}
+.w2 .navod-obr {
+  margin: 20px 0;
+}
+.w2 .navod-obr figcaption {
+  margin-top: 8px;
+  font-size: var(--small);
+  color: var(--muted);
 }
 .w2 .navod ol {
   display: grid;
@@ -6691,14 +6700,14 @@ main.w2 > .dark:last-child {
 .w2 .navod ul {
   color: inherit;
 }
-.w2 .navod section > * + :is(ul, ol, .tabulka, .ramec, .faq),
-.w2 .navod section > :is(ul, ol, .tabulka, .ramec) + * {
+.w2 .navod section > * + :is(ul, ol, .tabulka, .navod-kod, .ramec, .faq),
+.w2 .navod section > :is(ul, ol, .tabulka, .navod-kod, .ramec) + * {
   margin-top: 16px;
 }
 .w2 .navod h2 + * {
   margin-top: 0 !important;
 }
-.w2 .navod section > :is(ul, ol, .tabulka, .ramec, p) + h3 {
+.w2 .navod section > :is(ul, ol, .tabulka, .navod-kod, .ramec, p) + h3 {
   margin-top: 24px;
 }
 .w2 .navod code {
@@ -6710,6 +6719,17 @@ main.w2 > .dark:last-child {
   border-radius: 5px;
   background: var(--tint-indigo);
   overflow-wrap: anywhere;
+}
+.w2 .navod-kod {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-size: var(--small);
+  line-height: 1.6;
+  tab-size: 2;
 }
 .w2 .navod-zaver-akce {
   display: flex;
