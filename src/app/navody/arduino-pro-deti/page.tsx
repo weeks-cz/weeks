@@ -7,6 +7,7 @@ const SLUG = 'arduino-pro-deti'
 export const metadata = navodMetadata(SLUG)
 
 const kurz = doUcebny(LEKCE.kurz, SLUG)
+const nocniSvetlo = '/navody/nocni-svetlo-arduino'
 
 const DOTAZY = [
   {
@@ -211,7 +212,7 @@ const oddily: Oddil[] = [
     nazev: 'Co dál',
     obsah: (
       <P>
-        {`Dobrý cíl je dojít [v kurzu](${kurz}) až k poslední lekci, k nočnímu světlu. Je na něm vidět, k čemu je senzor, a dá se ukázat ostatním. A pokud by dítě radši stavělo ve skupině s lektorem, elektronika s Arduinem je součástí našeho [tábora 3D tisku a elektroniky](/tabory/3d-tisk-a-elektronika) pro děti od 9 do 15 let.`}
+        {`Po prvních lekcích je dobrý cíl [noční světlo s Arduinem](${nocniSvetlo}). Je na něm vidět, k čemu je senzor, a dá se ukázat ostatním. A pokud by dítě radši stavělo ve skupině s lektorem, elektronika s Arduinem je součástí našeho [tábora 3D tisku a elektroniky](/tabory/3d-tisk-a-elektronika) pro děti od 9 do 15 let.`}
       </P>
     ),
   },

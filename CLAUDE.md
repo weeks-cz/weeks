@@ -541,9 +541,9 @@ Guides for parents, teachers and kids that lead to učebna and the camps.
 sitemap and `llms.txt` read it); the text of each guide lives in
 `src/app/navody/<slug>/page.tsx` as sections for `NavodStranka`. Text goes
 through `Text`/`P` (`**bold**`, `` `code` ``, `[link](url)`), which applies the
-non-breaking spaces. Claim only what a lesson or a linked source backs. `KURZ`
-mirrors the lessons in weeks-iot — nothing checks that the two agree. The
-night-light guide waits in a draft PR until it is tested on a real board. Links to učebna go through `doUcebny()` (UTM). The older
+non-breaking spaces. Claim only what a lesson or a linked source backs. Code in
+`nocni-svetlo-arduino/kod.ts` mirrors lesson 7 in weeks-iot — nothing checks
+that the two agree. Links to učebna go through `doUcebny()` (UTM). The older
 NFC guide is **not** here: it runs on klicenka.weeks.cz (weeks-iot,
 `archive/iot-v1`) and is `noindex`.
 
