@@ -6211,9 +6211,9 @@ main.w2 > .dark:last-child {
 }
 .w2 .v-hero-poukaz {
   position: absolute;
-  left: -4%;
+  left: -6%;
   bottom: 0;
-  width: 36%;
+  width: 29%;
   transform: rotate(-8deg);
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
   border-radius: 4px;

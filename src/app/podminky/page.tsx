@@ -189,7 +189,7 @@ export default function PodminkyPage() {
                 Tento Web slouží k těmto účelům:
               </p>
               <ul>
-                <li>Prezentace IT táborů Weeks pro děti 9–15 let</li>
+                <li>Prezentace IT táborů Weeks pro děti 9–15&nbsp;let</li>
                 <li>Informace o programu, termínech a podmínkách účasti</li>
                 <li>Přihlášení dítěte na turnus a úhrada ceny tábora (čl. 19 až 21 níže)</li>
                 <li>Sběr kontaktních údajů pro informování o nových termínech</li>
@@ -508,7 +508,7 @@ export default function PodminkyPage() {
                     <h3>19.3 Potvrzení</h3>
                     <p className="muted">
                       Po úspěšné platbě obdrží zákonný zástupce potvrzovací e-mail na uvedenou e-mailovou adresu.
-                      Přibližně 7 dní před zahájením tábora bude zaslán nástupní list s praktickými informacemi.
+                      Přibližně 7&nbsp;dní před zahájením tábora bude zaslán nástupní list s praktickými informacemi.
                     </p>
                   </div>
                   {/*
@@ -537,7 +537,7 @@ export default function PodminkyPage() {
                     <p className="muted">
                       Storno přihlášky označené jako dárek a vrácení uhrazené částky se řídí stejnými
                       pravidly jako u běžné přihlášky (čl. 22). Pro doplatek ceny platí čl. 21.4: pokud
-                      doplatek není uhrazen ani do 7 dnů od upozornění, může pořadatel místo uvolnit
+                      doplatek není uhrazen ani do 7&nbsp;dnů od upozornění, může pořadatel místo uvolnit
                       a uhrazenou částku vrátit podle čl. 22. Uvolněním místa dárkový poukaz pozbývá platnosti.
                     </p>
                     <p className="muted">
@@ -603,7 +603,7 @@ export default function PodminkyPage() {
                   <div className="ramec">
                     <h3>21.2 Faktura</h3>
                     <p className="muted">
-                      Fakturu zašle pořadatel zákonnému zástupci e-mailem nejpozději do 14 dnů
+                      Fakturu zašle pořadatel zákonnému zástupci e-mailem nejpozději do 14&nbsp;dnů
                       od přijetí platby. Pořadatel není plátcem DPH.
                     </p>
                   </div>
@@ -625,7 +625,7 @@ export default function PodminkyPage() {
                     <p className="muted">
                       Zákonný zástupce může uhradit zálohu, jejíž výše je uvedena u turnusu, a zbytek ceny
                       doplatit do termínu uvedeného u turnusu. Pořadatel zašle zákonnému zástupci připomínku
-                      doplatku. Pokud doplatek nedorazí ani do 7 dnů od upozornění, může pořadatel místo
+                      doplatku. Pokud doplatek nedorazí ani do 7&nbsp;dnů od upozornění, může pořadatel místo
                       uvolnit a uhrazenou částku vrátit podle čl. 22. Platbu zálohou lze zvolit u přihlášek
                       podaných od 2. 11. 2026.
                     </p>
@@ -647,18 +647,18 @@ export default function PodminkyPage() {
                     <tbody>
                       <tr>
                         <td>30 a více dní</td>
-                        <td className="t-ok">0 %</td>
+                        <td className="t-ok">0&nbsp;%</td>
                         <td>plná cena</td>
                       </tr>
                       <tr>
-                        <td>15–29 dní</td>
-                        <td className="t-pul">50 %</td>
+                        <td>15–29&nbsp;dní</td>
+                        <td className="t-pul">50&nbsp;%</td>
                         <td>polovina ceny</td>
                       </tr>
                       <tr>
-                        <td>14 dní a méně / nenastoupení</td>
-                        <td className="t-ne">100 %</td>
-                        <td>0 Kč</td>
+                        <td>14&nbsp;dní a méně / nenastoupení</td>
+                        <td className="t-ne">100&nbsp;%</td>
+                        <td>0&nbsp;Kč</td>
                       </tr>
                     </tbody>
                   </table>
@@ -677,7 +677,7 @@ export default function PodminkyPage() {
                     <p className="small">
                       V případě nemoci dítěte doložené lékařským potvrzením vydaným nejpozději
                       v den zahájení tábora může pořadatel přistoupit k individuálnímu řešení —
-                      zpravidla vrácení 50 % ceny bez ohledu na lhůtu.
+                      zpravidla vrácení 50&nbsp;% ceny bez ohledu na lhůtu.
                     </p>
                   </div>
                   <div>
@@ -746,7 +746,7 @@ export default function PodminkyPage() {
                     <strong>Pozdní vyzvednutí.</strong> Zákonný zástupce je povinen vyzvednout dítě
                     (nebo zajistit jeho odchod) nejpozději do konce provozní doby. Při pozdním
                     vyzvednutí je pořadatel oprávněn účtovat poplatek za prodloužený dohled ve výši
-                    150 Kč za každých započatých 30 minut po skončení provozní doby (čl. 18).
+                    150&nbsp;Kč za každých započatých 30&nbsp;minut po skončení provozní doby (čl. 18).
                   </p>
                 </div>
               </section>
@@ -760,7 +760,7 @@ export default function PodminkyPage() {
                 </p>
                 <p>
                   Údaje jsou uchovávány po dobu nezbytnou pro plnění smluvních a zákonných povinností,
-                  nejdéle 5 let od konání tábora. Zákonný zástupce má právo na přístup ke svým údajům,
+                  nejdéle 5&nbsp;let od konání tábora. Zákonný zástupce má právo na přístup ke svým údajům,
                   jejich opravu, výmaz nebo omezení zpracování.
                 </p>
                 <p>
@@ -785,7 +785,7 @@ export default function PodminkyPage() {
               <section id="cl-27">
                 <h2>27. Nástupní list</h2>
                 <p>
-                  Přibližně 7 dní před zahájením tábora obdrží zákonný zástupce na uvedený e-mail
+                  Přibližně 7&nbsp;dní před zahájením tábora obdrží zákonný zástupce na uvedený e-mail
                   nástupní list s praktickými informacemi (přesná adresa, čas nástupu, co přinést,
                   kontakt na lektora). V případě, že e-mail neobdržíte, kontaktujte nás na {SITE.email}.
                 </p>

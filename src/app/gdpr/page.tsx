@@ -317,7 +317,7 @@ export default function GDPRPage() {
               <h2>5. Doba uchovávání údajů</h2>
               <ul>
                 <li><strong>Registrační údaje</strong> – po dobu trvání tábora a 1 rok po jeho skončení (pro případné reklamace)</li>
-                <li><strong>Účetní doklady</strong> – 5 let od konce zdaňovacího období (zákonná povinnost)</li>
+                <li><strong>Účetní doklady</strong> – 5&nbsp;let od konce zdaňovacího období (zákonná povinnost)</li>
                 <li><strong>E-mailová adresa pro novinky</strong> – do odvolání souhlasu, maximálně 3 roky od poslední interakce</li>
               </ul>
               <p>
