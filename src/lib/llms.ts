@@ -11,6 +11,7 @@ import {
 import { getTurnusy, getTurnusyByTabor, isBookable, type Turnus } from './turnusy'
 import { MIMO_CENU, PROVOZNI_DOBA, SITE, SOCIALNI_SITE, V_CENE, getSiteFaq, vCeneTabora } from './site'
 import { TYM } from './tym'
+import { NAVODY, navodUrl } from './navody'
 
 /**
  * `/llms.txt` a `/llms-full.txt` — web pro jazykové modely (návrh standardu
@@ -137,6 +138,9 @@ export function llmsTxt(): string {
     r.push(`- [Všechny tábory a termíny](${abs('/tabory')}): výpis podle měst s filtrem; volná místa ukazuje stránka termínu`)
     r.push(...terminy.map(radekTurnusu), '')
   }
+
+  r.push('## Návody', '')
+  r.push(...NAVODY.map((n) => `- [${n.nadpis}](${navodUrl(n.slug)}): ${n.popis}`), '')
 
   r.push('## O Weeks a kontakt', '')
   r.push(`- [O nás](${abs('/o-nas')}): kdo Weeks vede, lektoři a místa, kde tábory běží`)

@@ -6665,3 +6665,106 @@ main.w2 > .dark:last-child {
   height: 20px;
   color: var(--indigo);
 }
+
+/* ── Návody (/navody) ─────────────────────────────────────────────────
+   Text stojí na vzhledu právních stránek (`.pravni`), tady je jen to, co
+   návod potřebuje navíc: kód, obrázky, číslované kroky a karta ve výpisu. */
+.w2 .navod-udaje {
+  margin-top: 16px;
+  font-size: var(--small);
+  color: var(--on-dark-muted);
+}
+.w2 .navod-hero {
+  align-self: center;
+}
+.w2 .navod-hero img,
+.w2 .navod-obr img {
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+}
+.w2 .navod-obr {
+  margin: 20px 0;
+}
+.w2 .navod-obr figcaption {
+  margin-top: 8px;
+  font-size: var(--small);
+  color: var(--muted);
+}
+.w2 .navod ol {
+  display: grid;
+  gap: 10px;
+  padding-left: 24px;
+  list-style: decimal;
+}
+.w2 .navod ul {
+  color: inherit;
+}
+.w2 .navod section > * + :is(ul, ol, .tabulka, .navod-kod, .ramec, .faq),
+.w2 .navod section > :is(ul, ol, .tabulka, .navod-kod, .ramec) + * {
+  margin-top: 16px;
+}
+.w2 .navod h2 + * {
+  margin-top: 0 !important;
+}
+.w2 .navod section > :is(ul, ol, .tabulka, .navod-kod, .ramec, p) + h3 {
+  margin-top: 24px;
+}
+.w2 .navod code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.92em;
+}
+.w2 .navod :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--tint-indigo);
+  overflow-wrap: anywhere;
+}
+.w2 .navod-kod {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-size: var(--small);
+  line-height: 1.6;
+  tab-size: 2;
+}
+.w2 .navod-zaver-akce {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.w2 .navod-karta {
+  padding: 0;
+  overflow: hidden;
+  text-decoration: none;
+}
+.w2 .navod-karta img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 0 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+.w2 .navod-karta-in {
+  display: grid;
+  gap: 8px;
+  padding: 14px 18px 20px;
+}
+.w2 .navod-karta h2 {
+  font-size: var(--h3);
+  line-height: 1.25;
+}
+.w2 .navod-karta .pro-koho {
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--cyan-text);
+}
+@media (min-width: 760px) {
+  .w2 .navod-karty {
+    grid-template-columns: 1fr 1fr;
+  }
+}
