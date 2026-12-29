@@ -166,7 +166,7 @@ const oddily: Oddil[] = [
         <P>
           Moduly s fotorezistorem navíc neměří všechny stejně. Naše učebna počítá s tím, že ve tmě přijde malé číslo, ale
           třeba [modul popsaný u simulátoru Wokwi](https://docs.wokwi.com/parts/wokwi-photoresistor-sensor) posílá ve tmě
-          naopak velké. Na stole se pak v programu jen otočí jedno znaménko.
+          naopak velké. Na stole se pak v programu otočí znaménko a upraví hranice.
         </P>
         <P>
           Pro představu o ceně: Arduino Student Kit stál v obchodě HWKitchen 29. 12. 2026 celkem 1 859 Kč a byl

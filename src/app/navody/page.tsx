@@ -52,7 +52,7 @@ export default function NavodyPage() {
             </nav>
             <h1>Návody</h1>
             <p className="zahlavi-perex">
-              {sazbaNavodu('Jak s dítětem začít s Arduinem a co si spolu s ním postupně postaví.')}
+              {sazbaNavodu('Jak začít s Arduinem a co si dítě postupně postaví.')}
             </p>
           </div>
         </section>
