@@ -84,6 +84,10 @@ const oddily: Oddil[] = [
       <>
         <P>Tenhle program nahraj do Arduina, nebo ho vlož do učebny v režimu „Kód“:</P>
         <Kod popis="Program nočního světla">{ZAKLAD}</Kod>
+        <P>
+          Svítí ti LED na stole ve dne a ve tmě zhasne? Nic jsi nepokazil ani nepokazila, jen tvůj senzor měří obráceně.
+          Opravíš to v dalším kroku jedním znakem.
+        </P>
         <Seznam
           polozky={[
             '`analogRead(senzor)` změří napětí na pinu A0 a vrátí číslo od 0 do 1023.',
@@ -187,7 +191,7 @@ const oddily: Oddil[] = [
           {`Projekt jde odučit i bez součástek, každému žákovi stačí počítač s prohlížečem. [Lekce v učebně](${lekce}) se otevře bez účtu a počítá s 30 minutami. Předpokládá ale, že žáci už znají výstup na LED a podmínku, tedy první až třetí lekci kurzu.`}
         </P>
         <P>
-          {`Program se dá složit i z bloků. To odpovídá výstupu z [RVP pro informatiku](${RVP}) na konci 9. ročníku: žák „v blokově orientovaném programovacím jazyce vytvoří přehledný program“.`}
+          {`Program se dá složit i z bloků. To odpovídá výstupu informatiky v [revidovaném RVP ZV](${RVP}) na konci 9. ročníku: „V blokově orientovaném programovacím jazyce vytvoří přehledný program, používá opakování, větvení programu, proměnné.“`}
         </P>
         <P>Otázky do hodiny:</P>
         <Seznam
@@ -219,7 +223,7 @@ export default function Page() {
           kCemu: 'zapojení a základní program, obojí ověřené v simulátoru učebny',
         },
         { nazev: 'Wokwi: wokwi-photoresistor-sensor', url: WOKWI, kCemu: 'hodnoty modulu podle osvětlení (anglicky)' },
-        { nazev: 'RVP ZV: Informatika', url: RVP, kCemu: 'očekávané výstupy pro 2. stupeň' },
+        { nazev: 'Revidované RVP ZV: Informatika', url: RVP, kCemu: 'očekávané výstupy pro 2. stupeň' },
       ]}
     />
   )
