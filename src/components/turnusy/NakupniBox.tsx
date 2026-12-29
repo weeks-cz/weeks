@@ -141,7 +141,7 @@ export function NakupniBox({
           href={`${ctaHref}${ctaHref.includes('?') ? '&' : '?'}darek=1`}
           onClick={() => trackDarekCta({ zdroj: 'termin', termId: turnus.id })}
         >
-          🎁 Koupit jako dárek
+          <Ikona id="darek" /> Koupit jako dárek
         </Link>
       )}
 
