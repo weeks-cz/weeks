@@ -5931,6 +5931,16 @@ main.w2 > .dark:last-child {
   line-height: 1.4;
   color: var(--muted);
 }
+/* Ikona dárku v textu: velikost podle písma, sedí na řádku a nezvyšuje ho. */
+.w2 .darek-ik {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.22em;
+}
+.w2 .darek-prepinac > .darek-ik {
+  width: 22px;
+  height: 22px;
+}
 .w2 .darek-pozn {
   margin: -4px 0 16px;
 }
@@ -6069,6 +6079,10 @@ main.w2 > .dark:last-child {
 
 .w2 .btn-darek {
   margin-top: 10px;
+}
+/* Posun při najetí patří šipkám, dárek stojí. */
+.w2 .btn-darek:hover svg {
+  transform: none;
 }
 
 /* /darek (do konce roku 2026 vánoční /vanoce): vlastní písma poukazu, tmavý hero

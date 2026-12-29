@@ -41,6 +41,7 @@ const CESTY = {
   stan: '<path d="M12 4.5L3 20h18L12 4.5z"/><path d="M12 12.5L8.5 20M12 12.5l3.500 7.500M12 4.500V2.500"/>',
   odeslat: '<path d="M20.5 3.5L3.5 10.5l6.5 3 3 6.500 7.500-16.500z"/><path d="M10 13.500l4.500-4.500"/>',
   cil: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/>',
+  darek: '<rect x="3" y="8" width="18" height="4.5" rx="1"/><path d="M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5M12 8v13"/><path d="M12 8C10.5 4.6 8.8 3 7.4 3a2.5 2.5 0 0 0 0 5H12zM12 8c1.5-3.4 3.2-5 4.6-5a2.5 2.5 0 0 1 0 5H12z"/>',
 } as const
 
 export type IkonaId = keyof typeof CESTY

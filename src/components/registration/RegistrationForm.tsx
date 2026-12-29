@@ -722,7 +722,15 @@ export function RegistrationForm() {
 
           {/* ── Souhrn tábora (jen počítač; na mobilu je totéž v záhlaví) ── */}
           <aside className="souhrn" aria-label="Vybraný tábor">
-            <span className="souhrn-stitek">{darek ? '🎁 Tábor jako dárek' : 'Vybraný tábor'}</span>
+            <span className="souhrn-stitek">
+              {darek ? (
+                <>
+                  <Ikona id="darek" className="darek-ik" /> Tábor jako dárek
+                </>
+              ) : (
+                'Vybraný tábor'
+              )}
+            </span>
             <h2>{tabor ? tabor.name : focusNames}</h2>
             <ul className="souhrn-radky">
               <li>

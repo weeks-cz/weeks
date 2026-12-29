@@ -150,7 +150,7 @@ export default function TaboryPage() {
             {/* Vedlejší cesta pro dárce, schválně jen řádek textu: karty s termíny
                 nad ním zůstávají hlavní. */}
             <p className="tabory-darek">
-              <Ikona id="krabice" />
+              <Ikona id="darek" />
               <span>
                 Kupujete tábor jako dárek?{' '}
                 <Link className="link" href="/darek">

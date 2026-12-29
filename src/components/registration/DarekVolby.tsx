@@ -1,5 +1,6 @@
 'use client'
 
+import { Ikona } from '@/components/w2/Ikona'
 import { DESIGNY, MAX_JMENO, MAX_VENOVANI, popisDesignu, type Edice, type PoukazDesign } from '@/lib/poukaz/typy'
 
 /**
@@ -21,7 +22,9 @@ export function DarekPrepinac({
     <label className={`darek-prepinac${zapnuto ? ' zapnuto' : ''}`} htmlFor={id}>
       <input id={id} type="checkbox" checked={zapnuto} onChange={(e) => onZmena(e.target.checked)} />
       <span className="darek-prepinac-text">
-        <b>🎁 Kupuji jako dárek</b>
+        <b>
+          <Ikona id="darek" className="darek-ik" /> Kupuji jako dárek
+        </b>
         <span>Po zaplacení vám pošleme dárkový poukaz v PDF k vytištění. Bez ceny, se jménem a věnováním.</span>
       </span>
     </label>

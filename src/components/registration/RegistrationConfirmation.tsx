@@ -197,7 +197,7 @@ export function RegistrationConfirmation({ registrationId, token }: Registration
 
             {registration.darek && (
               <div className="darek-prepinac zapnuto oddelit" role="note">
-                <span aria-hidden="true">🎁</span>
+                <Ikona id="darek" className="darek-ik" />
                 <span className="darek-prepinac-text">
                   <b>Dárkový poukaz</b>
                   {isPaid || isPartial ? (
