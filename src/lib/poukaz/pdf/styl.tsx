@@ -85,7 +85,17 @@ export function velikostJmena(jmeno: string, zaklad: number): number {
   return Math.round(zaklad * 0.62)
 }
 
-export type Ilustrace = 'stromek' | 'darek' | 'robot' | 'vzor'
+export type Ilustrace =
+  // Celoroční edice
+  | 'raketa'
+  | 'darek-celorocni'
+  | 'robot-celorocni'
+  | 'vzor-celorocni'
+  // Vánoční edice – nemazat, kreslí se z ní poukazy vydané v prosinci 2026
+  | 'stromek'
+  | 'darek'
+  | 'robot'
+  | 'vzor'
 
 const cacheObrazku = new Map<string, Buffer | null>()
 export function obrazek(nazev: Ilustrace): Buffer | null {

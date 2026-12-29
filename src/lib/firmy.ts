@@ -52,16 +52,16 @@ const NABIDKY_MAP: Record<NabidkaId, B2BNabidka> = {
     nadpis: 'Dny pro děti zaměstnanců',
     proKoho: 'Pro HR a personální oddělení, které hledá benefit s viditelným výsledkem.',
     perex:
-      'O prázdninách a ve dnech ředitelského volna řeší rodiče ve vaší firmě stejnou otázku: kam s dítětem. Postavíme program, který dítě baví a rodičům uvolní ruce — a vy ho můžete nabídnout jako benefit, který se dá obhájit.',
+      'O prázdninách a ve dnech ředitelského volna řeší rodiče ve vaší firmě stejnou otázku: kam s dítětem. Postavíme program, který dítě baví a rodičům uvolní ruce – a vy ho můžete nabídnout jako benefit, který se dá obhájit.',
     jakToProbiha: [
       `Celý den od ${PROVOZNI_DOBA.od} do ${PROVOZNI_DOBA.do}, stejný režim jako na našem letním táboře.`,
       'Děti od 9 do 15 let; velikost skupiny domluvíme podle toho, kolik dětí přijde.',
       'Při práci děti dělíme do malých skupinek, aby se lektor dostal ke každému.',
-      'Každé dítě si odnese vlastní výsledek — vytištěný model, zapojený obvod nebo hotovou hru.',
+      'Každé dítě si odnese vlastní výsledek – vytištěný model, zapojený obvod nebo hotovou hru.',
     ],
     zajistimeMy: [
       'Program, lektory a veškerý materiál.',
-      'Techniku — 3D tiskárny, elektroniku a notebooky.',
+      'Techniku – 3D tiskárny, elektroniku a notebooky.',
       'Dozor po celou dobu programu.',
       'Informace pro rodiče v podobě, kterou můžete rozeslat beze změny.',
     ],
@@ -77,12 +77,12 @@ const NABIDKY_MAP: Record<NabidkaId, B2BNabidka> = {
     nadpis: 'Workshopy a teambuilding',
     proKoho: 'Pro office managery a vedoucí týmů, kteří chtějí zážitek s hmatatelným výstupem.',
     perex:
-      'Teambuilding, ze kterého si každý něco odnese v ruce. Žádné motivační hry, žádné padání do náruče — tým si sedne k technologii, kterou učíme děti, a do konce dne z ní něco postaví.',
+      'Teambuilding, ze kterého si každý něco odnese v ruce. Žádné motivační hry, žádné padání do náruče – tým si sedne k technologii, kterou učíme děti, a do konce dne z ní něco postaví.',
     jakToProbiha: [
       'Na výběr 3D tisk nebo elektronika s Arduinem.',
       'Půldenní nebo celodenní formát podle toho, kolik času tým má.',
       'Skupina od osmi do dvaceti lidí; u větších týmů se dělíme na skupiny.',
-      'Bez potřeby předchozích znalostí — začínáme od nuly.',
+      'Bez potřeby předchozích znalostí – začínáme od nuly.',
     ],
     zajistimeMy: [
       'Lektory, techniku i materiál.',
@@ -97,10 +97,10 @@ const NABIDKY_MAP: Record<NabidkaId, B2BNabidka> = {
     nadpis: 'Partnerství a sponzoring',
     proKoho: 'Pro marketing a vedení firem, které chtějí podpořit technické vzdělávání dětí.',
     perex:
-      'Tábor stojí na vybavení, které se opotřebovává, a na materiálu, který se spotřebuje. Partnerství může mít podobu peněz, techniky i času vašich lidí — a rádi ho postavíme podle toho, co dává smysl vám.',
+      'Tábor stojí na vybavení, které se opotřebovává, a na materiálu, který se spotřebuje. Partnerství může mít podobu peněz, techniky i času vašich lidí – a rádi ho postavíme podle toho, co dává smysl vám.',
     jakToProbiha: [
       'Ozvěte se a řekneme si, co která strana čeká.',
-      'Domluvíme konkrétní podobu — od jednorázové podpory turnusu po dlouhodobou spolupráci.',
+      'Domluvíme konkrétní podobu – od jednorázové podpory turnusu po dlouhodobou spolupráci.',
       'Co si na sebe vzájemně slíbíme, dáme písemně.',
     ],
     zajistimeMy: [

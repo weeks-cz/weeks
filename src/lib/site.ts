@@ -146,7 +146,7 @@ export function vCeneTabora(tabor?: Pick<Tabor, 'odnese'>): string[] {
 }
 
 export const MIMO_CENU = [
-  'Svačiny — dopolední a odpolední si dítě nosí vlastní',
+  'Svačiny – dopolední a odpolední si dítě nosí vlastní',
   'Doprava na místo konání a zpět',
 ] as const
 

@@ -133,7 +133,7 @@ export function NakupniBox({
         </a>
       )}
 
-      {/* Vánoční dárek: stejná přihláška, jen s poukazem. Stejné hlídání
+      {/* Dárek: stejná přihláška, jen s poukazem. Stejné hlídání
           obsazenosti jako hlavní tlačítko — vyprodaný termín dárek nenabízí. */}
       {ctaHref && !vyprodano && (
         <Link

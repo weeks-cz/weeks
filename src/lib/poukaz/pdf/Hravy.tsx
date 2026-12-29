@@ -34,7 +34,11 @@ function Kosticka({ barva }: { barva: string }) {
 }
 
 export function Hravy({ d }: { d: PoukazData }) {
-  const robot = obrazek('robot')
+  const vanocni = d.edice === 'vanocni'
+  const robot = obrazek(vanocni ? 'robot' : 'robot-celorocni')
+  // Červená patřila k čepici; celoroční edice drží indigo a tyrkysovou.
+  const vyrazna = vanocni ? BARVY.cervena : B.primary
+  const treti = vanocni ? BARVY.cervena : '#7c3aed'
   return (
     <Page size="A4" style={{ fontFamily: 'DM Sans', color: B.ink }}>
       <Prechod sirka={W} vyska={H} id="podkladHravy" od={BARVY.nebe} do={BARVY.levandule} smer="dolu" />
@@ -46,7 +50,7 @@ export function Hravy({ d }: { d: PoukazData }) {
             <Image src={logo()} style={{ width: 25, height: 17 }} />
             <Text style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 13, color: B.primary900, marginLeft: 6 }}>Weeks</Text>
           </View>
-          <View style={{ marginLeft: 'auto', backgroundColor: BARVY.cervena, borderRadius: 20, paddingVertical: 6, paddingHorizontal: 13 }}>
+          <View style={{ marginLeft: 'auto', backgroundColor: vyrazna, borderRadius: 20, paddingVertical: 6, paddingHorizontal: 13 }}>
             <Text style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 11, color: '#ffffff' }}>Dárkový poukaz</Text>
           </View>
         </View>
@@ -70,7 +74,7 @@ export function Hravy({ d }: { d: PoukazData }) {
         <View style={{ flexDirection: 'row', marginTop: 22 }}>
           <Dlazdice stitek="Termín" text={d.termin} barva={B.primary} />
           <Dlazdice stitek="Místo" text={d.misto} barva={B.accent700} stred />
-          <Dlazdice stitek="Kdy" text={d.provoz} barva={BARVY.cervena} />
+          <Dlazdice stitek="Kdy" text={d.provoz} barva={treti} />
         </View>
       </View>
 
@@ -113,7 +117,7 @@ export function Hravy({ d }: { d: PoukazData }) {
         {d.coCeka.map((bod, i) => (
           <View key={i} style={{ flexDirection: 'row', marginBottom: 6, alignItems: 'flex-start' }}>
             <View style={{ marginTop: 3 }}>
-              <Kosticka barva={[B.primary, B.accent, BARVY.cervena][i % 3]} />
+              <Kosticka barva={[B.primary, B.accent, treti][i % 3]} />
             </View>
             <Text style={{ fontSize: 11.5, lineHeight: 1.4, marginLeft: 9, flex: 1 }}>{bod}</Text>
           </View>

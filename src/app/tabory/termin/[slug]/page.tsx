@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/Footer'
 import { EventSchema, BreadcrumbSchema } from '@/components/seo/StructuredData'
 import { TerminDetail } from '@/components/turnusy/TerminDetail'
 import { turnusLabels } from '@/components/turnusy/turnus-labels'
+import { rozsahTesne } from '@/components/w2/text'
 import { getCity } from '@/lib/cities'
 import { SITE } from '@/lib/site'
 import { getTurnus, getTurnusy, getTaboryTurnusu } from '@/lib/turnusy'
@@ -39,7 +40,10 @@ export async function generateMetadata({
 
   const mesto = getCity(turnus.city).name
   const l = turnusLabels(turnus)
-  const title = `Letní IT tábor ${mesto} — ${l.datum} | Weeks`
+  // Název tábora patří do titulku: ve stejném týdnu a městě běží dva tábory
+  // vedle sebe a bez něj měly obě stránky titulek stejný.
+  const nazev = getTaboryTurnusu(turnus)[0]?.name ?? 'Letní IT tábor'
+  const title = `${nazev}, ${mesto}, ${rozsahTesne(l.datum)} | Weeks`
   const url = `${SITE.url}/tabory/termin/${turnus.slug}`
 
   return {

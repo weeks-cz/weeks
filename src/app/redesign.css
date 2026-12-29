@@ -5898,7 +5898,7 @@ main.w2 > .dark:last-child {
   text-shadow: none;
 }
 
-/* ── Dárkový poukaz (Vánoce 2026): přepínač, výběr grafiky, /poukaz, /vanoce ── */
+/* ── Dárkový poukaz – přepínač, výběr grafiky, /poukaz, /darek ── */
 .w2 .darek-prepinac {
   display: grid;
   grid-template-columns: 22px 1fr;
@@ -6071,11 +6071,11 @@ main.w2 > .dark:last-child {
   margin-top: 10px;
 }
 
-/* /vanoce (předěláno 2026-12-04): vlastní písma poukazu, noční hero se sněhem
-   a poukazem převázaným stuhou, kompaktní dárkové karty. Třídy začínají v-.
+/* /darek (do konce roku 2026 vánoční /vanoce): vlastní písma poukazu, tmavý hero
+   s poukazem převázaným stuhou, kompaktní dárkové karty. Třídy začínají v-.
    Barvy v rolích jako zbytek webu: jantarová jen akce, tyrkysová stuha a technika,
    indigová noc jako základ značky. */
-.w2.vanoce {
+.w2.darek {
   --f-head: var(--font-outfit), var(--font-sans), system-ui, sans-serif;
   --f-body: var(--font-dmsans), var(--font-sans), system-ui, sans-serif;
   --v-noc: #17154a;
@@ -6087,9 +6087,9 @@ main.w2 > .dark:last-child {
   --v-led-linka: #d3e6f1;
   font-family: var(--f-body);
 }
-.w2.vanoce h1,
-.w2.vanoce h2,
-.w2.vanoce h3 {
+.w2.darek h1,
+.w2.darek h2,
+.w2.darek h3 {
   letter-spacing: -0.02em;
 }
 
@@ -6113,34 +6113,14 @@ main.w2 > .dark:last-child {
 .w2 .v-hero .drob a {
   color: var(--on-dark);
 }
-/* Sníh: dvě vrstvy teček, každá jinou rychlostí. Při omezeném pohybu stojí. */
-.w2 .v-snih,
-.w2 .v-snih::after {
+/* Tečkový rastr jako v záhlaví poukazu; směrem k textu mizí. */
+.w2 .v-rastr {
   position: absolute;
-  inset: -200px 0 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.8), transparent 60%),
-    radial-gradient(1.5px 1.5px at 90px 120px, rgba(255, 255, 255, 0.6), transparent 60%),
-    radial-gradient(2.5px 2.5px at 160px 60px, rgba(255, 255, 255, 0.7), transparent 60%),
-    radial-gradient(1.5px 1.5px at 230px 170px, rgba(255, 255, 255, 0.55), transparent 60%);
-  background-size: 260px 200px;
-  animation: v-snezi 24s linear infinite;
-}
-.w2 .v-snih::after {
-  content: '';
   inset: 0;
-  background-size: 380px 300px;
-  opacity: 0.6;
-  animation-duration: 40s;
-}
-@keyframes v-snezi {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(200px);
-  }
+  pointer-events: none;
+  background: radial-gradient(1.4px 1.4px at 9px 9px, rgba(165, 243, 252, 0.5), transparent 70%) 0 0 / 18px 18px;
+  -webkit-mask: linear-gradient(100deg, transparent 35%, #000 100%);
+  mask: linear-gradient(100deg, transparent 35%, #000 100%);
 }
 .w2 .v-hero-in {
   position: relative;
@@ -6231,9 +6211,9 @@ main.w2 > .dark:last-child {
 }
 .w2 .v-hero-poukaz {
   position: absolute;
-  left: -4%;
+  left: -6%;
   bottom: 0;
-  width: 36%;
+  width: 29%;
   transform: rotate(-8deg);
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
   border-radius: 4px;
@@ -6293,8 +6273,8 @@ main.w2 > .dark:last-child {
     padding-bottom: 52px;
   }
 }
-/* Závěj na spodní hraně hera přechází do ledové sekce s termíny */
-.w2 .v-zavej {
+/* Oblouk na spodní hraně hera přechází do světlé sekce s termíny */
+.w2 .v-vlna {
   position: absolute;
   left: 0;
   bottom: -1px;
@@ -6303,7 +6283,7 @@ main.w2 > .dark:last-child {
   fill: var(--v-led);
 }
 @media (min-width: 900px) {
-  .w2 .v-zavej {
+  .w2 .v-vlna {
     height: 72px;
   }
 }
@@ -6325,7 +6305,7 @@ main.w2 > .dark:last-child {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/images/vanoce/vzor.webp') 0 0 / 420px repeat;
+  background: url('/images/darek/vzor.webp') 0 0 / 420px repeat;
   mix-blend-mode: multiply;
   opacity: 0.55;
   pointer-events: none;
@@ -6661,12 +6641,8 @@ main.w2 > .dark:last-child {
 /* „Koupit jako dárek“ na stránce termínu (NakupniBox). Box stojí v `.dark`
    detailu, takže obecné `.dark .btn-outline` mu dávalo světlý obrys na bílém
    boxu – tlačítko skoro nebylo vidět. Tady má tmavý obrys a světlou výplň:
-   viditelné, ale pořád druhé za amber „Přihlásit dítě“. Podél horní hrany
-   visí světýlka (SVG dlaždice, `round` = vždy celé žárovky); třpyt jen
-   při povoleném pohybu. Sezónní dekorace – po Vánocích `::before`/`::after`
-   smazat. */
+   viditelné, ale pořád druhé za amber „Přihlásit dítě“. */
 .w2 .btn-outline.btn-darek {
-  position: relative;
   border-color: var(--ink);
   background: #f3f5ff;
   color: var(--ink);
@@ -6675,38 +6651,17 @@ main.w2 > .dark:last-child {
   background: var(--ink);
   color: var(--on-dark);
 }
-.w2 .btn-darek::before,
-.w2 .btn-darek::after {
-  content: '';
-  position: absolute;
-  top: -4px;
-  left: 12px;
-  right: 12px;
-  height: 16px;
-  pointer-events: none;
+
+/* Řádek pod výpisem na /tabory: vedlejší cesta pro toho, kdo tábor daruje. */
+.w2 .tabory-darek {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
 }
-/* Drát s objímkami: jeden oblouk na 30 px, `round` ho natáhne na celé
-   oblouky (odchylka pár procent, `preserveAspectRatio='none'`). */
-.w2 .btn-darek::before {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16' viewBox='0 0 30 16' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q15 12 30 2' fill='none' stroke='%231e1b4b' stroke-opacity='.6'/%3E%3Crect x='13.7' y='6' width='2.6' height='2.6' rx='.6' fill='%234a4f6a'/%3E%3C/svg%3E")
-    0 0 / 30px 16px round no-repeat;
-}
-/* Žárovky: barevné pruhy po 30 px vykrojené maskou žárovky – barvy se
-   střídají a každá žárovka visí na svém oblouku. */
-.w2 .btn-darek::after {
-  background: repeating-linear-gradient(90deg, #f59e0b 0 30px, #e11d48 30px 60px, #22d3ee 60px 90px, #10b981 90px 120px);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16' viewBox='0 0 30 16' preserveAspectRatio='none'%3E%3Cellipse cx='15' cy='11.8' rx='2.6' ry='3.4'/%3E%3C/svg%3E")
-    0 0 / 30px 16px round no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16' viewBox='0 0 30 16' preserveAspectRatio='none'%3E%3Cellipse cx='15' cy='11.8' rx='2.6' ry='3.4'/%3E%3C/svg%3E")
-    0 0 / 30px 16px round no-repeat;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .w2 .btn-darek::after {
-    animation: svetylka 2.4s ease-in-out infinite alternate;
-  }
-}
-@keyframes svetylka {
-  to {
-    filter: brightness(1.35) saturate(1.1);
-  }
+.w2 .tabory-darek svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--indigo);
 }

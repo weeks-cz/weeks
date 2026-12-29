@@ -1,5 +1,5 @@
 /**
- * Vyrenderuje vzorové poukazy všech grafik do PDF — na kontrolu sazby
+ * Vyrenderuje vzorové poukazy všech grafik v obou edicích do PDF — na kontrolu sazby
  * a na náhledy do `public/images/poukaz/` (PNG se z PDF dělá zvlášť).
  *
  *   npx tsx scripts/poukaz-nahledy.tsx <výstupní složka>
@@ -42,7 +42,7 @@ const VZORY = [
 ] as const
 
 async function main() {
-  for (const design of DESIGNY) {
+  for (const [edice, design] of (['celorocni', 'vanocni'] as const).flatMap((e) => DESIGNY.map((d) => [e, d] as const))) {
     for (const v of VZORY) {
       const start = Date.now()
       const pdf = await renderPoukazPdf(
@@ -50,11 +50,12 @@ async function main() {
           termId: v.termId,
           cislo: 'W-7K3M9Q',
           design,
+          edice,
           recipientName: v.recipientName,
           dedication: v.dedication,
         })
       )
-      const soubor = join(vystup, `poukaz-${design}-${v.nazev}.pdf`)
+      const soubor = join(vystup, `poukaz-${edice}-${design}-${v.nazev}.pdf`)
       writeFileSync(soubor, pdf)
       console.log(`${soubor}  ${(pdf.length / 1024).toFixed(0)} kB  ${Date.now() - start} ms`)
     }

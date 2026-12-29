@@ -407,7 +407,7 @@ function AktivniTema({ tabor }: { tabor: Tabor }) {
       </section>
 
       <KupLista
-        nadpis={cena ? `${cena} za týden` : tabor.shortName}
+        nadpis={cena ? sazba(`${cena} za týden`) : tabor.shortName}
         podnadpis={cena ? 'Oběd v ceně' : undefined}
         ctaText={jdePrihlasit ? 'Vybrat termín' : 'Termíny'}
         href="#terminy"

@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     })),
     {
-      url: `${baseUrl}/vanoce`,
+      url: `${baseUrl}/darek`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.8,

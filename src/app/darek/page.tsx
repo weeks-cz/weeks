@@ -8,7 +8,7 @@ import { Faq } from '@/components/w2/Faq'
 import { Ikona } from '@/components/w2/Ikona'
 import { KontaktKarta } from '@/components/w2/KontaktKarta'
 import { Outfit, DM_Sans } from 'next/font/google'
-import { DarkoveTabory } from '@/components/vanoce/DarkoveTabory'
+import { DarkoveTabory } from '@/components/darek/DarkoveTabory'
 import { sazba } from '@/components/w2/text'
 import { SITE } from '@/lib/site'
 import { getTurnusy, isBookable } from '@/lib/turnusy'
@@ -16,15 +16,16 @@ import { zalohaDostupna } from '@/lib/zaloha'
 import { DESIGNY, DESIGN_POPIS, VYCHOZI_DESIGN } from '@/lib/poukaz/typy'
 
 /**
- * Vánoční landing: tábor jako dárek pod stromeček. Cílová stránka vánočního reelu.
+ * Tábor jako dárek – celoroční stránka (narozeniny, svátek, vysvědčení, jen tak).
+ * V prosinci 2026 byla vánoční na `/vanoce`, odkud teď vede trvalé přesměrování.
  *
  * Poukaz = zaplacená přihláška na konkrétní termín (žádné poukazy na částku).
  *
  * Pořadí sekcí určil Lukáš 2026-12-04: hero → výběr termínu → jak to funguje
  * → grafiky poukazu → dotazy. Stránka nemá vypadat jako výpis táborů: má
- * vlastní písma poukazu (Outfit + DM Sans), noční hero se sněhem a výtiskem
+ * vlastní písma poukazu (Outfit + DM Sans), tmavý indigový hero s výtiskem
  * poukazu převázaným stuhou a kompaktní dárkové karty (`DarkoveTabory`).
- * Styly jsou v bloku „/vanoce“ na konci `redesign.css`, třídy začínají `v-`.
+ * Styly jsou v bloku „/darek“ na konci `redesign.css`, třídy začínají `v-`.
  */
 
 const outfit = Outfit({ subsets: ['latin', 'latin-ext'], weight: ['600', '700', '800'], variable: '--font-outfit', display: 'swap' })
@@ -33,10 +34,12 @@ const dmSans = DM_Sans({ subsets: ['latin', 'latin-ext'], weight: ['400', '500',
 /** Denně znovu: věta „stačí i záloha“ platí jen do termínu doplatku. */
 export const revalidate = 86400
 
-const pageTitle = 'Tábor jako dárek pod stromeček'
+const pageTitle = 'Tábor jako dárek pro děti 9–15 let'
 const pageDescription =
-  'Darujte dítěti týden letního IT tábora. Vyberete termín, vyplníte přihlášku jako dárek a po zaplacení vám pošleme poukaz v PDF k vytištění.'
-const pageUrl = `${SITE.url}/vanoce`
+  'Týden letního IT tábora k narozeninám, svátku, za vysvědčení nebo jen tak. Vyberete termín, zaplatíte a poukaz v PDF vám hned přijde e-mailem.'
+const pageUrl = `${SITE.url}/darek`
+/** Vlastní náhled pro sdílení (`opengraph-image.tsx` vedle). */
+const ogObrazek = `${pageUrl}/opengraph-image`
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -49,8 +52,10 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'cs_CZ',
     siteName: 'Weeks',
-    images: [{ url: `${SITE.url}/opengraph-image`, width: 1200, height: 630, alt: pageTitle }],
+    images: [{ url: ogObrazek, width: 1200, height: 630, alt: pageTitle }],
   },
+  // Bez vlastního bloku by karta na X zdědila titulek a obrázek celého webu.
+  twitter: { card: 'summary_large_image', title: pageTitle, description: pageDescription, images: [ogObrazek] },
 }
 
 const DOTAZY = [
@@ -90,7 +95,7 @@ const DOTAZY = [
   },
 ]
 
-export default function VanocePage() {
+export default function DarekPage() {
   const prodejne = getTurnusy().filter(isBookable)
   const ceny = [...new Set(prodejne.map((t) => t.priceKc).filter((c): c is number => c !== null))]
   const cena = ceny.length > 0 ? `${ceny.length > 1 ? 'od ' : ''}${Math.min(...ceny).toLocaleString('cs-CZ')} Kč` : null
@@ -108,19 +113,19 @@ export default function VanocePage() {
         ]}
       />
       <Header vToku />
-      <main id="obsah" className={`w2 vanoce ${outfit.variable} ${dmSans.variable}`}>
-        {/* ── Hero: noc, sníh, poukaz převázaný stuhou ─────────────────── */}
+      <main id="obsah" className={`w2 darek ${outfit.variable} ${dmSans.variable}`}>
+        {/* ── Hero: robot s dárkem, poukaz převázaný stuhou ────────────── */}
         <section className="v-hero">
-          <div className="v-snih" aria-hidden="true" />
+          <div className="v-rastr" aria-hidden="true" />
           <div className="wrap v-hero-in">
             <div className="v-hero-text">
               <nav className="drob" aria-label="Drobečková navigace">
                 <Link href="/">Domů</Link> <span aria-hidden="true">/</span> <span>Tábor jako dárek</span>
               </nav>
-              <h1>{sazba('Tábor jako dárek pod stromeček')}</h1>
+              <h1>{sazba('Tábor jako dárek')}</h1>
               <p className="v-perex">
                 {sazba(
-                  'Darujte dítěti od 9 do 15 let týden letního IT tábora v Praze nebo Karlových Varech. Vyberete termín, zaplatíte a poukaz v PDF vám hned přijde e-mailem. Vytisknete ho a dáte pod stromeček.'
+                  'K narozeninám, svátku, za vysvědčení nebo jen tak: darujte dítěti od 9 do 15 let týden letního IT tábora v Praze nebo Karlových Varech. Vyberete termín, zaplatíte a poukaz v PDF vám hned přijde e-mailem.'
                 )}
               </p>
               <div className="v-akce">
@@ -147,8 +152,8 @@ export default function VanocePage() {
             <figure className="v-hero-obr">
               <div className="v-hero-scena">
                 <Image
-                  src="/images/vanoce/robot.webp"
-                  alt="Ilustrace: robot v čepici Santy drží dárek, vedle 3D tiskárna tiskne vánoční stromek"
+                  src="/images/darek/robot.webp"
+                  alt="Ilustrace: robot drží dárek s mašlí, vedle 3D tiskárna tiskne raketu a stojí notebook s kódem z bloků"
                   width={1400}
                   height={933}
                   sizes="(min-width: 900px) 520px, 92vw"
@@ -167,8 +172,8 @@ export default function VanocePage() {
               </div>
             </figure>
           </div>
-          <svg className="v-zavej" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 48 C 120 20 240 20 360 40 S 600 74 760 52 S 1040 12 1200 34 S 1380 62 1440 44 V80 H0 Z" />
+          <svg className="v-vlna" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 80 C 480 10 960 10 1440 80 Z" />
           </svg>
         </section>
 
@@ -196,7 +201,7 @@ export default function VanocePage() {
             <ol className="v-kroky">
               <li>
                 <div className="v-krok-obr">
-                  <Image src="/images/vanoce/darek.webp" alt="" width={692} height={800} sizes="160px" />
+                  <Image src="/images/darek/darek.webp" alt="" width={692} height={800} sizes="160px" />
                 </div>
                 <h3>Vyberete tábor a termín</h3>
                 <p>{sazba('Praha nebo Karlovy Vary, vždy od pondělí do pátku. U termínu kliknete na „Koupit jako dárek“.')}</p>
@@ -219,9 +224,9 @@ export default function VanocePage() {
               </li>
               <li>
                 <div className="v-krok-obr">
-                  <Image src="/images/vanoce/stromek.webp" alt="" width={784} height={900} sizes="160px" />
+                  <Image src="/images/darek/raketa.webp" alt="" width={900} height={852} sizes="160px" />
                 </div>
-                <h3>Vytisknete a dáte pod stromeček</h3>
+                <h3>Vytisknete a předáte</h3>
                 <p>{sazba('Po zaplacení vám poukaz přijde e-mailem v PDF. Vytisknete ho doma na běžný papír A4.')}</p>
               </li>
             </ol>

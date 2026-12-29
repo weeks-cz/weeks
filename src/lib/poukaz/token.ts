@@ -1,4 +1,5 @@
 import { randomBytes, randomInt } from 'node:crypto'
+import type { Edice } from './typy'
 
 /**
  * Token a číslo poukazu.
@@ -18,8 +19,28 @@ export const ABECEDA_CISLA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
 const DELKA_CISLA = 6
 const CISLO_RE = new RegExp(`^W-[${ABECEDA_CISLA}]{${DELKA_CISLA}}$`)
 
+/**
+ * Poslední znak tokenu nese edici grafiky.
+ *
+ * Do konce roku 2026 byl token čisté `randomBytes(32).toString('base64url')`:
+ * 256 bitů ve 43 znacích, poslední znak má proto dva nulové bity a vyjde vždy
+ * jen jako jeden z 16 (A E I M Q U Y c g k o s w 0 4 8). „C“ mezi nimi není,
+ * takže starý token s novým zaměnit nejde.
+ *
+ * Proč ne sloupec v databázi: `design` má CHECK na tři hodnoty a schéma sdílí
+ * hub. Proč ne `created_at`: hranice by musela přesně sednout na okamžik
+ * nasazení. Kdo token přepisuje ručně (zneplatnění odkazu), ať zachová
+ * poslední znak, jinak se poukazu změní ilustrace.
+ */
+const ZNAK_CELOROCNI = 'C'
+
+/** Token nového poukazu (celoroční edice): 42 náhodných znaků (252 bitů) + znak edice. */
 export function novyToken(): string {
-  return randomBytes(32).toString('base64url')
+  return randomBytes(32).toString('base64url').slice(0, 42) + ZNAK_CELOROCNI
+}
+
+export function edicePodleTokenu(token: string): Edice {
+  return token.endsWith(ZNAK_CELOROCNI) ? 'celorocni' : 'vanocni'
 }
 
 export function jeToken(v: unknown): v is string {

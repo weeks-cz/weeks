@@ -1,3 +1,4 @@
+import { sazba } from '@/components/w2/text'
 import { getCity } from '@/lib/cities'
 import { getCitiesWithTurnusy, getTurnusy, oznameniPrihlasovani } from '@/lib/turnusy'
 
@@ -19,7 +20,7 @@ export function Pas() {
     ...TEMATA,
     ...(oznameni ? [`Léto ${oznameni.rok}`] : []),
     ...(mesta.length > 0 ? [mesta.join(' a ')] : []),
-    `Pro děti ${vek} let`,
+    sazba(`Pro děti ${vek} let`),
   ]
 
   return (

@@ -5,6 +5,7 @@ import { sendEmail, type DarekEmail, type EmailAttachment } from '@/lib/email'
 import { sestavPoukazData } from './data'
 import { renderPoukazPdf, nazevSouboru } from './pdf'
 import { poukazRegistrace, type PoukazRadek } from './db'
+import { edicePodleTokenu } from './token'
 
 /**
  * Poukaz v e-mailech: PDF příloha + dárkový blok. Používá ho Comgate callback
@@ -23,6 +24,7 @@ export async function pdfPoukazu(poukaz: PoukazRadek, termId: string): Promise<B
       termId,
       cislo: poukaz.cislo,
       design: poukaz.design,
+      edice: edicePodleTokenu(poukaz.token),
       recipientName: poukaz.recipient_name,
       dedication: poukaz.dedication,
     })

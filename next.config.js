@@ -49,6 +49,9 @@ const nextConfig = {
       { source: '/tabor-3d-tisk', destination: '/tabory', permanent: true },
       { source: '/tabor-iot', destination: '/tabory', permanent: true },
       { source: '/kveten', destination: '/tabory', permanent: true },
+      // Vánoční stránka dárku je od konce roku 2026 celoroční. Vedou na ni
+      // reklamy; parametry za otazníkem (UTM, fbclid) Next přenáší sám.
+      { source: '/vanoce', destination: '/darek', permanent: true },
       // Jednostránkový detail `/tabor` ustoupil třem úrovním pod `/tabory`.
       // Adresa nikdy nebyla v indexu (žila jen na větvi feat/web-2027), takže
       // se tu nic nerozbíjí — pravidlo je tu pro odkazy z náhledů a záložek.

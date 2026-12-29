@@ -1,6 +1,6 @@
 'use client'
 
-import { DESIGNY, DESIGN_POPIS, MAX_JMENO, MAX_VENOVANI, type PoukazDesign } from '@/lib/poukaz/typy'
+import { DESIGNY, MAX_JMENO, MAX_VENOVANI, popisDesignu, type Edice, type PoukazDesign } from '@/lib/poukaz/typy'
 
 /**
  * Dárkové kousky formuláře: přepínač „Kupuji jako dárek“ a nastavení poukazu
@@ -40,6 +40,7 @@ export function DarekNastaveni({
   jmenoPlaceholder = 'např. Tomáš',
   nahledTermin,
   chyby = {},
+  edice = 'celorocni',
 }: {
   hodnoty: DarekHodnoty
   onZmena: (h: DarekHodnoty) => void
@@ -47,6 +48,8 @@ export function DarekNastaveni({
   /** Turnus pro odkaz „Ukázka v PDF“. */
   nahledTermin?: string
   chyby?: Record<string, string[] | undefined>
+  /** Vánoční jen u poukazu, který v ní už vyšel. */
+  edice?: Edice
 }) {
   const radkuVenovani = hodnoty.dedication.split('\n').length
   return (
@@ -55,7 +58,7 @@ export function DarekNastaveni({
         <legend>Grafika poukazu</legend>
         <div className="darek-grafiky">
           {DESIGNY.map((d) => {
-            const popis = DESIGN_POPIS[d]
+            const popis = popisDesignu(d, edice)
             return (
               <label key={d} className={`darek-grafika${hodnoty.design === d ? ' vybrana' : ''}`}>
                 <input
@@ -77,7 +80,7 @@ export function DarekNastaveni({
         </div>
         {nahledTermin && (
           <p className="pole-pozn">
-            <a className="link" href={`/api/poukaz/nahled/${hodnoty.design}?termin=${encodeURIComponent(nahledTermin)}`} target="_blank" rel="noopener">
+            <a className="link" href={`/api/poukaz/nahled/${hodnoty.design}?termin=${encodeURIComponent(nahledTermin)}${edice === 'vanocni' ? '&edice=vanocni' : ''}`} target="_blank" rel="noopener">
               Ukázka vybrané grafiky v PDF
             </a>
           </p>

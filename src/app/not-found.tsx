@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -9,6 +10,8 @@ import { Mrizka } from '@/components/w2/Mrizka'
  * dřív stála bez nich a člověk ze starého odkazu neměl kam dál než na úvod.
  * Dlaždice vedou tam, kam míří většina návštěv: tábory, oslavy, kontakt.
  */
+export const metadata: Metadata = { title: 'Stránka nenalezena' }
+
 export default function NotFound() {
   return (
     <>

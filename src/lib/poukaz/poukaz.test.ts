@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { ABECEDA_CISLA, jeCislo, jeToken, noveCislo, normalizujCislo, novyToken } from './token'
+import { ABECEDA_CISLA, edicePodleTokenu, jeCislo, jeToken, noveCislo, normalizujCislo, novyToken } from './token'
 import { darekSchema, znovuOdeslatSchema } from './schema'
 import { poukazPlati, procNeplati } from './platnost'
-import { DESIGNY, DESIGN_POPIS, VYCHOZI_DESIGN, jeDesign } from './typy'
+import { DESIGNY, VYCHOZI_DESIGN, jeDesign, popisDesignu } from './typy'
+import { randomBytes } from 'node:crypto'
 import { sestavPoukazData, sazbaPdf } from './data'
 import { znovuOdeslat, stejnyEmail, type ZnovuZavislosti } from './znovu'
 import { registrationSchema } from '../registration'
@@ -14,6 +15,14 @@ describe('token poukazu', () => {
     const vzorek = new Set(Array.from({ length: 500 }, () => novyToken()))
     expect(vzorek.size).toBe(500)
     for (const t of vzorek) expect(jeToken(t)).toBe(true)
+  })
+
+  it('nový token nese celoroční edici, token z prosince 2026 zůstane vánoční', () => {
+    for (let i = 0; i < 500; i++) {
+      expect(edicePodleTokenu(novyToken())).toBe('celorocni')
+      // Přesně takhle vznikaly tokeny vydaných vánočních poukazů.
+      expect(edicePodleTokenu(randomBytes(32).toString('base64url'))).toBe('vanocni')
+    }
   })
 
   it('odmítne cokoli jiného (cesty, krátké, s nepovolenými znaky)', () => {
@@ -128,10 +137,22 @@ describe('grafiky', () => {
     expect(DESIGNY).toContain(VYCHOZI_DESIGN)
     for (const d of DESIGNY) {
       expect(jeDesign(d)).toBe(true)
-      const cesta = join(__dirname, '../../../public', DESIGN_POPIS[d].nahled)
-      expect(() => readFileSync(cesta)).not.toThrow()
+      for (const edice of ['celorocni', 'vanocni'] as const) {
+        const cesta = join(__dirname, '../../../public', popisDesignu(d, edice).nahled)
+        expect(() => readFileSync(cesta)).not.toThrow()
+      }
     }
     expect(jeDesign('nic')).toBe(false)
+  })
+
+  it('databáze zná každou grafiku (CHECK v migraci 022) – neznámé id by shodilo dárkovou přihlášku', () => {
+    const sql = readFileSync(join(__dirname, '../../../supabase/migrations/022_gift_vouchers.sql'), 'utf8')
+    const vDb = [...sql.match(/design IN \(([^)]+)\)/)![1].matchAll(/'([^']+)'/g)].map((m) => m[1])
+    for (const d of DESIGNY) expect(vDb).toContain(d)
+  })
+
+  it('celoroční edice nemluví o Vánocích', () => {
+    for (const d of DESIGNY) expect(popisDesignu(d, 'celorocni').popis).not.toMatch(/vánoč|stromeč|stromek/i)
   })
 })
 
@@ -141,6 +162,7 @@ describe('data na poukazu', () => {
       termId: 'praha-2027-3d-tisk',
       cislo: 'W-7K3M9Q',
       design: 'klasik',
+      edice: 'celorocni',
       recipientName: 'Tomáš',
       dedication: 'Ať tě to baví v létě',
     })
@@ -162,6 +184,7 @@ describe('data na poukazu', () => {
       termId: 'kv-2027-cervenec',
       cislo: 'W-7K3M9Q',
       design: 'hravy',
+      edice: 'celorocni',
       recipientName: null,
       dedication: null,
     })
@@ -174,7 +197,7 @@ describe('data na poukazu', () => {
   })
 
   it('neznámý turnus je chyba, ne prázdný poukaz', () => {
-    expect(() => sestavPoukazData({ termId: 'neni', cislo: 'W-7K3M9Q', design: 'klasik', recipientName: null, dedication: null })).toThrow()
+    expect(() => sestavPoukazData({ termId: 'neni', cislo: 'W-7K3M9Q', design: 'klasik', edice: 'celorocni', recipientName: null, dedication: null })).toThrow()
   })
 })
 

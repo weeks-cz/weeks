@@ -4,7 +4,7 @@ import { zkusiSiTabora } from '@/lib/tabory'
 import { PROVOZNI_DOBA, SITE } from '@/lib/site'
 import { turnusLabels } from '@/components/turnusy/turnus-labels'
 import { rozsahTesne, sazba, telefonSazba } from '@/components/w2/text'
-import type { PoukazDesign } from './typy'
+import type { Edice, PoukazDesign } from './typy'
 
 /**
  * Všechno, co se tiskne na poukaz — hotové texty, žádná logika v šabloně.
@@ -12,6 +12,7 @@ import type { PoukazDesign } from './typy'
  */
 export interface PoukazData {
   design: PoukazDesign
+  edice: Edice
   cislo: string
   /** „Tábor 3D tisku a elektroniky“ */
   taborNazev: string
@@ -60,6 +61,7 @@ export function sestavPoukazData(p: {
   termId: string
   cislo: string
   design: PoukazDesign
+  edice: Edice
   recipientName: string | null
   dedication: string | null
 }): PoukazData {
@@ -77,6 +79,7 @@ export function sestavPoukazData(p: {
 
   return {
     design: p.design,
+    edice: p.edice,
     cislo: p.cislo,
     taborNazev: sazbaPdf(tabor?.name ?? 'Letní příměstský tábor'),
     misto: sazbaPdf(venue ? `${venue.name}, ${mesto}` : mesto),

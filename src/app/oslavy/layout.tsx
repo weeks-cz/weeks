@@ -5,7 +5,7 @@ import { BreadcrumbSchema } from '@/components/seo/StructuredData'
 const pageTitle = 'Oslavy pro děti'
 // Popis schválně nezmiňuje cenu ani počet odbavených oslav — ceník neexistuje
 // a první oslava teprve bude. Viz `src/lib/oslavy.ts`.
-const pageDescription = `Technologie na dětskou oslavu — 3D tisk a elektronika přímo na místě, každé dítě si něco odnese. Program i rozsah domluvíme. Pořádá ${SITE.legalName}.`
+const pageDescription = `Technologie na dětskou oslavu – 3D tisk a elektronika přímo na místě, každé dítě si něco odnese. Program i rozsah domluvíme. Pořádá ${SITE.legalName}`
 const pageUrl = `${SITE.url}/oslavy`
 
 export const metadata: Metadata = {

@@ -80,7 +80,7 @@ export function RegistrationForm() {
   // Výchozí volba je záloha, pokud je dostupná. Server ji stejně ověří.
   const [paymentPlan, setPaymentPlan] = useState<PaymentPlan>('zaloha')
 
-  // Dárek: `?darek=1` z /vanoce nebo ze stránky termínu přepínač předvyplní.
+  // Dárek: `?darek=1` z /darek nebo ze stránky termínu přepínač předvyplní.
   // Grafika a texty se volí v kroku Shrnutí — před platbou, aby po zaplacení
   // stačil jediný e-mail s poukazem.
   const [darek, setDarek] = useState(searchParams.get('darek') === '1')
@@ -435,12 +435,12 @@ export function RegistrationForm() {
                   </div>
                   <div className={pole('child_health_notes')}>
                     <label htmlFor="child_health">Zdravotní omezení / alergie</label>
-                    <textarea id="child_health" value={child.child_health_notes} onChange={e => setChild({...child, child_health_notes: e.target.value})} rows={3} placeholder="Nepovinné — uveďte případné alergie, léky, omezení..." aria-describedby="child_health_pozn" />
-                    <p id="child_health_pozn" className="pole-pozn">Nepovinné. Uvádějte jen údaje nutné pro bezpečnost — použijeme je výhradně k zajištění bezpečné účasti dítěte na táboře.</p>
+                    <textarea id="child_health" value={child.child_health_notes} onChange={e => setChild({...child, child_health_notes: e.target.value})} rows={3} placeholder="Nepovinné – uveďte případné alergie, léky, omezení..." aria-describedby="child_health_pozn" />
+                    <p id="child_health_pozn" className="pole-pozn">Nepovinné. Uvádějte jen údaje nutné pro bezpečnost – použijeme je výhradně k zajištění bezpečné účasti dítěte na táboře.</p>
                   </div>
                   <div className={pole('child_experience')}>
                     <label htmlFor="child_exp">Zkušenosti s technologiemi</label>
-                    <textarea id="child_exp" value={child.child_experience} onChange={e => setChild({...child, child_experience: e.target.value})} rows={2} placeholder="Nepovinné — jaké má dítě zkušenosti s počítači, programováním..." />
+                    <textarea id="child_exp" value={child.child_experience} onChange={e => setChild({...child, child_experience: e.target.value})} rows={2} placeholder="Nepovinné – jaké má dítě zkušenosti s počítači, programováním..." />
                   </div>
                 </div>
               </div>
@@ -506,7 +506,7 @@ export function RegistrationForm() {
                         placeholder={'Jana Nováková, +420 601 111 222\nPetr Novák, +420 602 333 444'}
                         aria-describedby="pickup_persons_pozn"
                       />
-                      <p id="pickup_persons_pozn" className="pole-pozn">Zákonný zástupce smí dítě vyzvednout vždy. Vyplňte, jen pokud bude dítě vyzvedávat někdo jiný — jméno a telefon každé osoby na samostatný řádek.</p>
+                      <p id="pickup_persons_pozn" className="pole-pozn">Zákonný zástupce smí dítě vyzvednout vždy. Vyplňte, jen pokud bude dítě vyzvedávat někdo jiný – jméno a telefon každé osoby na samostatný řádek.</p>
                       <FieldError name="pickup_persons" />
                     </div>
                   )}
@@ -666,7 +666,7 @@ export function RegistrationForm() {
                       onChange={e => setCustomerNote(e.target.value)}
                       maxLength={1000}
                       rows={3}
-                      placeholder="Cokoliv, co bychom měli vědět — např. kdo vám tábor doporučil."
+                      placeholder="Cokoliv, co bychom měli vědět – např. kdo vám tábor doporučil."
                     />
                   </div>
 

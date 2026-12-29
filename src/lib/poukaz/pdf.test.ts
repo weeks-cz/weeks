@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { renderPoukazPdf, nazevSouboru } from './pdf'
 import { sestavPoukazData } from './data'
-import { DESIGNY, MAX_JMENO } from './typy'
+import { DESIGNY, MAX_JMENO, type Edice } from './typy'
 import { darekSchema } from './schema'
 import { velikostJmena } from './pdf/styl'
 import { readFileSync } from 'node:fs'
@@ -31,16 +31,17 @@ const MAXIMALNI = {
 }
 
 describe('PDF poukazu', () => {
-  for (const design of DESIGNY) {
+  // Vánoční edice se už neprodává, ale vydané poukazy se z ní dál kreslí.
+  for (const [edice, design] of (['celorocni', 'vanocni'] as Edice[]).flatMap((e) => DESIGNY.map((d) => [e, d] as const))) {
     for (const [nazev, texty] of [
       ['prázdný', { recipientName: null, dedication: null }],
       ['dlouhý', DLOUHE],
       ['maximální', MAXIMALNI],
     ] as const) {
-      it(`${design} – ${nazev}`, async () => {
+      it(`${edice} ${design} – ${nazev}`, async () => {
         const start = Date.now()
         const pdf = await renderPoukazPdf(
-          sestavPoukazData({ termId: 'kv-2027-cervenec', cislo: 'W-7K3M9Q', design, ...texty })
+          sestavPoukazData({ termId: 'kv-2027-cervenec', cislo: 'W-7K3M9Q', design, edice, ...texty })
         )
         const ms = Date.now() - start
         expect(pdf.subarray(0, 5).toString()).toBe('%PDF-')

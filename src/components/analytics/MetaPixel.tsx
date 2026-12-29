@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Script from 'next/script'
 import { FB_PIXEL_ID, pageview } from '@/lib/fbpixel'
@@ -18,11 +18,16 @@ export function MetaPixel() {
     return () => window.removeEventListener(CONSENT_EVENT, update)
   }, [])
 
-  // Track pageview on route change
+  // PageView při přechodu na další stránku. První pošle sám úvodní skript níž;
+  // bez přeskočení by se první zobrazení po souhlasu počítalo dvakrát.
+  const prvniZobrazeni = useRef(true)
   useEffect(() => {
-    if (consentGiven && FB_PIXEL_ID) {
-      pageview()
+    if (!consentGiven || !FB_PIXEL_ID) return
+    if (prvniZobrazeni.current) {
+      prvniZobrazeni.current = false
+      return
     }
+    pageview()
   }, [pathname, consentGiven])
 
   if (!FB_PIXEL_ID || !consentGiven) {

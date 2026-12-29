@@ -171,7 +171,7 @@ export function duvodBlokovaniPlatby(
   if (reg.payment_status === 'refunded') return 'Platba této přihlášky už byla vrácena.'
   if (refundovaneRadky > 0) return 'Některá platba této přihlášky už byla vrácena.'
   if (reg.status === 'cancelled' && zaplaceneRadky > 0) {
-    return 'Přihláška je zrušená, ale má zaplacenou platbu — novou platbu nelze zahájit.'
+    return 'Přihláška je zrušená, ale má zaplacenou platbu – novou platbu nelze zahájit.'
   }
   return null
 }

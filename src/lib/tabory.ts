@@ -157,9 +157,9 @@ export const DENNI_HARMONOGRAM: Array<{
 }> = [
   { time: '8:30', title: 'Příchod dětí', description: 'Postupně do 9:00.', nazev: 'Příchod', kratce: 'do 9:00', druh: 'okraj' },
   { time: '9:00', title: 'Ranní rozcvička', description: 'Krátká hra nebo výzva na rozehřátí před hlavním programem.', nazev: 'Rozcvička', kratce: 'hra na rozehřátí' },
-  { time: '9:15', title: 'Výukový blok I', description: 'Hlavní téma dne — výuka s lektorem, ukázky, diskuze.', nazev: 'Výuka I', kratce: 'téma dne s lektorem' },
+  { time: '9:15', title: 'Výukový blok I', description: 'Hlavní téma dne – výuka s lektorem, ukázky, diskuze.', nazev: 'Výuka I', kratce: 'téma dne s lektorem' },
   { time: '10:30', title: 'Přestávka', description: 'Svačina a pití.', nazev: 'Svačina', kratce: 'vlastní, z domu', druh: 'pauza' },
-  { time: '10:45', title: 'Výukový blok II', description: 'Praktická část — děti pracují samostatně nebo ve dvojicích na svém projektu.', nazev: 'Výuka II', kratce: 'práce na projektu' },
+  { time: '10:45', title: 'Výukový blok II', description: 'Praktická část – děti pracují samostatně nebo ve dvojicích na svém projektu.', nazev: 'Výuka II', kratce: 'práce na projektu' },
   { time: '12:00', title: 'Oběd', description: 'Zajištěný oběd pro všechny účastníky (v ceně tábora).', nazev: 'Oběd', kratce: 'v ceně tábora', druh: 'obed' },
   { time: '13:00', title: 'Venkovní aktivita', description: 'Pohyb, vzduch, hry. V případě špatného počasí organizovaný program uvnitř.', nazev: 'Venku', kratce: 'pohyb a hry', druh: 'venku' },
   { time: '14:00', title: 'Odpolední blok', description: 'Pokračování práce na projektech, nová témata nebo kreativní výzvy.', nazev: 'Odpolední blok', kratce: 'projekty a výzvy' },
@@ -286,7 +286,7 @@ export const TABORY: Tabor[] = [
       {
         den: 'Pondělí',
         ikona: 'napad',
-        title: '3D tisk — základy',
+        title: '3D tisk – základy',
         kratce: 'První výtisk',
         shrnuti: 'Jak tiskárna funguje a co umí. Každý si spustí svůj první výtisk.',
         description:
@@ -316,7 +316,7 @@ export const TABORY: Tabor[] = [
       {
         den: 'Čtvrtek',
         ikona: 'iot',
-        title: 'IoT & Arduino — úvod',
+        title: 'IoT & Arduino – úvod',
         kratce: 'IoT a Arduino',
         shrnuti: 'Arduino, Micro:bit, senzory, LED diody a první programy.',
         description:

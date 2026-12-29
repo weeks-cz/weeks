@@ -50,7 +50,7 @@ export const PRIKLADY: Priklad[] = [
   {
     id: 'rozsvitit-a-rozhybat',
     nadpis: 'Rozsvítit a rozhýbat',
-    text: 'Micro:bit nebo Arduino — zapojit, poskládat pár bloků kódu a hned vidět, jak to reaguje na dotek, světlo nebo náklon.',
+    text: 'Micro:bit nebo Arduino – zapojit, poskládat pár bloků kódu a hned vidět, jak to reaguje na dotek, světlo nebo náklon.',
   },
   {
     id: 'na-miru-oslavenci',
@@ -97,7 +97,7 @@ export const PRUBEHY: Prubeh[] = [
       {
         cas: '0:15',
         nadpis: 'Návrh výtisku',
-        text: 'Každý si vybere nebo upraví model — jmenovku, přívěsek, figurku — a pošle ho do tiskárny.',
+        text: 'Každý si vybere nebo upraví model – jmenovku, přívěsek, figurku – a pošle ho do tiskárny.',
       },
       {
         cas: '0:45',
@@ -134,7 +134,7 @@ export const PRUBEHY: Prubeh[] = [
       {
         cas: '1:00',
         nadpis: 'Stanoviště: elektronika',
-        text: 'Arduino nebo micro:bit — obvod, který reaguje na dotek, světlo nebo náklon.',
+        text: 'Arduino nebo micro:bit – obvod, který reaguje na dotek, světlo nebo náklon.',
       },
       {
         cas: '1:45',
@@ -158,7 +158,7 @@ export const PRUBEHY: Prubeh[] = [
 /** Co přiveze Weeks. */
 export const ZAJISTIME: string[] = [
   'Lektora, který program vede a hlídá, aby se dostalo na všechny děti.',
-  'Techniku — 3D tiskárnu, elektroniku i notebooky.',
+  'Techniku – 3D tiskárnu, elektroniku i notebooky.',
   'Materiál na to, co si děti odnesou.',
   'Program poskládaný podle toho, kolik dětí přijde a kolik je času.',
 ]
