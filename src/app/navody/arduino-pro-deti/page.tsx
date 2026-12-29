@@ -147,7 +147,7 @@ const oddily: Oddil[] = [
     nazev: 'Co koupit, až ho to chytne',
     obsah: (
       <>
-        <P>S těmito díly jde na stole postavit všech sedm projektů z našeho kurzu:</P>
+        <P>Z těchto dílů se skládá všech sedm projektů v našem kurzu:</P>
         <Seznam
           polozky={[
             'deska Arduino Uno nebo kompatibilní a USB kabel k počítači,',
@@ -163,6 +163,11 @@ const oddily: Oddil[] = [
           Většinu z toho mívají startovací sady pohromadě. Než sadu koupíte, porovnejte její obsah se seznamem. Hlavně
           fotorezistor bývá někdy jen jako samotná součástka se dvěma nožičkami, ne jako modul. I ta se dá použít, jen se
           zapojuje jinak.
+        </P>
+        <P>
+          Moduly s fotorezistorem navíc neměří všechny stejně. Naše učebna počítá s tím, že ve tmě přijde malé číslo, ale
+          třeba [modul popsaný u simulátoru Wokwi](https://docs.wokwi.com/parts/wokwi-photoresistor-sensor) posílá ve tmě
+          naopak velké. Na stole se pak v programu jen otočí jedno znaménko.
         </P>
         <P>
           Pro představu o ceně: Arduino Student Kit stál v obchodě HWKitchen 29. 12. 2026 celkem 1 859 Kč a byl
@@ -240,6 +245,16 @@ export default function Page() {
           nazev: 'HWKitchen: Arduino Student Kit',
           url: 'https://www.hwkitchen.cz/arduino-student-kit-akx00025-original/',
           kCemu: 'věk od 11 let a cena k 29. 12. 2026',
+        },
+        {
+          nazev: 'Bastlírna HWKitchen: Proč musím u LED použít rezistor?',
+          url: 'https://bastlirna.hwkitchen.cz/proc-musim-u-led-pouzit-rezistor/',
+          kCemu: 'proud LED bez rezistoru',
+        },
+        {
+          nazev: 'Wokwi: wokwi-photoresistor-sensor',
+          url: 'https://docs.wokwi.com/parts/wokwi-photoresistor-sensor',
+          kCemu: 'co modul posílá ve tmě a na světle (anglicky)',
         },
         { nazev: 'Kurz Elektronika a IoT v učebně Weeks', url: kurz, kCemu: 'obsah a délka lekcí, seznam součástek' },
       ]}

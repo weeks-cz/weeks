@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import sitemap from '@/app/sitemap'
 import { sazbaNavodu } from '@/components/navody/Text'
 import { llmsTxt } from './llms'
-import { LEKCE, NAVODY, doUcebny, navodUrl } from './navody'
+import { KURZ, LEKCE, NAVODY, doUcebny, navodUrl } from './navody'
 
 const KOREN = join(__dirname, '..', '..')
 const APP = join(KOREN, 'src', 'app', 'navody')
@@ -31,6 +31,18 @@ describe('rejstřík návodů', () => {
       expect(n.obrazek.alt.length, n.slug).toBeGreaterThan(20)
       expect(existsSync(join(KOREN, 'public', n.obrazek.src)), n.obrazek.src).toBe(true)
     }
+  })
+
+  it('text o délce kurzu sedí se seznamem lekcí', () => {
+    const minuty = KURZ.map((l) => l.minut)
+    const text = readFileSync(join(APP, 'arduino-pro-deti', 'page.tsx'), 'utf8')
+    expect(text).toContain(`má ${KURZ.length} lekcí po ${Math.min(...minuty)} až ${Math.max(...minuty)} minutách`)
+  })
+
+  it('žádný odkaz do učebny není bez značky', () => {
+    // Adresy učebny smí stát jen v `LEKCE`; do stránek jdou přes `doUcebny()` nebo `OdkazUcebna`.
+    const soubory = [join(APP, 'page.tsx'), ...NAVODY.map((n) => join(APP, n.slug, 'page.tsx'))]
+    for (const s of soubory) expect(readFileSync(s, 'utf8'), s).not.toContain('ucebna.weeks.cz')
   })
 
   it('odkaz do učebny nese značku návodu', () => {

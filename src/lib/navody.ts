@@ -75,6 +75,20 @@ export const LEKCE = {
   kurz: 'https://ucebna.weeks.cz/kurz/iot/',
 } as const
 
+/**
+ * Lekce kurzu Elektronika a IoT, jak je ukazuje učebna. Opis z weeks-iot
+ * (`src/features/lessons/content/`), shodu nikdo nehlídá – ověřeno 29. 12. 2026.
+ */
+export const KURZ: Array<{ nazev: string; minut: number; co: string }> = [
+  { nazev: 'Rozsviť LEDku', minut: 20, co: 'První obvod s rezistorem a první program.' },
+  { nazev: 'Blikání', minut: 20, co: 'Program se opakuje dokola a umí počkat.' },
+  { nazev: 'Tlačítko', minut: 25, co: 'Arduino se ptá, jestli je stisknuté, a podle toho se rozhodne.' },
+  { nazev: 'Semafor', minut: 30, co: 'Tři světla, u kterých záleží na pořadí.' },
+  { nazev: 'Plynulý jas', minut: 25, co: 'Světlo se pomalu rozsvěcí a zhasíná.' },
+  { nazev: 'Zvuk na stisk', minut: 25, co: 'Bzučák, který se po stisku tlačítka ozve.' },
+  { nazev: 'Noční světlo', minut: 30, co: 'Senzor pozná tmu a světlo se rozsvítí samo.' },
+]
+
 /** Odkaz do učebny se značkou, ze kterého návodu návštěva přišla. */
 export function doUcebny(adresa: string, slug: string): string {
   const url = new URL(adresa)

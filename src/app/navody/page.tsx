@@ -8,12 +8,12 @@ import { sazbaNavodu } from '@/components/navody/Text'
 import { BreadcrumbSchema } from '@/components/seo/StructuredData'
 import { Ikona } from '@/components/w2/Ikona'
 import { Mrizka } from '@/components/w2/Mrizka'
-import { LEKCE, NAVODY } from '@/lib/navody'
+import { KURZ, LEKCE, NAVODY } from '@/lib/navody'
 import { SITE } from '@/lib/site'
 
-const pageTitle = 'Návody: Arduino a programování pro děti'
+const pageTitle = 'Návody: Arduino pro děti'
 const pageDescription =
-  'Návody Weeks pro rodiče, učitele a děti: jak začít s Arduinem a projekty se zapojením a kódem, které si dítě nejdřív zkusí v online učebně.'
+  'Jak s dítětem začít s Arduinem, co koupit a co si postupně postaví v sedmi lekcích online učebny. Zdarma a v prohlížeči.'
 const pageUrl = `${SITE.url}/navody`
 const obrazek = { url: `${SITE.url}/opengraph-image`, width: 1200, height: 630, alt: pageTitle }
 
@@ -52,14 +52,14 @@ export default function NavodyPage() {
             </nav>
             <h1>Návody</h1>
             <p className="zahlavi-perex">
-              {sazbaNavodu('Arduino a programování pro děti: jak začít a co si postavit.')}
+              {sazbaNavodu('Jak s dítětem začít s Arduinem a co si spolu s ním postupně postaví.')}
             </p>
           </div>
         </section>
 
         <section className="sec sec-papir bez-linky">
           <div className="wrap">
-            <div className="karty navod-karty r-cyan">
+            <div className={`karty navod-karty r-cyan${NAVODY.length === 1 ? ' jedna' : ''}`}>
               {NAVODY.map((n) => (
                 <Link key={n.slug} className="karta navod-karta" href={`/navody/${n.slug}`}>
                   <Image
@@ -73,10 +73,41 @@ export default function NavodyPage() {
                     <span className="pro-koho">{n.proKoho}</span>
                     <h2>{sazbaNavodu(n.nadpis)}</h2>
                     <p>{sazbaNavodu(n.perex)}</p>
+                    <span className="navod-karta-dal">
+                      Přečíst návod <Ikona id="sipka" />
+                    </span>
                   </div>
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="sec sec-tint">
+          <div className="wrap dva">
+            <div>
+              <h2>Co si dítě postaví v učebně</h2>
+              <p className="navod-kurz-text">
+                {sazbaNavodu(
+                  'Kurz s Arduinem má 7 lekcí. V každé dítě zapojí obvod, naprogramuje ho a hned vidí, co dělá. Všechno běží v prohlížeči, součástky k tomu nepotřebuje.'
+                )}
+              </p>
+              <OdkazUcebna className="btn btn-outline" adresa={LEKCE.kurz} navod="vypis">
+                Prohlédnout celý kurz <Ikona id="sipka" />
+              </OdkazUcebna>
+            </div>
+            <ol className="navod-lekce">
+              {KURZ.map((l, i) => (
+                <li key={l.nazev}>
+                  <span className="navod-lekce-c">{i + 1}</span>
+                  <div>
+                    <b>{l.nazev}</b>
+                    <span>{sazbaNavodu(l.co)}</span>
+                  </div>
+                  <span className="navod-lekce-min">{sazbaNavodu(`${l.minut} minut`)}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

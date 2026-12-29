@@ -6768,3 +6768,73 @@ main.w2 > .dark:last-child {
     grid-template-columns: 1fr 1fr;
   }
 }
+.w2 .navod-karta-dal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--indigo);
+}
+.w2 .navod-karta-dal svg {
+  width: 18px;
+  height: 18px;
+}
+/* Jediný návod ve výpisu: karta přes celou šířku, obrázek vedle textu. */
+@media (min-width: 760px) {
+  .w2 .navod-karty.jedna {
+    grid-template-columns: 1fr;
+  }
+  .w2 .jedna .navod-karta {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .w2 .jedna .navod-karta img {
+    height: 100%;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 0;
+  }
+  .w2 .jedna .navod-karta-in {
+    align-content: center;
+    padding: 28px 36px;
+  }
+  .w2 .jedna .navod-karta h2 {
+    font-size: var(--h2);
+    line-height: 1.15;
+  }
+}
+.w2 .navod-kurz-text {
+  margin: 12px 0 20px;
+  color: var(--muted);
+}
+.w2 .navod-lekce {
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--white);
+}
+.w2 .navod-lekce li {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 0 12px;
+  padding: 12px 18px;
+}
+.w2 .navod-lekce li + li {
+  border-top: 1px solid var(--line);
+}
+.w2 .navod-lekce-c {
+  font: 700 var(--body)/1.55 var(--f-head);
+  color: var(--cyan-text);
+}
+.w2 .navod-lekce b,
+.w2 .navod-lekce b + span {
+  display: block;
+}
+.w2 .navod-lekce b + span,
+.w2 .navod-lekce-min {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.w2 .navod-lekce-min {
+  white-space: nowrap;
+  line-height: 1.85;
+}
