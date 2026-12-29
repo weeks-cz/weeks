@@ -6665,3 +6665,156 @@ main.w2 > .dark:last-child {
   height: 20px;
   color: var(--indigo);
 }
+
+/* ── Návody (/navody) ─────────────────────────────────────────────────
+   Text stojí na vzhledu právních stránek (`.pravni`), tady je jen to, co
+   návod potřebuje navíc: číslované kroky a karta ve výpisu. */
+.w2 .navod-udaje {
+  margin-top: 16px;
+  font-size: var(--small);
+  color: var(--on-dark-muted);
+}
+.w2 .navod-hero {
+  align-self: center;
+}
+.w2 .navod-hero img {
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+}
+.w2 .navod ol {
+  display: grid;
+  gap: 10px;
+  padding-left: 24px;
+  list-style: decimal;
+}
+.w2 .navod ul {
+  color: inherit;
+}
+.w2 .navod section > * + :is(ul, ol, .tabulka, .ramec, .faq),
+.w2 .navod section > :is(ul, ol, .tabulka, .ramec) + * {
+  margin-top: 16px;
+}
+.w2 .navod h2 + * {
+  margin-top: 0 !important;
+}
+.w2 .navod section > :is(ul, ol, .tabulka, .ramec, p) + h3 {
+  margin-top: 24px;
+}
+.w2 .navod code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.92em;
+}
+.w2 .navod :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--tint-indigo);
+  overflow-wrap: anywhere;
+}
+.w2 .navod-zaver-akce {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.w2 .navod-karta {
+  padding: 0;
+  overflow: hidden;
+  text-decoration: none;
+}
+.w2 .navod-karta img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 0 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+.w2 .navod-karta-in {
+  display: grid;
+  gap: 8px;
+  padding: 14px 18px 20px;
+}
+.w2 .navod-karta h2 {
+  font-size: var(--h3);
+  line-height: 1.25;
+}
+.w2 .navod-karta .pro-koho {
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--cyan-text);
+}
+@media (min-width: 760px) {
+  .w2 .navod-karty {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.w2 .navod-karta-dal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--indigo);
+}
+.w2 .navod-karta-dal svg {
+  width: 18px;
+  height: 18px;
+}
+/* Jediný návod ve výpisu: karta přes celou šířku, obrázek vedle textu. */
+@media (min-width: 760px) {
+  .w2 .navod-karty.jedna {
+    grid-template-columns: 1fr;
+  }
+  .w2 .jedna .navod-karta {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .w2 .jedna .navod-karta img {
+    height: 100%;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 0;
+  }
+  .w2 .jedna .navod-karta-in {
+    align-content: center;
+    padding: 28px 36px;
+  }
+  .w2 .jedna .navod-karta h2 {
+    font-size: var(--h2);
+    line-height: 1.15;
+  }
+}
+.w2 .navod-kurz-text {
+  margin: 12px 0 20px;
+  color: var(--muted);
+}
+.w2 .navod-lekce {
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--white);
+}
+.w2 .navod-lekce li {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 0 12px;
+  padding: 12px 18px;
+}
+.w2 .navod-lekce li + li {
+  border-top: 1px solid var(--line);
+}
+.w2 .navod-lekce-c {
+  font: 700 var(--body)/1.55 var(--f-head);
+  color: var(--cyan-text);
+}
+.w2 .navod-lekce b,
+.w2 .navod-lekce b + span {
+  display: block;
+}
+.w2 .navod-lekce b + span,
+.w2 .navod-lekce-min {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.w2 .navod-lekce-min {
+  white-space: nowrap;
+  line-height: 1.85;
+}

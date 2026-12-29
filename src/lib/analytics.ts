@@ -141,9 +141,10 @@ export function trackQRScan(params: {
 // Klik na odkaz Učebna v navigaci — měří, jak často se návštěvník dostane
 // z weeks.cz na výukovou platformu pro IoT. Čeká se nízké číslo (účastníci
 // tábora a lektoři); vysoké by znamenalo, že je odkaz vysázený příliš nápadně
-// a odvádí běžné návštěvníky z trychtýře pryč.
-export function trackUcebnaClick(source: 'desktop' | 'mobile') {
-  posliGA('event', 'ucebna_click', { source })
+// a odvádí běžné návštěvníky z trychtýře pryč. `navod` je opak: návody
+// (`/navody`) do učebny vést mají, `navod` říká, ze kterého klik přišel.
+export function trackUcebnaClick(source: 'desktop' | 'mobile' | 'navod', navod?: string) {
+  posliGA('event', 'ucebna_click', navod ? { source, navod } : { source })
 }
 
 // ── Vlastní registrace → platba ─────────────────────────────────────────────

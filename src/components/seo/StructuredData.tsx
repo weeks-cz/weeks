@@ -1,6 +1,7 @@
 import { SITE } from '@/lib/site'
 import { getCity, getVenue } from '@/lib/cities'
 import type { Turnus } from '@/lib/turnusy'
+import { navodUrl, type Navod } from '@/lib/navody'
 import { turnusLabels } from '@/components/turnusy/turnus-labels'
 import { serializeJsonLd } from './json-ld'
 import { turnusyProSchema } from './schema-turnusy'
@@ -165,4 +166,22 @@ export function BreadcrumbSchema({ items }: { items: Array<{ name: string; url: 
     })),
   }
   return jsonLd(schema)
+}
+
+/** Návod jako `Article`. Autorem je firma – text není podepsaný konkrétní osobou. */
+export function ArticleSchema({ navod }: { navod: Navod }) {
+  const firma = { '@type': 'Organization', name: SITE.name, legalName: SITE.legalName, url: SITE.url }
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: navod.nadpis,
+    description: navod.popis,
+    image: `${SITE.url}${navod.obrazek.src}`,
+    datePublished: navod.vydano,
+    dateModified: navod.upraveno,
+    inLanguage: 'cs-CZ',
+    mainEntityOfPage: navodUrl(navod.slug),
+    author: firma,
+    publisher: { ...firma, logo: { '@type': 'ImageObject', url: `${SITE.url}/images/weeks-logo.png` } },
+  })
 }

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getTabory } from '@/lib/tabory'
 import { getTurnusy } from '@/lib/turnusy'
+import { NAVODY, navodUrl } from '@/lib/navody'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://weeks.cz'
@@ -54,6 +55,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/navody`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    // Návod má skutečné datum úpravy, ne datum sestavení webu.
+    ...NAVODY.map((n) => ({
+      url: navodUrl(n.slug),
+      lastModified: new Date(n.upraveno),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     // `/eshop` tu schválně není: je schovaný z navigace, dokud se tým
     // nerozhodne, jestli ho provozovat (viz `Footer.tsx`). Route žije dál kvůli
     // starým odkazům a QR kódům, ale Googlu ho sami nenabízíme. Návrat = vrátit

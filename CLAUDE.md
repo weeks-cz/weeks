@@ -534,6 +534,19 @@ parent shopping for a tenth birthday did not recognise themselves in it.
   The homepage tile it once had (in `Rozcesti`) went away with the November
   2026 redesign; the header and footer links remain.
 
+### `/navody`
+
+Guides for parents, teachers and kids that lead to učebna and the camps.
+`src/lib/navody.ts` is the registry (index page, metadata, `Article` JSON-LD,
+sitemap and `llms.txt` read it); the text of each guide lives in
+`src/app/navody/<slug>/page.tsx` as sections for `NavodStranka`. Text goes
+through `Text`/`P` (`**bold**`, `` `code` ``, `[link](url)`), which applies the
+non-breaking spaces. Claim only what a lesson or a linked source backs. `KURZ`
+mirrors the lessons in weeks-iot — nothing checks that the two agree. The
+night-light guide waits in a draft PR until it is tested on a real board. Links to učebna go through `doUcebny()` (UTM). The older
+NFC guide is **not** here: it runs on klicenka.weeks.cz (weeks-iot,
+`archive/iot-v1`) and is `noindex`.
+
 ### `/firmy` (phase 4)
 
 Phase 4 is done. `/firmy` is a real, statically-generated page: three B2B offers
