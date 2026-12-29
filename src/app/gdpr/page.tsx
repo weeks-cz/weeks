@@ -8,6 +8,7 @@ import { PravniObsah, type PolozkaObsahu } from '@/components/w2/PravniObsah'
 import { BreadcrumbSchema } from '@/components/seo/StructuredData'
 import { PRAVNI_ZNENI, SITE } from '@/lib/site'
 import { sazba } from '@/components/w2/text'
+import { PLATNOST_DNI, rozepsanaZapnuta } from '@/lib/rozepsana/pravidla'
 
 const pageTitle = 'Ochrana osobních údajů (GDPR)'
 const pageDescription = 'Zásady ochrany osobních údajů pro IT tábory Weeks. Informace o zpracování osobních údajů v souladu s GDPR.'
@@ -79,6 +80,11 @@ export const metadata: Metadata = {
   téhle stránky.
 
   Text čeká na kontrolu týmu.
+
+  Rozepsaná přihláška (2026-12-29): doplněk je jen návrh a ukáže se teprve se
+  zapnutým přepínačem ROZEPSANA_PRIHLASKA. Právní základ v něm schválně není,
+  je to otevřená otázka pro právníka. Doplnit před zapnutím do oddílu 4 a
+  zároveň posunout `PRAVNI_ZNENI.gdpr`.
 */
 
 /** Obsah stránky – musí odpovídat oddílům níž (`id` = kotva `<section>`). */
@@ -104,6 +110,8 @@ export default function GDPRPage() {
     { name: 'Domů', url: 'https://weeks.cz' },
     { name: 'Ochrana osobních údajů', url: 'https://weeks.cz/gdpr' },
   ]
+
+  const rozepsana = rozepsanaZapnuta()
 
   return (
     <>
@@ -198,6 +206,38 @@ export default function GDPRPage() {
                     kroku přihlášky vyplníte.
                   </p>
                 </div>
+
+                {rozepsana && (
+                  <div className="ramec" id="rozepsana-prihlaska">
+                    <p className="tucne">Rozepsaná přihláška</p>
+                    <p>
+                      Když v prvním kroku přihlášky kliknete na „Další“, uložíme{' '}
+                      <strong>jméno a příjmení, e‑mail a telefon</strong> zákonného zástupce, vybraný termín, volbu „jako dárek“ a případný souhlas s novinkami.
+                      Fakturační adresa, údaje o dítěti ani o vyzvedávání se do odeslání celé přihlášky neukládají.
+                    </p>
+                    <ul>
+                      <li>
+                        <strong>Účel</strong> – abyste přihlášku mohli dokončit později. Když ji
+                        nedokončíte, pošleme vám e‑mail s odkazem a nejvýše jedno připomenutí. Novinky
+                        o táborech posíláme jen se samostatným souhlasem.
+                      </li>
+                      <li>
+                        <strong>Doba uložení</strong> – {PLATNOST_DNI}&nbsp;dní od posledního uložení, potom
+                        záznam automaticky smažeme. Odesláním přihlášky se smaže hned.
+                      </li>
+                      <li>
+                        <strong>Smazání</strong> – kdykoli odkazem v e‑mailu nebo na {SITE.email}.
+                      </li>
+                      <li>
+                        <strong>Ochrana před opakovanými e‑maily</strong> – po odeslání e‑mailu si{' '}
+                        {PLATNOST_DNI}&nbsp;dní necháváme jen kód odvozený z e‑mailové adresy (ne adresu
+                        samotnou), abychom na ni neposílali další zprávy. Zůstává i po smazání rozepsané
+                        přihlášky.
+                      </li>
+                    </ul>
+                    <p className="muted">Rozepsaná přihláška není závazná a nedrží místo na táboře.</p>
+                  </div>
+                )}
 
                 <div className="ramec">
                   <p className="tucne">Formuláře zájmu a odběr novinek</p>
@@ -317,6 +357,9 @@ export default function GDPRPage() {
               <h2>5. Doba uchovávání údajů</h2>
               <ul>
                 <li><strong>Registrační údaje</strong> – po dobu trvání tábora a 1 rok po jeho skončení (pro případné reklamace)</li>
+                {rozepsana && (
+                  <li><strong>Rozepsaná přihláška</strong> – {PLATNOST_DNI}&nbsp;dní od posledního uložení, včetně souhlasu s novinkami, který jste v ní udělili</li>
+                )}
                 <li><strong>Účetní doklady</strong> – 5&nbsp;let od konce zdaňovacího období (zákonná povinnost)</li>
                 <li><strong>E-mailová adresa pro novinky</strong> – do odvolání souhlasu, maximálně 3 roky od poslední interakce</li>
               </ul>
@@ -406,11 +449,11 @@ export default function GDPRPage() {
               <ul>
                 <li><strong>Supabase</strong> – cloudová databáze pro uložení registračních dat (servery v EU)</li>
                 <li><strong>Formspree</strong> – zpracování kontaktních a zájmových formulářů</li>
-                <li><strong>Resend</strong> – odesílání transakčních e-mailů (potvrzení registrace, nástupní list)</li>
+                <li><strong>Resend</strong> – odesílání transakčních e-mailů (potvrzení registrace, nástupní list{rozepsana && ', odkaz na dokončení rozepsané přihlášky'})</li>
                 <li><strong>Fakturoid</strong> – vystavení a evidence daňových dokladů (faktur)</li>
                 <li><strong>Comgate a.s.</strong> – provozovatel platební brány (zpracování platby), IČ 27924505</li>
                 <li><strong>Vercel</strong> – hosting a technický provoz webu</li>
-                <li><strong>Upstash</strong> – dočasné uložení IP adresy pro ochranu formulářů před zneužitím (odesílání zpráv, registrace, platba)</li>
+                <li><strong>Upstash</strong> – dočasné uložení IP adresy pro ochranu formulářů před zneužitím (odesílání zpráv, registrace, platba){rozepsana && '. U rozepsané přihlášky také kód odvozený z e-mailové adresy, na jeden den'}</li>
                 <li><strong>Sentry</strong> – monitoring chyb serverové části aplikace (pomáhá nám rychle odhalit a opravit závady)</li>
                 <li><strong>Sanity</strong> – správa obsahu webu</li>
                 <li><strong>Google (Google Analytics)</strong> – měření návštěvnosti, pouze s Vaším souhlasem</li>

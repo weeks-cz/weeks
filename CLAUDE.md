@@ -506,6 +506,37 @@ registration** for one specific turnus — no amount vouchers, no discount codes
   the page (that was the foldable voucher's overflow) — crop the file to the
   box's aspect instead. A 60-char name shrinks (`velikostJmena`).
 
+### Rozepsaná přihláška (`ROZEPSANA_PRIHLASKA`, off by default)
+
+After step 1 of the registration form the parent's contact is saved so they can
+finish later from an e-mail. Built 2026-12-29, **off** until migration `023` has
+run and a lawyer has confirmed the legal basis. Rules live in
+`src/lib/rozepsana/pravidla.ts`, everything else next to it.
+
+- **A draft is not a registration.** Own table `registration_drafts`, no spot,
+  no payment, not in the hub, no analytics event. `registrations` and
+  `create_registration` are untouched. Only the parent's name, e-mail,
+  phone, the term and the gift switch are stored; there is no column for the
+  billing address or the child, keep it that way.
+- **The switch** is `ROZEPSANA_PRIHLASKA=1`; `/registrace` and `/gdpr` read it
+  at build time, so a change needs a redeploy. The code refuses it on Preview
+  (previews share the production database and Resend). Off = no notice, no
+  writes, no e-mails; only the delete link and the 30-day purge keep working.
+- **E-mails** go out from one daily cron (`/api/cron/rozepsane`, 16:00 UTC): the
+  first after 3+ hours of inactivity, one reminder 3+ days later.
+  `registration_draft_emails` keys sends by an HMAC of the address and outlives
+  a deleted draft, so one address never gets more than two in 30 days.
+- **Tokens** are minted when the e-mail is sent, the database holds only
+  SHA-256. The token sits after `#` and an inline script strips it before
+  analytics loads; never move it into the path or query. The browser's own key
+  can overwrite and delete a draft, never read it.
+- **Never log the error text** from these queries or from Resend, it can carry
+  the address. Report the code only.
+- The save is fire-and-forget: a failure must never block or slow the form.
+- `db.integrace.test.ts` runs only against a local Postgres + PostgREST
+  (`ROZEPSANA_TEST_URL`); mocks missed a real PostgREST quirk here, so run it
+  after any change to `db.ts`.
+
 ### `/oslavy`
 
 Kids' parties and events, live since 2026-09-22. Spec:
