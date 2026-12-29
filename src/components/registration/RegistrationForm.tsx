@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { parentSchema, childSchema, consentsSchema, healthConsentChybi, HEALTH_CONSENT_CHYBI, INSURANCE_OPTIONS, type ParentData, type ChildData, type ConsentsData } from '@/lib/registration'
 import { getTurnusById, getFocusTurnusu, getTaboryTurnusu, isBookable } from '@/lib/turnusy'
@@ -18,6 +18,7 @@ import { Ikona } from '@/components/w2/Ikona'
 import { Mrizka } from '@/components/w2/Mrizka'
 import { sazba, telefonSazba } from '@/components/w2/text'
 import { PROVOZNI_DOBA, SITE } from '@/lib/site'
+import { novyKlic, predvyplneneProTermin, ulozNaPozadi, zapomenPredvyplnene } from '@/lib/rozepsana/prohlizec'
 
 const STEPS = [
   { id: 1, title: 'Zákonný zástupce' },
@@ -33,7 +34,8 @@ type PickupFormState = {
   pickup_persons: string
 }
 
-export function RegistrationForm() {
+/** `rozepsana`: uložení 1. kroku a e-mail s odkazem na dokončení (přepínač na serveru). */
+export function RegistrationForm({ rozepsana = false }: { rozepsana?: boolean }) {
   const searchParams = useSearchParams()
   const router = useRouter()
 
@@ -42,15 +44,20 @@ export function RegistrationForm() {
   // Záloha se nabízí jen tam, kde je ještě dostupná (do termínu doplatku).
   const zaloha = turnus?.zaloha && zalohaDostupna(turnus, pragueIsoDate()) ? turnus.zaloha : null
 
+  // Rodič přišel z odkazu v e-mailu: doplní se kontakt, nic víc uložené není.
+  const [obnoveno] = useState(() => (rozepsana ? predvyplneneProTermin(termId) : null))
+  const klic = useRef<string | null>(null)
+  const ukladani = useRef<Promise<void>>(Promise.resolve())
+
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
 
   const [parent, setParent] = useState<ParentData>({
-    parent_name: '',
-    parent_email: '',
-    parent_phone: '',
+    parent_name: obnoveno?.data.parent_name ?? '',
+    parent_email: obnoveno?.data.parent_email ?? '',
+    parent_phone: obnoveno?.data.parent_phone ?? '',
     parent_address: '',
   })
 
@@ -83,7 +90,7 @@ export function RegistrationForm() {
   // Dárek: `?darek=1` z /darek nebo ze stránky termínu přepínač předvyplní.
   // Grafika a texty se volí v kroku Shrnutí — před platbou, aby po zaplacení
   // stačil jediný e-mail s poukazem.
-  const [darek, setDarek] = useState(searchParams.get('darek') === '1')
+  const [darek, setDarek] = useState(obnoveno ? obnoveno.data.darek : searchParams.get('darek') === '1')
   const [darekHodnoty, setDarekHodnoty] = useState<DarekHodnoty>({
     design: VYCHOZI_DESIGN,
     recipient_name: '',
@@ -164,8 +171,27 @@ export function RegistrationForm() {
     return true
   }
 
+  // Fakturační adresa se neukládá, viz `rozepsanaSchema`.
+  // Na pozadí, bez čekání a bez hlášení chyb. Uložení jdou za sebou, aby
+  // oprava e-mailu nedoběhla dřív než původní znění.
+  function ulozRozepsanou() {
+    klic.current ??= novyKlic()
+    const vstup = {
+      parent_name: parent.parent_name,
+      parent_email: parent.parent_email,
+      parent_phone: parent.parent_phone,
+      term_id: termId,
+      darek,
+      marketing_consent: consents.marketing_consent,
+      klic: klic.current,
+      odkaz: obnoveno?.odkaz,
+    }
+    ukladani.current = ukladani.current.then(() => ulozNaPozadi(vstup))
+  }
+
   function nextStep() {
     if (validateStep()) {
+      if (rozepsana && step === 1) ulozRozepsanou()
       const next = Math.min(step + 1, 5)
       setStep(next)
       trackRegistrationStep({ step: next, locationId: turnus?.city ?? '', program: turnus?.taborIds[0] ?? '', termId })
@@ -229,6 +255,7 @@ export function RegistrationForm() {
           payment_amount: turnus?.priceKc ?? 0,
           payment_plan: zaloha ? paymentPlan : 'plna',
           darek: darekPayload,
+          ...(rozepsana ? { rozepsana_klice: [klic.current, obnoveno?.odkaz].filter(Boolean) } : {}),
         }),
       })
 
@@ -247,6 +274,7 @@ export function RegistrationForm() {
         darek: !!darekPayload,
       })
 
+      zapomenPredvyplnene()
       router.push(data.paymentUrl)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Něco se pokazilo')
@@ -370,6 +398,11 @@ export function RegistrationForm() {
             {/* Step 1: Parent */}
             {step === 1 && (
               <div key="step1">
+                {obnoveno && (
+                  <p className="hlaska ok rozepsana-obnovena" role="status">
+                    {sazba('Doplnili jsme vaše jméno, e\u2011mail a telefon. Zkontrolujte je, vyplňte adresu a pokračujte.')}
+                  </p>
+                )}
                 <DarekPrepinac zapnuto={darek} onZmena={prepniDarek} id="darek_krok1" />
                 <h2>{darek ? 'Objednatel (zákonný zástupce)' : 'Zákonný zástupce'}</h2>
                 {darek && (
@@ -398,6 +431,16 @@ export function RegistrationForm() {
                     <input id="parent_address" type="text" autoComplete="street-address" value={parent.parent_address} onChange={e => setParent({...parent, parent_address: e.target.value})} placeholder="Ulice 123, 360 01 Karlovy Vary" />
                     <FieldError name="parent_address" />
                   </div>
+                  {rozepsana && (
+                    <div className="souhlasy">
+                      <label className="souhlas" htmlFor="marketing_krok1">
+                        <input type="checkbox" id="marketing_krok1" checked={consents.marketing_consent} onChange={e => setConsents({...consents, marketing_consent: e.target.checked})} />
+                        <span>
+                          Souhlasím se zasíláním novinek a informací o dalších táborech <span className="souhlas-pozn">(nepovinné)</span>
+                        </span>
+                      </label>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -688,6 +731,13 @@ export function RegistrationForm() {
               </p>
             )}
 
+            {rozepsana && step === 1 && (
+              <p id="rozepsana_pozn" className="formular-pozn rozepsana-pozn">
+                {sazba('Kliknutím na „Další“ vám rozepsanou přihlášku uložíme. Když ji nedokončíte, pošleme vám e\u2011mailem odkaz na dokončení.')}{' '}
+                <Link href={`${gdprUrl}#rozepsana-prihlaska`} target="_blank" className="link">Jak s údaji zacházíme</Link>
+              </p>
+            )}
+
             {/* Navigation */}
             <div className="formular-nav">
               {step > 1 && (
@@ -698,7 +748,7 @@ export function RegistrationForm() {
               )}
 
               {step < 5 ? (
-                <button type="button" onClick={nextStep} className="btn btn-primary">
+                <button type="button" onClick={nextStep} className="btn btn-primary" aria-describedby={rozepsana && step === 1 ? 'rozepsana_pozn' : undefined}>
                   Další
                   <Ikona id="sipka" />
                 </button>

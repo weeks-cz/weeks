@@ -12,6 +12,8 @@ import { getTurnusById } from '@/lib/turnusy'
 import { zalohaDostupna } from '@/lib/zaloha'
 import { sendMetaEvent, isMetaCapiConfigured } from '@/lib/meta-capi'
 import { vlozPoukaz } from '@/lib/poukaz/db'
+import { rozepsanaZapnuta } from '@/lib/rozepsana/pravidla'
+import { smazDokoncenou } from '@/lib/rozepsana/db'
 
 const SITE_URL = 'https://weeks.cz'
 
@@ -110,6 +112,19 @@ export async function POST(request: NextRequest) {
         await supabase.from('registrations').update({ status: 'cancelled' }).eq('id', newId as string)
         return NextResponse.json({ error: API_ERRORS.registrationFailed }, { status: 500 })
       }
+    }
+
+    // Přihláška je hotová, rozepsaná už není potřeba. Až po odpovědi a bez vlivu
+    // na přihlášku; když mazání selže, pozná dokončení cron před odesláním e-mailu.
+    if (rozepsanaZapnuta()) {
+      const klice: unknown = body?.rozepsana_klice
+      after(async () => {
+        try {
+          await smazDokoncenou(supabase, parsed.data.parent_email, klice)
+        } catch (e) {
+          reportMessage('Rozepsaná přihláška: smazání po dokončení selhalo', { kod: (e as { kod?: string })?.kod ?? 'neznámá' })
+        }
+      })
     }
 
     // Instant "registration received — please pay" email. Sent AFTER the response

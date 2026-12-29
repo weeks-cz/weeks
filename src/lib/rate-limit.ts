@@ -22,7 +22,7 @@ export interface RateLimitResult {
 /**
  * Allow at most `limit` requests per `windowSec` for a given `key`.
  *
- * Fail-open by design: if Redis is unconfigured or unreachable we return ok=true.
+ * Fail-open by default: if Redis is unconfigured or unreachable we return ok=true.
  * Blocking a paying parent because our rate-limit store hiccuped would be worse
  * than letting an occasional extra request through. The miss is logged so it's
  * visible in monitoring.
@@ -30,10 +30,13 @@ export interface RateLimitResult {
 export async function rateLimit(
   key: string,
   limit: number,
-  windowSec: number
+  windowSec: number,
+  // `false` = bez Redisu požadavek neprojde. Jen pro doplňkové věci, bez kterých
+  // se rodič obejde (uložení rozepsané přihlášky), nikdy pro přihlášku a platbu.
+  failOpen = true
 ): Promise<RateLimitResult> {
   const redis = getRedis()
-  if (!redis) return { ok: true, remaining: limit }
+  if (!redis) return { ok: failOpen, remaining: failOpen ? limit : 0 }
   try {
     const redisKey = `rl:${key}`
     const count = await redis.incr(redisKey)
@@ -42,8 +45,8 @@ export async function rateLimit(
     }
     return { ok: count <= limit, remaining: Math.max(0, limit - count) }
   } catch (e) {
-    console.error('[rate-limit] Redis error — failing open:', e)
-    return { ok: true, remaining: limit }
+    console.error(`[rate-limit] Redis error — failing ${failOpen ? 'open' : 'closed'}:`, e)
+    return { ok: failOpen, remaining: failOpen ? limit : 0 }
   }
 }
 

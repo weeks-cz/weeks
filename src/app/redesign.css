@@ -5344,6 +5344,16 @@ html {
 .w2 .souhlas-pozn {
   color: var(--muted);
 }
+/* Rozepsaná přihláška: věta u tlačítka v 1. kroku a hláška po otevření odkazu. */
+.w2 .rozepsana-pozn {
+  margin-top: 24px;
+}
+.w2 .rozepsana-pozn + .formular-nav {
+  margin-top: 12px;
+}
+.w2 .rozepsana-obnovena {
+  margin-bottom: 16px;
+}
 
 /* ── Shrnutí přihlášky (krok 5) ──────────────────────────────────────── */
 .w2 .shrnuti-tabor {
