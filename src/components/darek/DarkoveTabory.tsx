@@ -8,8 +8,8 @@ import { getAktivniTabory, type Tabor } from '@/lib/tabory'
 import { getCitiesWithTurnusy, getTurnusyByCity, isBookable, type Turnus } from '@/lib/turnusy'
 
 /**
- * Výběr termínu na `/vanoce`: města vedle sebe, v každém kompaktní karty
- * táborů. Není to `TaboryPodleMest` — vánoční stránka nemá vypadat jako
+ * Výběr termínu na `/darek`: města vedle sebe, v každém kompaktní karty
+ * táborů. Není to `TaboryPodleMest` — dárková stránka nemá vypadat jako
  * výpis táborů (Lukáš 2026-12-04), karta proto ukazuje jen to, co dárce
  * potřebuje: co dítě čeká v jedné větě, co si odnese, kde, za kolik a termín.
  *

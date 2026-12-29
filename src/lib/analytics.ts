@@ -6,6 +6,39 @@
 // klíče, na kterých závisí sestavy v GA4 a v Meta. Česky jsou komentáře.
 
 import { sendGAEvent } from '@next/third-parties/google'
+import { hasConsent } from '@/lib/consent'
+
+type GaUdalost = ['event', string, Record<string, unknown>]
+const cekaNaGa: GaUdalost[] = []
+let casovac: ReturnType<typeof setInterval> | null = null
+
+const gaPripravene = () => Array.isArray((window as unknown as { dataLayer?: unknown[] }).dataLayer)
+
+/**
+ * GA4 událost, která počká na načtení GA. Při přímém načtení stránky (odkaz
+ * z e-mailu, obnovení) běží efekty formuláře dřív, než `GoogleAnalyticsGated`
+ * založí `dataLayer`, a `sendGAEvent` by takovou událost tiše zahodil — první
+ * krok přihlášky pak v trychtýři chyběl. Bez souhlasu se neposílá ani nečeká nic.
+ */
+function posliGA(...udalost: GaUdalost) {
+  if (typeof window === 'undefined' || !hasConsent('analytics')) return
+  if (gaPripravene() && cekaNaGa.length === 0) {
+    sendGAEvent(...udalost)
+    return
+  }
+  cekaNaGa.push(udalost)
+  if (casovac) return
+  let pokusu = 0
+  casovac = setInterval(() => {
+    pokusu += 1
+    if (!gaPripravene() && pokusu < 40) return
+    if (casovac) clearInterval(casovac)
+    casovac = null
+    // Když se GA nenačte ani do 10 s (blokátor), fronta se zahodí.
+    const fronta = cekaNaGa.splice(0)
+    if (gaPripravene()) for (const u of fronta) sendGAEvent(...u)
+  }, 250)
+}
 
 function fbqEvent(
   eventName: string,
@@ -28,14 +61,14 @@ function fbqEvent(
 // (`heroCtaText` v `HeroSection.tsx`) podle toho, jestli je co prodávat,
 // takže se na něj v analytice nespoléhej — událost rozlišuje `source`.
 export function trackViewTerms(source: string) {
-  sendGAEvent('event', 'view_terms', { source })
+  posliGA('event', 'view_terms', { source })
   fbqEvent('ViewContent', { content_name: 'camp_terms', content_category: source })
 }
 
 // Klik na výzvu v navigaci (`Header.tsx`). Popisek i cíl jsou dynamické,
 // rozlišuje se jen plocha, ze které klik přišel.
 export function trackNavCTA(source: 'desktop' | 'mobile') {
-  sendGAEvent('event', 'nav_cta_click', { source })
+  posliGA('event', 'nav_cta_click', { source })
 }
 
 // Klik na „Přihlásit dítě“ na stránce termínu. `source` říká, odkud: hlavní
@@ -47,7 +80,7 @@ export function trackTerminCta(params: {
   source: 'uvod' | 'lista' | 'zaver'
   termId: string
 }) {
-  sendGAEvent('event', 'termin_cta_click', { source: params.source, term_id: params.termId })
+  posliGA('event', 'termin_cta_click', { source: params.source, term_id: params.termId })
 }
 
 // Mimosezónní kontakt: web zatím nic neprodává (žádný turnus není bookable),
@@ -59,7 +92,7 @@ export function trackSeasonInterest(params: {
   season: string
   source: string
 }) {
-  sendGAEvent('event', 'season_interest_submit', {
+  posliGA('event', 'season_interest_submit', {
     location_id: params.locationId,
     season: params.season,
     source: params.source,
@@ -71,7 +104,7 @@ export function trackSeasonInterest(params: {
 // stejně jako u `trackSeasonInterest` výš — na firemní poptávky necílí žádná
 // kampaň a falešná hodnota konverze by zašuměla optimalizaci.
 export function trackFirmyPoptavka(params: { typ: string }) {
-  sendGAEvent('event', 'firmy_poptavka_submit', {
+  posliGA('event', 'firmy_poptavka_submit', {
     event_category: 'firmy',
     typ: params.typ,
   })
@@ -82,7 +115,7 @@ export function trackFirmyPoptavka(params: { typ: string }) {
 // měření. Stejné rozhodnutí jako u `trackFirmyPoptavka`. Bez parametrů:
 // oslavy nemají varianty, které by šlo rozlišit.
 export function trackOslavaPoptavka() {
-  sendGAEvent('event', 'oslava_poptavka_submit', {
+  posliGA('event', 'oslava_poptavka_submit', {
     event_category: 'oslavy',
   })
 }
@@ -94,7 +127,7 @@ export function trackQRScan(params: {
   campaign: string // utm_campaign (např. 'jaro2026')
   content: string  // utm_content (např. 'skola1', 'ddm')
 }) {
-  sendGAEvent('event', 'qr_scan', {
+  posliGA('event', 'qr_scan', {
     qr_source: params.source,
     qr_campaign: params.campaign,
     qr_content: params.content,
@@ -110,7 +143,7 @@ export function trackQRScan(params: {
 // tábora a lektoři); vysoké by znamenalo, že je odkaz vysázený příliš nápadně
 // a odvádí běžné návštěvníky z trychtýře pryč.
 export function trackUcebnaClick(source: 'desktop' | 'mobile') {
-  sendGAEvent('event', 'ucebna_click', { source })
+  posliGA('event', 'ucebna_click', { source })
 }
 
 // ── Vlastní registrace → platba ─────────────────────────────────────────────
@@ -127,7 +160,7 @@ export function trackRegistrationStep(params: {
   program: string
   termId: string
 }) {
-  sendGAEvent('event', 'registration_step', {
+  posliGA('event', 'registration_step', {
     step: params.step,
     location_id: params.locationId,
     program: params.program,
@@ -144,10 +177,10 @@ export function trackRegistrationSubmit(params: {
   // Id registrace — podle něj se tahle událost spáruje se serverovou
   // InitiateCheckout (/api/register), aby se nezapočítala dvakrát.
   registrationId?: string
-  /** Kupuje se jako dárek (vánoční poukaz). Jen GA4 rozměr, Meta beze změny. */
+  /** Kupuje se jako dárek (dárkový poukaz). Jen GA4 rozměr, Meta beze změny. */
   darek?: boolean
 }) {
-  sendGAEvent('event', 'registration_submit', {
+  posliGA('event', 'registration_submit', {
     location_id: params.locationId,
     program: params.program,
     term_id: params.termId,
@@ -173,7 +206,7 @@ export function trackRegistrationSubmit(params: {
 
 // Krok 2: návštěvník se dostal až na platební bránu Comgate
 export function trackPaymentInitiated(registrationId: string) {
-  sendGAEvent('event', 'payment_initiated', { registration_id: registrationId })
+  posliGA('event', 'payment_initiated', { registration_id: registrationId })
   fbqEvent('AddPaymentInfo')
 }
 
@@ -184,7 +217,7 @@ export function trackPaymentCompleted(params: {
   termId: string
   value: number
 }) {
-  sendGAEvent('event', 'payment_completed', {
+  posliGA('event', 'payment_completed', {
     registration_id: params.registrationId,
     program: params.termId,
     value: params.value,
@@ -205,7 +238,7 @@ export function trackPaymentCompleted(params: {
 }
 
 export function trackShopViewProduct(productSlug: string, productName: string) {
-  sendGAEvent('event', 'shop_view_product', {
+  posliGA('event', 'shop_view_product', {
     product_slug: productSlug,
     product_name: productName,
   })
@@ -216,7 +249,7 @@ export function trackShopViewProduct(productSlug: string, productName: string) {
 }
 
 export function trackShopAddToCart(productSlug: string, productName: string) {
-  sendGAEvent('event', 'shop_add_to_cart', {
+  posliGA('event', 'shop_add_to_cart', {
     product_slug: productSlug,
     product_name: productName,
   })
@@ -227,7 +260,7 @@ export function trackShopAddToCart(productSlug: string, productName: string) {
 }
 
 export function trackShopInquirySubmit(productCount: number, estimatedValue: number) {
-  sendGAEvent('event', 'shop_inquiry_submit', {
+  posliGA('event', 'shop_inquiry_submit', {
     product_count: productCount,
     estimated_value: estimatedValue,
   })
@@ -238,32 +271,32 @@ export function trackShopInquirySubmit(productCount: number, estimatedValue: num
   })
 }
 
-// ── Dárkový poukaz (Vánoce 2026) — jen GA4, žádné nové Meta události ──────────
+// ── Dárkový poukaz — jen GA4, žádné nové Meta události ──────────
 
 /** Přepnutí „Kupuji jako dárek“ v přihlášce. `zdroj`: odkud přišel (?darek=1 / ručně). */
 export function trackDarekPrepnut(params: { zapnuto: boolean; termId: string; zdroj: 'odkaz' | 'formular' }) {
-  sendGAEvent('event', 'darek_prepnut', { zapnuto: params.zapnuto ? 'ano' : 'ne', term_id: params.termId, zdroj: params.zdroj })
+  posliGA('event', 'darek_prepnut', { zapnuto: params.zapnuto ? 'ano' : 'ne', term_id: params.termId, zdroj: params.zdroj })
 }
 
 /** Výběr grafiky poukazu (ve formuláři nebo na stránce poukazu). */
 export function trackDarekDesign(params: { design: string; misto: 'formular' | 'poukaz' }) {
-  sendGAEvent('event', 'darek_design', params)
+  posliGA('event', 'darek_design', params)
 }
 
 /** Stažení PDF poukazu. */
 export function trackPoukazStazen(params: { zdroj: 'poukaz' | 'potvrzeni' }) {
-  sendGAEvent('event', 'poukaz_stazen', params)
+  posliGA('event', 'poukaz_stazen', params)
 }
 
 export function trackPoukazUpraven() {
-  sendGAEvent('event', 'poukaz_upraven', {})
+  posliGA('event', 'poukaz_upraven', {})
 }
 
 export function trackPoukazZnovu() {
-  sendGAEvent('event', 'poukaz_znovu_odeslan', {})
+  posliGA('event', 'poukaz_znovu_odeslan', {})
 }
 
-/** Klik na „Koupit jako dárek“ (stránka termínu, /vanoce). */
-export function trackDarekCta(params: { zdroj: 'termin' | 'vanoce'; termId: string }) {
-  sendGAEvent('event', 'darek_cta', { zdroj: params.zdroj, term_id: params.termId })
+/** Klik na „Koupit jako dárek“ (stránka termínu, /darek). */
+export function trackDarekCta(params: { zdroj: 'termin' | 'darek'; termId: string }) {
+  posliGA('event', 'darek_cta', { zdroj: params.zdroj, term_id: params.termId })
 }

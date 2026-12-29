@@ -147,6 +147,18 @@ export default function TaboryPage() {
           <div className="wrap">
             <TaboryPodleMest />
 
+            {/* Vedlejší cesta pro dárce, schválně jen řádek textu: karty s termíny
+                nad ním zůstávají hlavní. */}
+            <p className="tabory-darek">
+              <Ikona id="krabice" />
+              <span>
+                Kupujete tábor jako dárek?{' '}
+                <Link className="link" href="/darek">
+                  Pošleme vám poukaz v PDF
+                </Link>
+              </span>
+            </p>
+
             <aside className="chystame">
               <div className="chystame-text">
                 <p className="chystame-stav">Chystáme</p>

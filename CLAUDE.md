@@ -51,6 +51,7 @@ npm run lint         # Currently broken — Next 16 removed `next lint`; needs a
     /tabory                 # Camp listing — grouped by city, then theme, then term
     /tabory/[tema]          # One page per theme; the camp description lives HERE and nowhere else
     /tabory/termin/[slug]   # One page per turnus — date, price, venue, registration
+    /darek                  # Camp as a gift, year-round — see "Dárkové poukazy"
     /oslavy                 # Kids' parties — one open offer with examples, not packages; own inquiry form, see "/oslavy" below
     /firmy                  # B2B page — three offers (kids' days for employees, workshops, partnerships) + one inquiry form, see "/firmy (phase 4)" below
     /o-nas                  # About page (team with real names) — organizer is Weeks s.r.o., see Project Overview
@@ -283,6 +284,7 @@ emits 308 for `permanent: true`):
 - `/tabor` → `/tabory`, `/tabor/:slug` → `/tabory/termin/:slug` (the one-page
   detail that phase 6 replaced; it was never in the index, it lived only on
   `feat/web-2027`)
+- `/vanoce` → `/darek`
 - `/karlovy-vary`, `/karlovy-vary/letni-primestsky`, `/karlovy-vary/tabor-chytrych-technologii` → `/tabory?mesto=karlovy-vary`
 - `/karlovy-vary/o-nas`, `/karlovy-vary/kontakt`, `/karlovy-vary/gdpr`, `/karlovy-vary/podminky` → their Prague equivalents
 
@@ -449,7 +451,7 @@ prototype — they were built here from the same stylesheet.
     `tabory.test.ts`, because cards standing side by side must keep the same
     number of lines.
 
-### Dárkové poukazy (`/vanoce`, `/poukaz`)
+### Dárkové poukazy (`/darek`, `/poukaz`)
 
 Built 2026-12-04 on `feat-vanocni-darkove-poukazy`, plan in
 `docs/plans/2026-12-04-darkove-poukazy.md`. A voucher **is a paid
@@ -474,13 +476,28 @@ registration** for one specific turnus — no amount vouchers, no discount codes
   the voucher.** Text from data goes through `sazbaPdf()` (U+2060 is not in
   the fonts); a `\n` inside `<Text>` falls back to Helvetica — use `Radky`.
   `npx tsx scripts/poukaz-nahledy.tsx <dir>` renders every variant.
-- Analytics: GA only (`darek_*`, `poukaz_*`), no new Meta events.
-- **`/vanoce` must not look like the camp listing** (Lukáš 2026-12-04). Order:
-  hero → camps by city (`components/vanoce/DarkoveTabory`, compact gift
+- **Editions** (2026-12-29): `gift_vouchers.design` has a CHECK on the three ids
+  (`klasik`, `skladaci`, `hravy`) — **never add a new id without a migration**,
+  every gift order would fail. A new look is an *edition* of the same three
+  layouts: `celorocni` (everything sold now) and `vanocni` (vouchers issued in
+  December 2026, must keep rendering; don't delete its images from
+  `src/lib/poukaz/obrazky` or `public/images/poukaz`). The edition is read from
+  the last character of the token (`edicePodleTokenu`): new tokens end with `C`,
+  which a plain 32-byte base64url token can never do. Rewriting a token by hand
+  → keep its last character.
+- Analytics: GA only (`darek_*`, `poukaz_*`), no new Meta events. GA events go
+  through `posliGA` in `analytics.ts`, which waits for `dataLayer` — calling
+  `sendGAEvent` directly from a mount effect loses the event.
+- **`/darek`** is the year-round page (birthday, name day, school report, just
+  because). It was `/vanoce` until 2026-12-29; that address 308s here with its
+  query (ads, sent e-mails). Linked from the footer and one line on `/tabory`,
+  deliberately not from the header.
+- **It must not look like the camp listing** (Lukáš 2026-12-04). Order:
+  hero → camps by city (`components/darek/DarkoveTabory`, compact gift
   cards, not `TaboryPodleMest`) → how it works in 3 steps → the three voucher
   designs → FAQ. Own fonts (Outfit + DM Sans via `next/font`, like the PDF),
-  night hero with snow and the printed voucher tied with a ribbon; CSS block
-  "/vanoce" at the end of `redesign.css`, classes prefixed `v-`. "Stačí i
+  dark indigo hero with the printed voucher tied with a ribbon; CSS block
+  "/darek" at the end of `redesign.css`, classes prefixed `v-`. "Stačí i
   záloha" is computed from the turnusy (`revalidate` daily).
 - **Voucher wording**: the playful design uses the same words as the others
   (Pro, Věnování, Co dítě na táboře čeká, Odnese si) — "Hráč", "Odemčeno na

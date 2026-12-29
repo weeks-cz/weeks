@@ -33,7 +33,7 @@ export function TerminRadky({
   /** Řádek termínu bez data. Karta bez místa konání říká „Termín a místo upřesníme“. */
   textChystame?: string
   /**
-   * Vánoční dárek (/vanoce): prodejný řádek vede rovnou do přihlášky s
+   * Tábor jako dárek (/darek): prodejný řádek vede rovnou do přihlášky s
    * `darek=1`. Hlídání obsazenosti je stejné — obsazený termín dárek nenabízí.
    */
   darek?: boolean
@@ -62,7 +62,7 @@ export function TerminRadky({
             className="termin"
             href={cil}
             key={t.id}
-            onClick={darek && !plno ? () => trackDarekCta({ zdroj: 'vanoce', termId: t.id }) : undefined}
+            onClick={darek && !plno ? () => trackDarekCta({ zdroj: 'darek', termId: t.id }) : undefined}
           >
             <span className="termin-ik">
               <Ikona id="kalendar" />

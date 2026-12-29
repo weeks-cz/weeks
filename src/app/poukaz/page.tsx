@@ -14,6 +14,8 @@ import { ZnovuFormular } from './ZnovuFormular'
 export const metadata: Metadata = {
   title: 'Poslat dárkový poukaz znovu',
   description: 'Ztratili jste e-mail s dárkovým poukazem Weeks? Pošleme ho znovu na e-mail z objednávky.',
+  // Bez vlastní adresy by stránka zdědila canonical úvodní stránky.
+  alternates: { canonical: 'https://weeks.cz/poukaz' },
   robots: { index: false, follow: true },
 }
 
@@ -27,7 +29,7 @@ export default function PoukazZnovuPage() {
           <div className="wrap">
             <div className="zahlavi-uzke">
               <nav className="drob" aria-label="Drobečková navigace">
-                <Link href="/">Domů</Link> <span aria-hidden="true">/</span> <Link href="/vanoce">Dárek</Link>{' '}
+                <Link href="/">Domů</Link> <span aria-hidden="true">/</span> <Link href="/darek">Tábor jako dárek</Link>{' '}
                 <span aria-hidden="true">/</span> <span>Poukaz znovu</span>
               </nav>
               <h1>Ztratili jste e-mail s poukazem?</h1>

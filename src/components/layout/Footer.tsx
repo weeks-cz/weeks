@@ -21,6 +21,7 @@ const ODKAZY: Array<{ name: string; href: string } | 'cookies'> = [
   'cookies',
   { name: 'O nás', href: '/o-nas' },
   { name: 'Kontakt', href: '/kontakt' },
+  { name: 'Tábor jako dárek', href: '/darek' },
 ]
 
 const IKONA_SITE: Record<(typeof SOCIALNI_SITE)[number]['id'], IkonaId> = {

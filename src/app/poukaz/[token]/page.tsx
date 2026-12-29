@@ -6,7 +6,7 @@ import { Mrizka } from '@/components/w2/Mrizka'
 import { sazba } from '@/components/w2/text'
 import { createServerClient } from '@/lib/supabase'
 import { reportError } from '@/lib/observability'
-import { jeToken } from '@/lib/poukaz/token'
+import { edicePodleTokenu, jeToken } from '@/lib/poukaz/token'
 import { poukazPodleTokenu } from '@/lib/poukaz/db'
 import { poukazPlati, procNeplati } from '@/lib/poukaz/platnost'
 import { sestavPoukazData } from '@/lib/poukaz/data'
@@ -71,10 +71,12 @@ export default async function PoukazPage({ params }: { params: Promise<{ token: 
   }
 
   const { poukaz, reg } = nalez
+  const edice = edicePodleTokenu(token)
   const d = sestavPoukazData({
     termId: reg.term_id,
     cislo: poukaz.cislo,
     design: poukaz.design,
+    edice,
     recipientName: null,
     dedication: null,
   })
@@ -99,6 +101,7 @@ export default async function PoukazPage({ params }: { params: Promise<{ token: 
           <div className="wrap poukaz-stranka">
             <UpravaPoukazu
               token={token}
+              edice={edice}
               termId={reg.term_id}
               vychozi={{
                 design: poukaz.design,

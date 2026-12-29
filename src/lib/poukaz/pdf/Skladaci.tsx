@@ -15,9 +15,10 @@ const POL = W / 2
 const OKRAJ = 36
 
 export function Skladaci({ d }: { d: PoukazData }) {
-  const darek = obrazek('darek')
-  const vzor = obrazek('vzor')
-  const stromek = obrazek('stromek')
+  const vanocni = d.edice === 'vanocni'
+  const darek = obrazek(vanocni ? 'darek' : 'darek-celorocni')
+  const vzor = obrazek(vanocni ? 'vzor' : 'vzor-celorocni')
+  const uvnitr = obrazek(vanocni ? 'stromek' : 'raketa')
   return (
     <>
       {/* ── Venku ─────────────────────────────────────────────── */}
@@ -46,7 +47,7 @@ export function Skladaci({ d }: { d: PoukazData }) {
         <View style={{ width: POL, height: H, position: 'relative' }}>
           <View style={{ paddingTop: OKRAJ + 4, paddingHorizontal: OKRAJ + 4 }}>
             <Text style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 10, color: B.accent700, letterSpacing: 2.2, textTransform: 'uppercase' }}>
-              Weeks · pod stromeček
+              {vanocni ? 'Weeks · pod stromeček' : 'Weeks · letní IT tábory'}
             </Text>
             <Text style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 40, lineHeight: 1, color: B.primary900, letterSpacing: -0.8, marginTop: 10 }}>
               Dárkový poukaz
@@ -112,14 +113,14 @@ export function Skladaci({ d }: { d: PoukazData }) {
               </Text>
             </View>
           )}
-          {stromek && (
-            // Stromek má bílý podklad: na tónované ploše stojí ve vlastní bílé
+          {uvnitr && (
+            // Ilustrace má bílý podklad: na tónované ploše stojí ve vlastní bílé
             // kartičce, ne jako bílý obdélník.
             <View style={{ marginTop: 'auto', alignSelf: 'center', backgroundColor: '#ffffff', borderRadius: 14, padding: 8 }}>
-              <Image src={stromek} style={{ width: 116, height: 136, objectFit: 'contain' }} />
+              <Image src={uvnitr} style={{ width: 116, height: 136, objectFit: 'contain' }} />
             </View>
           )}
-          <Text style={{ fontSize: 7.5, color: B.muted, marginTop: stromek ? 12 : 'auto', lineHeight: 1.4 }}>
+          <Text style={{ fontSize: 7.5, color: B.muted, marginTop: uvnitr ? 12 : 'auto', lineHeight: 1.4 }}>
             {sazbaPdf('Poukaz je zaplacený a platí pro uvedený termín. Podrobnosti před táborem pošleme e-mailem tomu, kdo poukaz objednal.')}
           </Text>
         </View>

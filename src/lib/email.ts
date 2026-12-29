@@ -111,8 +111,8 @@ export interface DarekEmail {
 
 export function darekBlok(d: DarekEmail): string {
   const priloha = d.prilohaPdf
-    ? 'Dárkový poukaz najdete <strong>v příloze</strong> tohoto e-mailu (PDF). Stačí ho vytisknout, zabalit a dát pod stromeček.'
-    : 'Dárkový poukaz si stáhněte tlačítkem níže (PDF). Stačí ho vytisknout, zabalit a dát pod stromeček.'
+    ? 'Dárkový poukaz najdete <strong>v příloze</strong> tohoto e-mailu (PDF). Stačí ho vytisknout a předat.'
+    : 'Dárkový poukaz si stáhněte tlačítkem níže (PDF). Stačí ho vytisknout a předat.'
   return `
     <div style="margin:20px 0;padding:18px 20px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;">
       <p style="margin:0 0 8px;font-weight:700;color:#312e81;">🎁 Dárkový poukaz</p>
@@ -292,7 +292,7 @@ export function buildPaymentReminderEmail(p: PaymentReminderParams): { subject: 
       <tr><td style="padding:6px 0;color:#64748b;">Termín</td><td style="padding:6px 0;text-align:right;font-weight:600;">${esc(p.termLabel)}</td></tr>
       <tr><td style="padding:6px 0;color:#64748b;">Cena</td><td style="padding:6px 0;text-align:right;font-weight:600;">${cenaSZalohou(p.priceKc, p.zalohaKc)}</td></tr>
     </table>
-    <p>Pokud už o místo nemáte zájem, nic neřešte — stačí tento e-mail ignorovat.</p>
+    <p>Pokud už o místo nemáte zájem, nic neřešte – stačí tento e-mail ignorovat.</p>
     <p>S pozdravem,<br>tým Weeks</p>`
   return {
     subject: `Dokončení registrace – ${p.programName}`,

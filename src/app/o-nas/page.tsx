@@ -192,7 +192,7 @@ export default function AboutPage() {
               </p>
               <p>
                 {sazba(
-                  'O IT toho víme dost a umíme to předat dál — tak vzniklo Weeks. Na co se zeptáte, řešíte přímo s námi.'
+                  'O IT toho víme dost a umíme to předat dál – tak vzniklo Weeks. Na co se zeptáte, řešíte přímo s námi.'
                 )}
               </p>
             </div>

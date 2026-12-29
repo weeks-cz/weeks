@@ -512,7 +512,7 @@ export default function PodminkyPage() {
                     </p>
                   </div>
                   {/*
-                    Dárkový poukaz (/vanoce, /poukaz) je odstavec čl. 19, ne nový článek:
+                    Dárkový poukaz (/darek, /poukaz) je odstavec čl. 19, ne nový článek:
                     vložený článek by posunul čísla 23–30, na která odkazuje web (/gdpr
                     čl. 27, e-maily §24 a §27, stránka termínu čl. 22) i znění, které
                     rodiče už odsouhlasili.

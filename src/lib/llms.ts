@@ -141,6 +141,7 @@ export function llmsTxt(): string {
   r.push('## O Weeks a kontakt', '')
   r.push(`- [O nás](${abs('/o-nas')}): kdo Weeks vede, lektoři a místa, kde tábory běží`)
   r.push(`- [Kontakt](${abs('/kontakt')}): ${SITE.email}, ${SITE.phone}, kontaktní formulář`)
+  r.push(`- [Tábor jako dárek](${abs('/darek')}): zaplacené místo na konkrétním termínu a dárkový poukaz v PDF k vytištění`)
   r.push(`- [Oslavy](${abs('/oslavy')}): technické oslavy narozenin a akce pro děti na poptávku`)
   r.push(`- [Pro firmy](${abs('/firmy')}): dny pro děti zaměstnanců, workshopy a spolupráce`)
   r.push('')

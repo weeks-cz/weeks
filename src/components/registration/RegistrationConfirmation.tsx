@@ -149,7 +149,7 @@ export function RegistrationConfirmation({ registrationId, token }: Registration
             <p className="zahlavi-perex">
               {sazba(
                 isPaid
-                  ? 'Registraci i platbu jsme zaznamenali. Potvrzení jsme vám poslali e-mailem — zkontrolujte prosím i složku se spamem. Fakturu zašleme do 14 dnů od platby. S dotazy se ozvěte na info@weeks.cz.'
+                  ? 'Registraci i platbu jsme zaznamenali. Potvrzení jsme vám poslali e-mailem – zkontrolujte prosím i složku se spamem. Fakturu zašleme do 14 dnů od platby. S dotazy se ozvěte na info@weeks.cz.'
                   : isPartial
                   ? 'Místo je rezervované. Doplatek zbývá uhradit do termínu uvedeného v e-mailu a na stránce platby.'
                   : isPending

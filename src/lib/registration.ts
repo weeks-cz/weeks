@@ -73,7 +73,7 @@ export const registrationSchema = parentSchema
     // Volba rodiče na posledním kroku: záloha (výchozí), nebo celá cena. Server
     // ji přepne na plnou platbu, když záloha není dostupná (viz getTrustedPlan).
     payment_plan: z.enum(['plna', 'zaloha']).optional().default('zaloha'),
-    // Dárek (vánoční poukaz): grafika, jméno obdarovaného a věnování. Bez pole
+    // Dárek (dárkový poukaz): grafika, jméno obdarovaného a věnování. Bez pole
     // je to běžná přihláška. Do `registrations` se neukládá — jde do
     // `gift_vouchers` (migrace 022), viz /api/register.
     darek: darekSchema.optional().nullable(),

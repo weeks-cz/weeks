@@ -4,7 +4,7 @@ import { B, logo, obrazek, Rastr, Prechod, KresbaDilna, Fajfka, Linky, Stitek, R
 
 /**
  * Klasický poukaz: A4 na výšku, jednostranný. Bílý papír (šetří toner),
- * barevná je jen karta s názvem tábora. Ilustrace stromku je na bílém pozadí,
+ * barevná je jen karta s názvem tábora. Ilustrace (raketa, ve vánoční edici stromek) je na bílém pozadí,
  * proto stojí na papíře, ne na přechodu.
  */
 const W = 595.28
@@ -13,7 +13,8 @@ const SIRKA = W - 2 * OKRAJ
 const KARTA_V = 118
 
 export function Klasik({ d }: { d: PoukazData }) {
-  const stromek = obrazek('stromek')
+  const vanocni = d.edice === 'vanocni'
+  const ilustrace = obrazek(vanocni ? 'stromek' : 'raketa')
   return (
     <Page size="A4" style={{ fontFamily: 'DM Sans', color: B.ink, backgroundColor: B.paper }}>
       {/* Záhlaví s tečkovým rastrem */}
@@ -32,11 +33,11 @@ export function Klasik({ d }: { d: PoukazData }) {
         </View>
       </View>
 
-      {/* Hrdina: nadpis vlevo, stromek vpravo */}
+      {/* Hrdina: nadpis vlevo, ilustrace vpravo */}
       <View style={{ flexDirection: 'row', paddingHorizontal: OKRAJ, alignItems: 'center', height: 222 }}>
         <View style={{ flex: 1, paddingRight: 8 }}>
           <Text style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 11, color: B.accent700, letterSpacing: 2.2, textTransform: 'uppercase' }}>
-            Pod stromeček
+            {vanocni ? 'Pod stromeček' : 'Tábor jako dárek'}
           </Text>
           <Text style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 44, lineHeight: 1, color: B.primary900, letterSpacing: -1, marginTop: 8 }}>
             Dárkový
@@ -45,8 +46,8 @@ export function Klasik({ d }: { d: PoukazData }) {
           <Text style={{ fontSize: 13, color: B.muted, marginTop: 12, lineHeight: 1.45 }}>na týden letního IT tábora</Text>
         </View>
         <View style={{ width: 210, height: 222, alignItems: 'center', justifyContent: 'center' }}>
-          {stromek ? (
-            <Image src={stromek} style={{ width: 200, height: 218, objectFit: 'contain' }} />
+          {ilustrace ? (
+            <Image src={ilustrace} style={{ width: 200, height: 218, objectFit: 'contain' }} />
           ) : (
             <View style={{ width: 222, height: 180, position: 'relative' }}>
               <Prechod sirka={222} vyska={180} id="nahradaKlasik" zaobleni={16} />

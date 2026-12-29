@@ -101,7 +101,7 @@ export function PaymentRedirect({ registrationId }: PaymentRedirectProps) {
             {isTest && (
               <p className="test-rezim">
                 <Ikona id="stit" />
-                TESTOVACÍ REŽIM — žádná reálná platba nebude provedena
+                TESTOVACÍ REŽIM – žádná reálná platba nebude provedena
               </p>
             )}
 

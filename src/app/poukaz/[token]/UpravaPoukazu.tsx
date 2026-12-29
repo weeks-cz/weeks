@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { DarekNastaveni, type DarekHodnoty } from '@/components/registration/DarekVolby'
 import { darekSchema } from '@/lib/poukaz/schema'
+import type { Edice } from '@/lib/poukaz/typy'
 import { trackDarekDesign, trackPoukazStazen, trackPoukazUpraven } from '@/lib/analytics'
 
 /**
@@ -10,7 +11,17 @@ import { trackDarekDesign, trackPoukazStazen, trackPoukazUpraven } from '@/lib/a
  * Stažení vždy vyrenderuje aktuálně uložený stav — proto je tlačítko „Stáhnout“
  * neaktivní, dokud jsou na stránce neuložené změny.
  */
-export function UpravaPoukazu({ token, termId, vychozi }: { token: string; termId: string; vychozi: DarekHodnoty }) {
+export function UpravaPoukazu({
+  token,
+  edice,
+  termId,
+  vychozi,
+}: {
+  token: string
+  edice: Edice
+  termId: string
+  vychozi: DarekHodnoty
+}) {
   const [hodnoty, setHodnoty] = useState<DarekHodnoty>(vychozi)
   const [ulozene, setUlozene] = useState<DarekHodnoty>(vychozi)
   const [ukladam, setUkladam] = useState(false)
@@ -64,7 +75,7 @@ export function UpravaPoukazu({ token, termId, vychozi }: { token: string; termI
   return (
     <form className="formular" onSubmit={uloz} noValidate>
       <h2>Nastavení poukazu</h2>
-      <DarekNastaveni hodnoty={hodnoty} onZmena={zmen} nahledTermin={termId} chyby={chyby} />
+      <DarekNastaveni hodnoty={hodnoty} onZmena={zmen} edice={edice} nahledTermin={termId} chyby={chyby} />
       {hlaska && (
         <p role={hlaska.typ === 'chyba' ? 'alert' : 'status'} className={`hlaska ${hlaska.typ === 'chyba' ? 'chyba' : 'ok'}`} style={{ marginTop: 16 }}>
           {hlaska.text}

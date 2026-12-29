@@ -230,9 +230,9 @@ async function ensurePaidInvoiceRow(
     const termLabel = formatTermLabel(reg.term_start as string, reg.term_end as string)
     const polozka =
       kind === 'zaloha'
-        ? `Záloha na ${programName} — ${termLabel}`
+        ? `Záloha na ${programName} – ${termLabel}`
         : kind === 'doplatek'
-          ? `Doplatek na ${programName} — ${termLabel}`
+          ? `Doplatek na ${programName} – ${termLabel}`
           : undefined
     const invoiceId = await issuePaidInvoice({
       parentName: reg.parent_name as string,

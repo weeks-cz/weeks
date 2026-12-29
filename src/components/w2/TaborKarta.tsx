@@ -33,7 +33,7 @@ export function TaborKarta({
   turnusy: Turnus[]
   /** Štítek města na fotce. Ve výpisu, kde město stojí v nadpisu nad kartami, je zbytečný. */
   stitekMesta?: boolean
-  /** Vánoční výpis: termíny vedou do přihlášky jako dárek (viz `TerminRadky`). */
+  /** Dárkový výpis: termíny vedou do přihlášky jako dárek (viz `TerminRadky`). */
   darek?: boolean
 }) {
   const nabidka = turnusy.filter((t) => t.status !== 'uzavreno')

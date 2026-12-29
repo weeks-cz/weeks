@@ -15,6 +15,7 @@ export const dynamic = 'force-dynamic'
  * renderu na Vercelu. Jen veřejná data turnusu + vzorové jméno a věnování.
  *
  *   /api/poukaz/nahled/klasik?termin=praha-2027-3d-tisk&prazdny=1
+ *   …&edice=vanocni   jen pro stránku poukazu vydaného ve vánoční edici
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ design: string }> }) {
   const { design } = await params
@@ -36,6 +37,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         termId: turnus.id,
         cislo: 'UKÁZKA',
         design,
+        edice: request.nextUrl.searchParams.get('edice') === 'vanocni' ? 'vanocni' : 'celorocni',
         recipientName: prazdny ? null : 'Tomáš',
         dedication: prazdny ? null : 'Ať tě v létě baví každý den. Těšíme se, co nám ukážeš!',
       })
