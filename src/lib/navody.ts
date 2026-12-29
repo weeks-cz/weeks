@@ -42,22 +42,6 @@ export const NAVODY: Navod[] = [
       vyska: 560,
     },
   },
-  {
-    slug: 'nocni-svetlo-arduino',
-    titulek: 'Noční světlo s Arduinem: zapojení a kód',
-    nadpis: 'Noční světlo s Arduinem: zapojení a kód',
-    perex: 'Světlo, které se samo rozsvítí, když se setmí. Zapojení, celý program a postup, jak ho naladit na tvůj pokoj.',
-    popis: 'Noční světlo s Arduinem a fotorezistorem krok za krokem: zapojení, celý kód s vysvětlením, nastavení hranice tmy a co zkontrolovat, když nesvítí.',
-    proKoho: 'Projekt pro děti',
-    vydano: '2026-12-29',
-    upraveno: '2026-12-29',
-    obrazek: {
-      src: '/images/navody/nocni-svetlo-tma.webp',
-      alt: 'Zapojení nočního světla v učebně: fotorezistor, rezistor a LED u desky Arduino Uno, LED ve tmě svítí',
-      sirka: 860,
-      vyska: 655,
-    },
-  },
 ]
 
 export function getNavod(slug: string): Navod {
@@ -68,10 +52,9 @@ export function getNavod(slug: string): Navod {
 
 export const navodUrl = (slug: string) => `${SITE.url}/navody/${slug}`
 
-/** Adresy lekcí v učebně, na které návody vedou. Obě jdou otevřít bez účtu. */
+/** Adresy lekcí v učebně, na které návody vedou. Jdou otevřít bez účtu. */
 export const LEKCE = {
   prvni: 'https://ucebna.weeks.cz/kurz/iot/rozsvit-ledku/',
-  nocniSvetlo: 'https://ucebna.weeks.cz/kurz/iot/nocni-svetlo/',
   kurz: 'https://ucebna.weeks.cz/kurz/iot/',
 } as const
 

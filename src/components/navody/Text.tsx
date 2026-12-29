@@ -93,12 +93,3 @@ export function Tabulka({ hlavicka, radky }: { hlavicka: string[]; radky: string
     </div>
   )
 }
-
-export function Kod({ children, popis }: { children: string; popis: string }) {
-  return (
-    // tabIndex: delší řádky se na mobilu posouvají, musí to jít i z klávesnice.
-    <pre className="navod-kod" tabIndex={0} aria-label={popis}>
-      <code>{children}</code>
-    </pre>
-  )
-}
